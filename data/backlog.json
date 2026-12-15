@@ -83,7 +83,8 @@
     "themed_gym_acceptance": "Keep existing two-region slice; if original-region gym is present, prove themed/rental battle and badge/class flow; otherwise synthetic contract only.",
     "campaign_economy_acceptance": "One optional opposing faction choice and one two-way stock-sensitive shop slice; preserve current onboarding and two-region dependencies.",
     "talent_tree_acceptance": "Small playable trainer XP/point allocation slice, one validated capture, friendship or prize effect, retain current capture/storage and lab departure work.",
-    "trainer_progression_acceptance": "One legitimate XP award, level-up and milestone preview in trainer card, alongside existing talent slice without delaying capture/storage/lab departure."
+    "trainer_progression_acceptance": "One legitimate XP award, level-up and milestone preview in trainer card, alongside existing talent slice without delaying capture/storage/lab departure.",
+    "persistent_trainers_acceptance": "Two persistent trainer fixtures, distinct goals, XP event, actual-roster rematch/trade after existing capture/storage prerequisites."
   },
   {
     "id": "M2",
@@ -103,7 +104,8 @@
     "themed_gym_acceptance": "Validate 32 gym overlays, unchanged badge IDs, safe loaner escrow, seed persistence, retries, migration and atomic rewards.",
     "campaign_economy_acceptance": "Quest graph/rep/cover/branch atomicity, all-order seal invariants, market price reference, depletion, bulk quote, cash/stock conservation, save migration and stale commands.",
     "talent_tree_acceptance": "Validate 689-node graph from all 16 origins, 190-point ledger, atomic allocation/refund, connectivity, modifier caps, old-save migration, duplicate events.",
-    "trainer_progression_acceptance": "Validate 1–100 curve, multi-level events, 21 milestone claims, 190-point ledger, repeat diminishing returns, save migration and duplicate suppression."
+    "trainer_progression_acceptance": "Validate 1–100 curve, multi-level events, 21 milestone claims, 190-point ledger, repeat diminishing returns, save migration and duplicate suppression.",
+    "persistent_trainers_acceptance": "Unique ownership/location, deterministic scheduler, points/badges/lessons ledger, save/recovery, atomic trade and bounded catch-up."
   },
   {
     "id": "M3",
@@ -116,7 +118,8 @@
     "v5_acceptance": "Full assets and direct capture routes for all Eclipse forms; normal form remains obtainable",
     "v8_acceptance": "Add Pokémon memory/personality and accessory overlay asset contracts; preserve official species/form coverage and all original provenance rules.",
     "talent_tree_acceptance": "Implement incubation reduction, breeding, friendship and capture modifier handlers; preserve legal species/evolution/genetics.",
-    "trainer_progression_acceptance": "Capture, breeding, hatching and care progression events, no change to existing Pokémon stats or starter entitlements."
+    "trainer_progression_acceptance": "Capture, breeding, hatching and care progression events, no change to existing Pokémon stats or starter entitlements.",
+    "persistent_trainers_acceptance": "Actual NPC Pokémon capture, storage, breeding/evolution and provenance."
   },
   {
     "id": "M4",
@@ -129,7 +132,8 @@
     "v8_acceptance": "Integrate legal battle AI tiers, replay and challenge rule profiles; ecology consumes existing weather snapshots, never changes official competitive stats.",
     "themed_gym_acceptance": "Shared gym rule profiles, cross-type tags, legal loaners, team validation, singles/doubles, field effects and adaptive progression.",
     "talent_tree_acceptance": "Battle XP, legal EV gains, prize and affection effects; seeded, capped, disclosed PvE procs and competitive/rental suppression; replay tests.",
-    "trainer_progression_acceptance": "Trainer battle XP distinct from Pokémon XP; legal outcomes, no hidden level-based difficulty or prize multiplier."
+    "trainer_progression_acceptance": "Trainer battle XP distinct from Pokémon XP; legal outcomes, no hidden level-based difficulty or prize multiplier.",
+    "persistent_trainers_acceptance": "Legal actual-team trainer battles, distinct skill profiles, visible NPC battles and calibrated distant outcomes; no ordinary NPC scaling to player."
   },
   {
     "id": "M5",
@@ -148,7 +152,8 @@
     "charizard_acceptance": "All ten authored lab arrivals, free per-region return/resume, public airport separation (near Celadon/Goldenrod), accessible flight app, safe storm transfer and no gate bypass.",
     "campaign_economy_acceptance": "Shared clock, quest/faction/Market Pokégear apps, NPC schedules, local influence, settlement stocks and conserved shipments; protected services.",
     "talent_tree_acceptance": "Talent app, trade/market, professions, rescue, research, quest/faction effect handlers with unified resolver and market spread invariant.",
-    "trainer_progression_acceptance": "Trainer Portfolio, sixteen vocational mastery tracks, rank/assessment gates and economic/faction-safe event sources."
+    "trainer_progression_acceptance": "Trainer Portfolio, sixteen vocational mastery tracks, rank/assessment gates and economic/faction-safe event sources.",
+    "persistent_trainers_acceptance": "Independent regional travel, return for each badge lesson, academy visits, trade board, contacts, NPC market integration and shared scheduler."
   },
   {
     "id": "M6",
@@ -165,7 +170,8 @@
     "v8_acceptance": "Author city districts, eight dorm halls, four clubhouses, named students, house initiation/academic life, trade/profession quests and first legendary investigations alongside established regions.",
     "campaign_economy_acceptance": "Six established regional five-act campaigns, optional faction chains and town market profiles; preserve existing bosses and seals.",
     "talent_tree_acceptance": "Integrate trainer progression and talent effects into six established regional campaigns without mandatory allocation.",
-    "trainer_progression_acceptance": "Six established region progression sources and milestone rewards, optional assessments and mentoring."
+    "trainer_progression_acceptance": "Six established region progression sources and milestone rewards, optional assessments and mentoring.",
+    "persistent_trainers_acceptance": "Persistent trainers in six established regions and academy; authored recurring students and goal-driven activities."
   },
   {
     "id": "M7",
@@ -182,7 +188,8 @@
     "themed_gym_acceptance": "All 32 themed original-region gyms playable; Kitchen Stadium random food rental mandatory in every trainer and leader team, all trainers required; preserve towns and badge order.",
     "campaign_economy_acceptance": "Four original regional five-act campaigns, academy acts and faction branches, all town profiles; preserve themed gyms and Charizard transport.",
     "talent_tree_acceptance": "Integrate all 64 clusters across original regions, academy and themed gyms; all effects have real handlers, no dead nodes.",
-    "trainer_progression_acceptance": "Four original regions and all career capstones integrated without level gates on main campaign."
+    "trainer_progression_acceptance": "Four original regions and all career capstones integrated without level gates on main campaign.",
+    "persistent_trainers_acceptance": "All ten regions, 2,000 persistent academy students including 100+ named recurring; themed gym and faction eligibility."
   },
   {
     "id": "M8",
@@ -201,7 +208,8 @@
     "themed_gym_acceptance": "Optional themed rematches, leader contacts, Iron Trainer Championship and additional Frontier concepts without extra badges.",
     "campaign_economy_acceptance": "Four faction careers, optional defection, postgame variants, legendary investigations, repeatables, merchants and reconstruction trade.",
     "talent_tree_acceptance": "Full trainer XP tuning, keystone trade-offs, NPC profiles, safe respec, cross-sector builds and postgame point budget.",
-    "trainer_progression_acceptance": "Tune noncombat routes to 100, all rewards, legacy cosmetic progression, advanced contracts and mentoring."
+    "trainer_progression_acceptance": "Tune noncombat routes to 100, all rewards, legacy cosmetic progression, advanced contracts and mentoring.",
+    "persistent_trainers_acceptance": "Independent champions, alumni, mentoring, NPC trading and rankings, House Cup and tournament outcomes."
   },
   {
     "id": "M9",
@@ -220,6 +228,7 @@
     "themed_gym_acceptance": "All 80 badge/class loops, 32 themed completions, early/late scaling, rental recovery/overflow and touch/controller parity on supported platforms including physical Thor.",
     "campaign_economy_acceptance": "All ten origins, 80 badges/classes, three endings, neutral and opposed faction routes, market scarcity/affordability, save/recovery and native physical Thor tests.",
     "talent_tree_acceptance": "Native full graph and effect coverage, no-allocation progression, all 80 lessons and 10 seals, save recovery, controller/touch/physical Thor and performance.",
-    "trainer_progression_acceptance": "Native trainer progression, multi-level claims, all 16 career masteries, old-save recovery, no-extra-points and no mandatory grind, physical Thor."
+    "trainer_progression_acceptance": "Native trainer progression, multi-level claims, all 16 career masteries, old-save recovery, no-extra-points and no mandatory grind, physical Thor.",
+    "persistent_trainers_acceptance": "Native stress tests with full population, actual ownership and trade continuity, independent progress, no story interference, physical Thor evidence."
   }
 ]
