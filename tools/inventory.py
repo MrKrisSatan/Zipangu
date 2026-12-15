@@ -16,7 +16,7 @@ def identify(path):
         with path.open("rb") as f:
             header = f.read(0x200)
         ds = ext == ".nds"
-        start, code, rev = (0, 12, 30) if ds else (160, 172, 188)
+        code, rev = (12, 30) if ds else (172, 188)
         if len(header) < 512:
             result["evidence"] = "short header"
             return result

@@ -1,0 +1,166 @@
+extends Control
+## One logical canvas per surface, including its own pointer capture.
+const State = preload("res://core/state.gd")
+const INK := Color("192840")
+const NAVY := Color("243b58")
+const MILK := Color("fff6db")
+const GOLD := Color("ffcb61")
+const MINT := Color("82e7c6")
+signal chosen(action: String, source: String, revision: int)
+var gear := false
+var single := false
+var view := {}
+var targets := {}
+var captured := {}
+var scale_ui := 1.0
+var offset := Vector2.ZERO
+var canvas := Vector2.ZERO
+var notice := ""
+var mode := ""
+var native := false
+
+func render(snapshot: Dictionary) -> void:
+	view = snapshot
+	queue_redraw()
+
+func box(rect: Rect2, color: Color, radius := 12) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(radius)
+	draw_style_box(style,rect)
+
+func label(at: Vector2, line: String, pt := 18, colour := MILK, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	draw_string(ThemeDB.fallback_font,at,line,align,width,pt,colour)
+
+func button(id: String, title: String, x: float, y: float, w: float, active := false, h := 48.0) -> void:
+	var r := Rect2(x,y,w,h)
+	targets[id] = r
+	box(r,GOLD if active else NAVY)
+	label(Vector2(x,y+h*0.5+6),title,16,INK if active else MILK,w,HORIZONTAL_ALIGNMENT_CENTER)
+
+func _draw() -> void:
+	targets.clear()
+	if view.is_empty() or size.x < 1 or size.y < 1:
+		return
+	scale_ui = minf(size.x / (374 if gear else 480), size.y / (562 if gear else 352))
+	if OS.get_name() != "Android":
+		scale_ui = minf(1.35,scale_ui)
+	canvas = Vector2(minf(size.x/scale_ui,680 if gear else 1150),size.y/scale_ui)
+	offset = (size-canvas*scale_ui)/2
+	if gear:
+		draw_rect(Rect2(Vector2.ZERO,size),INK)
+	draw_set_transform(offset,0,Vector2.ONE*scale_ui)
+	if gear:
+		draw_gear()
+	else:
+		draw_field()
+	if notice != "":
+		box(Rect2(10,64,canvas.x-20,40),INK)
+		label(Vector2(22,91),notice,15,MINT,canvas.x-44)
+
+func draw_field() -> void:
+	var w := canvas.x
+	var h := canvas.y
+	box(Rect2(10,10,231,48),INK)
+	label(Vector2(24,31),"AETHERIS   /   FIELD LAB",15,GOLD)
+	label(Vector2(24,49),"Synthetic garden   ·   %s" % State.weather(view.data.steps),13)
+	button("gear","Pokégear",w-118,10,108,view.context=="menu")
+	button("Weather","Weather",w-228,10,102)
+	if view.context == "pause":
+		box(Rect2(w/2-160,h/2-66,320,132),INK)
+		label(Vector2(w/2-134,h/2-25),"Paused   /   Auto-save on",19,MINT)
+		button("back","Resume",w/2-136,h/2,125,true)
+		button("exit","Exit",w/2+10,h/2,125)
+		return
+	if view.context == "dialogue":
+		box(Rect2(10,h-124,w-20,114),INK)
+		draw_multiline_string(ThemeDB.fallback_font,Vector2(26,h-90),view.message,HORIZONTAL_ALIGNMENT_LEFT,w-146,18,3,MILK)
+		button("confirm","Next",w-110,h-92,84,true)
+		return
+	if view.context == "menu":
+		button("back","Resume walk",w/2-75,h-62,150,true)
+		return
+	button("left","◀",10,h-107,48)
+	button("right","▶",114,h-107,48)
+	button("up","▲",62,h-159,48)
+	button("down","▼",62,h-55,48)
+	button("confirm","A   Check",w-129,h-81,118,true,62)
+	button("back","B",w-68,h-137,56)
+	if w > 575:
+		box(Rect2(172,h-57,w-314,42),INK)
+		label(Vector2(172,h-30),view.task,15,MILK,w-314,HORIZONTAL_ALIGNMENT_CENTER)
+
+func draw_gear() -> void:
+	var w := canvas.x
+	var pad := 16.0
+	var d: Dictionary = view.data
+	var y := maxf(0,(canvas.y-562)/2)
+	label(Vector2(pad,y+36),"Pokégear",26)
+	label(Vector2(pad,y+57),"AETHERIS    /    SURVEY  01",13,MINT)
+	button("back","Back",w-100,y+12,84,true)
+	var bw := (w-44)/3
+	for i in 9:
+		button(State.TABS[i],State.TABS[i],pad+(i%3)*(bw+6),y+74+int(i/3.0)*54,bw,view.tab==i)
+	button("Settings","Settings",pad,y+236,w-32,view.tab==9)
+	box(Rect2(pad,y+296,w-32,184),Color("334c69"))
+	var title: String = State.TABS[view.tab]
+	label(Vector2(32,y+327),title,21,GOLD)
+	if title == "Settings":
+		button("layout",mode,30,y+342,(w-66)/2)
+		button("physical" if native and mode == "Single" else "swap","Dual display" if native and mode == "Single" else "Swap",w/2+3,y+342,(w-66)/2)
+		button("rebind","Controls",30,y+403,(w-66)/2)
+		button("picker" if native else "pause","Local file" if native else "Close gear",w/2+3,y+403,(w-66)/2)
+	elif title == "Map":
+		var origin := Vector2(w/2-102,y+336)
+		for z in State.MAP.size():
+			for x in State.MAP[z].length():
+				var tile: String = State.MAP[z][x]
+				if tile != " ":
+					var point := Vector2i(x,z)
+					var colour := Color("6dba92") if State.walkable(point) else INK
+					if point in State.STATIONS:
+						colour = GOLD
+					if point == State.SORA:
+						colour = Color("57beff")
+					if point == Vector2i(d.x,d.y):
+						colour = Color("ff5353")
+					draw_rect(Rect2(origin+Vector2(x,z)*12,Vector2(11,11)),colour)
+	else:
+		var found := int(d.found&1)+int((d.found>>1)&1)+int((d.found>>2)&1)
+		var details := [
+			"No partners in the field lab.",
+			"Sky pin   ×   %d" % int(d.reward), "",
+			"Now    %s\nIn 24 steps    %s\nIn 48 steps    %s" % [State.weather(d.steps),State.weather(d.steps+24),State.weather(d.steps+48)],
+			"No species in this synthetic survey.",
+			"Field practice   /   Wind survey\n%s" % view.task,
+			"Sora   /   Garden path\n%s" % ("Survey partner" if d.met else "Introduce yourself"),
+			"Wind readings    %d / 3\n%s" % [found,view.task],
+			"Surveyor   /   Aetheris\n%d steps   ·   %d pins" % [d.steps,int(d.reward)]]
+		draw_multiline_string(ThemeDB.fallback_font,Vector2(32,y+359),details[view.tab],HORIZONTAL_ALIGNMENT_LEFT,w-68,18,5,MILK)
+	button("previous","‹   Previous",pad,y+496,(w-38)/2)
+	button("next","Next   ›",w/2+3,y+496,(w-38)/2)
+
+func pointer(id: int, pos: Vector2, phase: String, source: String) -> void:
+	var local := (pos-offset)/scale_ui
+	if phase == "down":
+		for action in targets:
+			if targets[action].has_point(local):
+				captured[id] = [action,view.revision,targets[action]]
+				return
+	elif captured.has(id):
+		var hit: Array = captured[id]
+		if phase == "cancel" or not hit[2].has_point(local):
+			captured.erase(id)
+		elif phase == "up":
+			captured.erase(id)
+			chosen.emit(hit[0],source,hit[1])
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		pointer(event.index,event.position,"cancel" if event.canceled else ("down" if event.pressed else "up"),"touch")
+	elif event is InputEventScreenDrag:
+		pointer(event.index,event.position,"move","touch")
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.device != InputEvent.DEVICE_ID_EMULATION:
+		pointer(-1,event.position,"down" if event.pressed else "up","mouse")
+	elif event is InputEventMouseMotion:
+		pointer(-1,event.position,"move","mouse")

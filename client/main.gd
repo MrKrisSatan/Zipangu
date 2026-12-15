@@ -1,0 +1,280 @@
+extends Node
+const State = preload("res://core/state.gd")
+const Slot = preload("res://core/slot.gd")
+const PanelView = preload("res://ui/panel.gd")
+const Router = preload("res://platform/router.gd")
+const Island = preload("res://game/island.gd")
+const MODES := ["Single","Side by side","Stacked","Two windows"]
+var state := State.new()
+var input := Router.new()
+var slot := Slot.new("user://garden.zipangusave")
+var field := PanelView.new()
+var gear := PanelView.new()
+var viewport := SubViewport.new()
+var surface := SubViewportContainer.new()
+var island := Island.new()
+var desktop: Window
+var mode := 1
+var swapped := false
+var bridge: Object
+var attached := false
+var info := ""
+var testing := false
+var held_direction := ""
+var held_source := ""
+var countdown := 0.0
+
+func _ready() -> void:
+	Engine.max_fps = 60
+	testing = "--smoke" in OS.get_cmdline_user_args()
+	if not testing:
+		var prior := slot.read()
+		if not prior.is_empty():
+			state.data = prior
+		info = slot.warning
+		state.persist = slot.save
+		mode = input.prefs.get_value("display","mode",0 if OS.get_name()=="Android" else 1)
+		swapped = input.prefs.get_value("display","swap",false)
+	else:
+		input = Router.new(false)
+	add_child(field)
+	add_child(gear)
+	gear.gear = true
+	surface.stretch = true
+	surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field.add_child(surface)
+	surface.show_behind_parent = true
+	surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	surface.add_child(viewport)
+	viewport.own_world_3d = true
+	viewport.add_child(island)
+	field.chosen.connect(dispatch)
+	gear.chosen.connect(dispatch)
+	get_window().size_changed.connect(layout)
+	get_window().focus_exited.connect(clear_inputs)
+	Input.joy_connection_changed.connect(func(_id,_on): clear_inputs())
+	if DisplayServer.has_feature(DisplayServer.FEATURE_SUBWINDOWS) and OS.get_name() != "Android":
+		desktop = Window.new()
+		desktop.title = "Zipangu   /   Companion"
+		desktop.size = Vector2i(480,640)
+		desktop.min_size = Vector2i(340,320)
+		desktop.visible = false
+		add_child(desktop)
+		desktop.close_requested.connect(fallback)
+		desktop.focus_exited.connect(clear_inputs)
+		desktop.size_changed.connect(layout)
+		desktop.window_input.connect(_input)
+	if Engine.has_singleton("ZipanguDisplay"):
+		bridge = Engine.get_singleton("ZipanguDisplay")
+		gear.native = true
+		bridge.connect("displayEvent",native_event,CONNECT_DEFERRED)
+		bridge.probe()
+	if mode == 3 and not desktop:
+		mode = 0
+	refresh()
+	if testing:
+		smoke()
+
+func _process(delta: float) -> void:
+	if held_direction == "":
+		return
+	if state.context != "field":
+		held_direction = ""
+		return
+	countdown -= delta
+	if countdown <= 0:
+		countdown = 0.16
+		dispatch(held_direction,held_source,state.revision)
+
+func clear_inputs() -> void:
+	held_direction = ""
+	input.clear()
+	field.captured.clear()
+	gear.captured.clear()
+
+func fallback() -> void:
+	mode = 0
+	clear_inputs()
+	refresh()
+
+func layout() -> void:
+	if not is_node_ready() and not island.is_inside_tree():
+		return
+	var full := Vector2(get_window().size)
+	var world := Rect2(Vector2.ZERO,full)
+	var companion := world
+	var dual := mode == 3 and desktop != null
+	var first := gear if swapped else field
+	var second := field if swapped else gear
+	if first.get_parent() != self:
+		first.reparent(self,false)
+	var target: Node = desktop if dual else self
+	if second.get_parent() != target:
+		second.reparent(target,false)
+	if desktop and desktop.visible != dual:
+		desktop.visible = dual
+	if dual:
+		companion.size = Vector2(desktop.size)
+	elif mode == 1:
+		world.size.x = full.x * (0.36 if swapped else 0.64)
+		companion.position.x = world.size.x
+		companion.size.x -= world.size.x
+	elif mode == 2:
+		world.size.y = full.y*(0.45 if swapped else 0.55)
+		companion.position.y = world.size.y
+		companion.size.y -= world.size.y
+	first.position = world.position
+	first.size = world.size
+	second.position = companion.position
+	second.size = companion.size
+	gear.visible = mode != 0 or (state.context == "menu" and not attached)
+	field.visible = mode != 0 or not gear.visible
+	island.fit(field.size)
+	field.queue_redraw()
+	gear.queue_redraw()
+
+func refresh() -> void:
+	var snapshot := state.snapshot()
+	for panel in [field,gear]:
+		panel.notice = info if input.hint == "" else input.hint
+		panel.mode = MODES[mode]
+		panel.render(snapshot)
+	island.show_state(snapshot.data)
+	layout()
+	if bridge:
+		bridge.publish(JSON.stringify(snapshot))
+
+func dispatch(action: String, source: String, revision: int) -> void:
+	if revision != state.revision:
+		return
+	if not slot.locked:
+		info = ""
+	match action:
+		"layout","swap":
+			if attached:
+				bridge.detach()
+				attached = false
+			if action == "layout":
+				mode = (mode+1) % (4 if desktop else 3)
+			else:
+				swapped = not swapped
+			clear_inputs()
+			input.prefs.set_value("display","mode",mode)
+			input.prefs.set_value("display","swap",swapped)
+			if not testing:
+				input.prefs.save("user://layout.cfg")
+		"picker":
+			if bridge:
+				bridge.pick()
+		"physical":
+			if bridge:
+				if attached:
+					bridge.detach()
+					attached = false
+				else:
+					bridge.probe()
+		"rebind":
+			input.hint = "Press current key or button  ·  Esc cancels"
+		"exit":
+			if state.context == "pause":
+				get_tree().quit()
+		_:
+			var result := state.apply(state.command(action,source))
+			if result == "storage":
+				info = "Cannot save. Step cancelled. Check storage."
+	refresh()
+
+func native_event(raw: String) -> void:
+	var event = JSON.parse_string(raw)
+	if not event is Dictionary:
+		return
+	if event.has("action"):
+		if attached and event.get("action") == "detach":
+			bridge.detach()
+			attached = false
+		elif attached and event.get("session_id") == state.session and event.get("context") == state.context:
+			var c := state.command(event.action,"touch")
+			c.view_revision = int(event.revision)
+			c.id = event.id
+			if state.apply(c) == "storage":
+				info = "Save failed. Check storage."
+				refresh()
+				return
+	elif event.has("attached"):
+		attached = event.attached
+		mode = 0
+		clear_inputs()
+	info = event.get("notice","")
+	refresh()
+
+func _input(e: InputEvent) -> void:
+	var was := input.hint
+	var action := input.route(e)
+	if e is InputEventKey or e is InputEventJoypadButton:
+		if not e.pressed:
+			var released = input.keys.get(e.keycode) if e is InputEventKey else input.pad.get(e.button_index)
+			if released == held_direction:
+				held_direction = ""
+	elif e is InputEventJoypadMotion and e.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		if absf(e.axis_value) < 0.34 and input.axes.is_empty():
+			held_direction = ""
+	if action != "":
+		var source := "keyboard" if e is InputEventKey else "controller"
+		if action in State.DIR and state.context == "field":
+			held_direction = action
+			held_source = source
+			countdown = 0.32
+		else:
+			held_direction = ""
+		dispatch(action,source,state.revision)
+	elif was != input.hint:
+		refresh()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
+		dispatch("exit" if state.context == "pause" else "back","controller",state.revision)
+	if what == NOTIFICATION_APPLICATION_PAUSED and is_node_ready():
+		clear_inputs()
+
+func smoke() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var passed := true
+	for i in (4 if desktop else 3):
+		mode = i
+		refresh()
+		await get_tree().process_frame
+		passed = passed and field.visible and (gear.visible == (i != 0))
+		if i == 3:
+			passed = passed and desktop.visible and gear.get_parent() == desktop
+			dispatch("swap","keyboard",state.revision)
+			passed = passed and field.get_parent() == desktop
+			desktop.close_requested.emit()
+			passed = passed and not desktop.visible and mode == 0
+	mode = 1
+	swapped = false
+	refresh()
+	await RenderingServer.frame_post_draw
+	var pos: Vector2 = gear.position + gear.offset + gear.targets["Weather"].get_center()*gear.scale_ui
+	for press in [true,false]:
+		var tap := InputEventScreenTouch.new()
+		tap.position = pos
+		tap.pressed = press
+		get_window().push_input(tap,true)
+	passed = passed and state.tab == 3 and state.revision == 1
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_B
+	pad.pressed = true
+	get_window().push_input(pad,true)
+	passed = passed and state.context == "field" and state.revision == 2
+	pad.pressed = false
+	get_window().push_input(pad,true)
+	dispatch("Quests","mouse",state.revision)
+	dispatch("back","mouse",state.revision)
+	await RenderingServer.frame_post_draw
+	var image := get_window().get_texture().get_image()
+	image.save_png("user://smoke.png")
+	dispatch("left","keyboard",state.revision)
+	passed = passed and state.data.x == 7
+	print("WINDOW SMOKE ", passed, " desktop=",desktop != null)
+	get_tree().quit(0 if passed else 1)

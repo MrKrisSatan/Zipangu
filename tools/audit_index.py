@@ -8,7 +8,7 @@ def git(*args):
     return sp.check_output(["git", *args])
 
 ALLOWED = {".md", ".txt", ".json", ".py", ".gd", ".godot", ".tscn", ".cfg", ".uid",
-           ".kt", ".xml", ".gradle", ".ps1", ".sh", ".gdshader"}
+           ".kt", ".xml", ".gradle", ".ps1", ".sh", ".gdshader", ".svg", ".import"}
 FORBIDDEN = {"private", "work", "history", "reference", "build", "local_assets",
              ".godot", ".gradle", "dist", "private_cache", "export_credentials.cfg"}
 SECRET = re.compile(r"(?i)(?:-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-z0-9]{30}|github_pat_\w{30}|[A-Z]:[\\/]Users[\\/]|(?:password|secret|token)\s*=\s*['\"][^'\"]{5})")
@@ -20,6 +20,7 @@ trees = [git("write-tree").decode().strip()]
 if "--push" in sys.argv:
     trees += git("rev-list", "HEAD", "--not", "--remotes=origin").decode().splitlines()
 seen = set()
+batch = sp.Popen(["git","cat-file","--batch"], stdin=sp.PIPE, stdout=sp.PIPE)
 for tree in trees:
     for row in git("ls-tree", "-r", "-z", tree).split(b"\0"):
         if not row:
@@ -34,9 +35,17 @@ for tree in trees:
         if oid in seen:
             continue
         seen.add(oid)
-        if int(git("cat-file", "-s", oid)) > 512_000:
+        batch.stdin.write(oid + b"\n")
+        batch.stdin.flush()
+        _, _, length = batch.stdout.readline().split()
+        if int(length) > 512_000:
             sys.exit(f"Review size: {name}")
-        data = git("cat-file", "blob", oid).decode("utf-8")
+        data = batch.stdout.read(int(length)).decode("utf-8")
+        if batch.stdout.read(1) != b"\n":
+            sys.exit("Incomplete blob")
         if "\0" in data or SECRET.search(data) or re.search(r"[a-zA-Z0-9+/]{512}", data):
             sys.exit(f"Review contents: {name}")
+batch.stdin.close()
+if batch.wait():
+    sys.exit("Git read failed")
 print(f"Reviewed {len(seen)} distinct UTF-8 blobs, {len(trees)} trees and private exclusions.")

@@ -1,6 +1,6 @@
 {
   "status": "planned",
-  "engine": "Godot 4 stable; pin at M0",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
   "language": "GDScript",
   "android_bridge": "Kotlin plugin v2",
   "platforms": [
