@@ -34,6 +34,6 @@ class TrainerProgressionDesignTests(unittest.TestCase):
         self.assertEqual(len(p["career_mastery"]["rank_thresholds"]),11)
         self.assertTrue(all(a<b for a,b in zip(p["career_mastery"]["rank_thresholds"],p["career_mastery"]["rank_thresholds"][1:])))
         self.assertEqual(len({e["id"] for e in p["experience_events"]}),len(p["experience_events"]))
-        self.assertTrue({"trade","breeding","research","rescue","craft","contest"} <= {e["family"] for e in p["experience_events"] if not e["unique"]} | {e["family"] for e in p["experience_events"]})
+        self.assertTrue({"trade","breeding","research","rescue","craft","contest"} <= {e["family"] for e in p["experience_events"] if not e["unique"]})
         self.assertEqual(p["repeat_rules"]["exact_duplicate_event_xp"],0)
         self.assertTrue(p["career_mastery"]["no_extra_talent_points"])
