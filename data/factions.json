@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/25_CAMPAIGN_AND_FACTIONS.md",
+  "factions": [
+    {
+      "id": "rocket",
+      "name": "Team Rainbow Rocket",
+      "initial_reputation": 0
+    },
+    {
+      "id": "police",
+      "name": "International Police",
+      "initial_reputation": 0
+    },
+    {
+      "id": "rangers",
+      "name": "Pokémon Rangers",
+      "initial_reputation": 0
+    },
+    {
+      "id": "ultra_recon",
+      "name": "Ultra Recon Squad",
+      "initial_reputation": 0
+    },
+    {
+      "id": "league",
+      "name": "Pokémon League",
+      "initial_reputation": 0
+    },
+    {
+      "id": "prism",
+      "name": "Prism Laboratories",
+      "initial_reputation": 0
+    },
+    {
+      "id": "aegis",
+      "name": "Aegis Security",
+      "initial_reputation": 0
+    },
+    {
+      "id": "verdant",
+      "name": "Verdant Trust",
+      "initial_reputation": 0
+    },
+    {
+      "id": "rainbow_foundation",
+      "name": "Rainbow Foundation",
+      "initial_reputation": 0
+    },
+    {
+      "id": "free_trainers",
+      "name": "Free Trainers' Alliance",
+      "initial_reputation": 0
+    },
+    {
+      "id": "academy",
+      "name": "Aetheris Academy",
+      "initial_reputation": 0
+    },
+    {
+      "id": "magma",
+      "name": "Team Magma remnants",
+      "initial_reputation": 0
+    },
+    {
+      "id": "aqua",
+      "name": "Team Aqua remnants",
+      "initial_reputation": 0
+    },
+    {
+      "id": "galactic_reformists",
+      "name": "Team Galactic reformists",
+      "initial_reputation": 0
+    },
+    {
+      "id": "plasma_reformists",
+      "name": "Team Plasma reformists",
+      "initial_reputation": 0
+    },
+    {
+      "id": "flare",
+      "name": "Team Flare remnants",
+      "initial_reputation": 0
+    },
+    {
+      "id": "skull",
+      "name": "Team Skull",
+      "initial_reputation": 0
+    },
+    {
+      "id": "aether_foundation",
+      "name": "Aether Foundation",
+      "initial_reputation": 0
+    },
+    {
+      "id": "archaeologists",
+      "name": "Archaeologists' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "breeders",
+      "name": "Breeders' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "coordinators",
+      "name": "Coordinators' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "merchants",
+      "name": "Merchants' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "explorers",
+      "name": "Explorers' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "researchers",
+      "name": "Researchers' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "medical_corps",
+      "name": "Pokémon Medical Corps",
+      "initial_reputation": 0
+    },
+    {
+      "id": "engineers",
+      "name": "Engineers' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "mystics",
+      "name": "Mystics' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "battlers",
+      "name": "Battlers' Guild",
+      "initial_reputation": 0
+    },
+    {
+      "id": "house_societies",
+      "name": "House societies (separate per-house standings)",
+      "initial_reputation": 0
+    }
+  ],
+  "reputation": {
+    "min": -100,
+    "max": 100,
+    "tiers": [
+      [
+        -100,
+        -75,
+        "sworn_enemy"
+      ],
+      [
+        -74,
+        -40,
+        "hostile"
+      ],
+      [
+        -39,
+        -11,
+        "distrusted"
+      ],
+      [
+        -10,
+        10,
+        "neutral"
+      ],
+      [
+        11,
+        39,
+        "friendly"
+      ],
+      [
+        40,
+        74,
+        "trusted"
+      ],
+      [
+        75,
+        100,
+        "exalted"
+      ]
+    ],
+    "optional_quests_min": -10,
+    "ordinary_assignments_min": 11,
+    "sensitive_assignments_min": 40,
+    "senior_story_min": 75,
+    "repeatable_diminishing_returns": true,
+    "permanent_betrayal_flags": true
+  },
+  "incompatible_memberships": [
+    [
+      "police",
+      "rocket"
+    ]
+  ],
+  "principal_conflicts": [
+    [
+      "police",
+      "rocket"
+    ],
+    [
+      "free_trainers",
+      "rocket"
+    ],
+    [
+      "rangers",
+      "rocket"
+    ],
+    [
+      "ultra_recon",
+      "reckless_prism_cell"
+    ],
+    [
+      "magma_hardliners",
+      "aqua_hardliners"
+    ]
+  ],
+  "quest_delta_examples": [
+    {
+      "id": "expose_smuggling",
+      "delta": {
+        "police": 15,
+        "rocket": -20,
+        "rangers": 5,
+        "league": 5,
+        "prism": -5
+      }
+    },
+    {
+      "id": "covert_rocket_assignment",
+      "delta": {
+        "police": -20,
+        "rocket": 15,
+        "rangers": -5,
+        "league": -5,
+        "prism": 5
+      }
+    },
+    {
+      "id": "rescue_captured_pokemon",
+      "delta": {
+        "police": 5,
+        "rocket": -10,
+        "rangers": 15,
+        "league": 5,
+        "prism": -5
+      }
+    },
+    {
+      "id": "secure_wormhole",
+      "delta": {
+        "police": 5,
+        "rocket": -5,
+        "rangers": 5,
+        "ultra_recon": 15
+      }
+    },
+    {
+      "id": "return_classified_prism_research",
+      "delta": {
+        "police": -10,
+        "rocket": 10,
+        "rangers": -5,
+        "ultra_recon": -15,
+        "prism": 15
+      }
+    },
+    {
+      "id": "league_tournament",
+      "delta": {
+        "league": 15
+      }
+    }
+  ],
+  "careers": [
+    {
+      "faction": "police",
+      "title": "Operation Rainbow",
+      "ranks": [
+        "Informant",
+        "Field Associate",
+        "Investigator",
+        "Special Agent",
+        "Senior Agent",
+        "Commissioner"
+      ],
+      "arc": "Looker and original investigators; regional cases, cross-region conspiracy, postgame remnants."
+    },
+    {
+      "faction": "rocket",
+      "title": "Ascension",
+      "ranks": [
+        "Associate",
+        "Recruit",
+        "Grunt",
+        "Specialist",
+        "Officer",
+        "Executive"
+      ],
+      "arc": "Front recruitment, covert assignments, specialism, rival operatives, internal patron choice at eight seals; Giovanni confrontation remains required."
+    },
+    {
+      "faction": "rangers",
+      "title": "Guardians of Zipangu",
+      "ranks": [
+        "Volunteer",
+        "Ranger Cadet",
+        "Ranger",
+        "Senior Ranger",
+        "Top Ranger",
+        "Regional Commander"
+      ],
+      "arc": "Almia headquarters; training, rescues, conservation, disasters, legendary emergencies, NPC team leadership."
+    },
+    {
+      "faction": "ultra_recon",
+      "title": "Beyond the Rainbow",
+      "ranks": [
+        "Research Volunteer",
+        "Recon Cadet",
+        "Field Recon",
+        "Xenobiologist",
+        "Rift Commander",
+        "Ultra Expedition Director"
+      ],
+      "arc": "Outposts, readings, controlled Ultra Space expeditions, Ultra Beast ecology, containment, Necrozma-related finale. No Alola gym campaign."
+    }
+  ],
+  "regional_influence": {
+    "separate_from_reputation": true,
+    "updates": "bounded in-game ticks",
+    "affects": [
+      "patrols",
+      "recruitment",
+      "advertisements",
+      "shop_terms",
+      "quests",
+      "dialogue",
+      "supply_routes"
+    ],
+    "essential_services_protected": true
+  },
+  "ending_ids": [
+    "liberator",
+    "new_order",
+    "watcher"
+  ],
+  "main_story_reputation_gates": false,
+  "exclusive_optional_branches": true,
+  "cover_identity": true,
+  "defection_requires_authored_quest": true
+}
