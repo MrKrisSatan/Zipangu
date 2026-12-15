@@ -383,3 +383,6 @@ Apply doc 23 and `data/charizard_transport.json` to onboarding, travel and Poké
 
 ## Latest v8 gym direction
 Use `docs/24_THEMED_GYMS.md` and `data/themed_gyms.json` as authoritative for original-region gym challenges. Implement diverse themes, fair free rental rules, Kitchen Stadium, safe party restoration and optional rematches with one shared battle engine. Preserve all 80 badge identities/lessons, existing progress and the 48 traditional gyms. Follow the themed gym acceptance fields in the existing backlog.
+
+## Latest v8 campaign and economy direction
+Use docs 25–26 and their manifests as authoritative expansion of the existing story, faction and economy systems. Implement opposing faction careers, reputation-gated optional quests, open-order regional acts, town-specific dynamic bid/ask prices and conserved NPC trade. Preserve all prior content and existing working code; follow updated backlog, not a fresh kickoff. No new main-story reputation gates, no private resource publication.
