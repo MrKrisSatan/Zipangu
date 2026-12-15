@@ -25,3 +25,6 @@ All 32 original-region gym themes recorded in doc 24 and themed gym manifest. Ex
 
 ## V8 campaign, factions and dynamic town economy amendment
 Docs 25–26 and three machine-readable manifests add 50 regional acts, five academy acts, 68 faction questline outlines, four careers, allegiance/reputation rules and dynamic buying/selling across towns. Design/reference tests supplied. Full authored scripts, faction runtime, markets, logistics and native verification remain planned; existing evidence and progress unchanged.
+
+## V8 Trainer Constellation amendment
+Doc 27, compact talent manifest, deterministic graph generator and host design test source added. Planned 689-node interconnected tree, 16 sectors, 64 clusters, 16 keystones, 190 maximum points. Runtime trainer XP, modifier handlers, battle affection and interactive app remain planned. Existing native and device evidence unchanged.
