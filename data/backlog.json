@@ -64,7 +64,8 @@
     "opening_acceptance": "Professor-led name and gender confirmation, school uniform at Aetheris, optional earned and shop outfits, persist selections and entitlements.",
     "prototype_evidence": "Synthetic lab only. No academy or campaign acceptance.",
     "v8_acceptance": "V8-A/B slice: identity selection (house/background/intended specialisation), positive and negative effects, north academy entrance, central park, representative hall, battle/centre, shop and south airport; retain existing starter, Dyanari, two-region, battle/capture, lesson and bond gates.",
-    "charizard_acceptance": "Professor dialogue, permanent Charizard contact after starter, two lab departures and first badge/call/class/free return to saved safe location; no duplicate starter claims or altered rival gates."
+    "charizard_acceptance": "Professor dialogue, permanent Charizard contact after starter, two lab departures and first badge/call/class/free return to saved safe location; no duplicate starter claims or altered rival gates.",
+    "themed_gym_acceptance": "Keep existing two-region slice; if original-region gym is present, prove themed/rental battle and badge/class flow; otherwise synthetic contract only."
   },
   {
     "id": "M2",
@@ -80,7 +81,8 @@
     "v6_acceptance": "Audit academy starter, 80 lesson bits, call queue, tool unlocks, bond ledger, schedule and island map memory",
     "native_acceptance": "Atomic save/migration/fault injection, PC 1800, command dedup, display recovery, performance and asset coverage.",
     "v8_acceptance": "Identity and modifier schema, stable IDs, save migration, event/reward deduplication, optional trait budget, bounded NPC tick and city graph reference tests. Benchmark streaming and memory.",
-    "charizard_acceptance": "Transport command deduplication, atomic save recovery, cancellation, stale waypoint/indoor/weather fallback, story/field gate checks and migration."
+    "charizard_acceptance": "Transport command deduplication, atomic save recovery, cancellation, stale waypoint/indoor/weather fallback, story/field gate checks and migration.",
+    "themed_gym_acceptance": "Validate 32 gym overlays, unchanged badge IDs, safe loaner escrow, seed persistence, retries, migration and atomic rewards."
   },
   {
     "id": "M3",
@@ -101,7 +103,8 @@
       "M3"
     ],
     "v2_acceptance": "Connect weather fronts to battle snapshots",
-    "v8_acceptance": "Integrate legal battle AI tiers, replay and challenge rule profiles; ecology consumes existing weather snapshots, never changes official competitive stats."
+    "v8_acceptance": "Integrate legal battle AI tiers, replay and challenge rule profiles; ecology consumes existing weather snapshots, never changes official competitive stats.",
+    "themed_gym_acceptance": "Shared gym rule profiles, cross-type tags, legal loaners, team validation, singles/doubles, field effects and adaptive progression."
   },
   {
     "id": "M5",
@@ -144,7 +147,8 @@
     "v3_acceptance": "Four investigations and shops, brothers/Giovanni finale",
     "v4_acceptance": "Four regional encounters, Black Rose revelations and Ariana confrontation",
     "v6_acceptance": "All 80 lessons, campus conspiracy stages and Dyanari integration",
-    "v8_acceptance": "Complete city scale targets, underground story levels, Rainbow Rocket infiltration, legendary/historical expeditions and regional ecology; preserve all seal gates and three endings."
+    "v8_acceptance": "Complete city scale targets, underground story levels, Rainbow Rocket infiltration, legendary/historical expeditions and regional ecology; preserve all seal gates and three endings.",
+    "themed_gym_acceptance": "All 32 themed original-region gyms playable; Kitchen Stadium random food rental mandatory in every trainer and leader team, all trainers required; preserve towns and badge order."
   },
   {
     "id": "M8",
@@ -159,7 +163,8 @@
     "v5_acceptance": "Check all Eclipse captures and independent player Mew acquisition; full rival roster includes Mew",
     "v6_acceptance": "All bond paths, reward alternatives, catch-up and traversal without HMs; no missed rewards",
     "v8_acceptance": "World Championship, career posts, repeatable expeditions, Pokémon cosmetics, challenge modes/NG+, portable saves, searchable PC, mod manager, themes, local soundtrack, speed/battery settings. Optional LAN only after offline foundation; separate opt-in.",
-    "charizard_acceptance": "Optional mount qualification and bond events; Charizard contact remains free postgame."
+    "charizard_acceptance": "Optional mount qualification and bond events; Charizard contact remains free postgame.",
+    "themed_gym_acceptance": "Optional themed rematches, leader contacts, Iron Trainer Championship and additional Frontier concepts without extra badges."
   },
   {
     "id": "M9",
@@ -174,6 +179,7 @@
     "v6_acceptance": "Native-client test all first destinations, 80 badge-class transactions and all endings with accessible campus",
     "native_acceptance": "Windows and Bazzite exports, Android arm64 APK, physical Thor dual screen, single screen touch/controller, cross-save, full offline play and provenance audit.",
     "v8_acceptance": "V8-A–F: identity balance and all combinations, city connectivity/scale, NPC persistence, playable coverage of optional systems, no lost story/lesson/rare capture, real Windows/Bazzite/Android and Thor tests, performance/thermal/rights audit.",
-    "charizard_acceptance": "All ten zero-badge lab departures; preserve gym progression and eleven starter claims, 80 class loops, safe travel across weather/platforms including physical Thor."
+    "charizard_acceptance": "All ten zero-badge lab departures; preserve gym progression and eleven starter claims, 80 class loops, safe travel across weather/platforms including physical Thor.",
+    "themed_gym_acceptance": "All 80 badge/class loops, 32 themed completions, early/late scaling, rental recovery/overflow and touch/controller parity on supported platforms including physical Thor."
   }
 ]
