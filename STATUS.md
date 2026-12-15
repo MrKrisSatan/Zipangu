@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | M0 | Portable pinned toolchain, Windows client_verified, synthetic tests and export checks | Final upstream dependency notices and release licence audit |
 | M0A | Windows four layouts client_verified. Linux and Android ARM64 compiled. Android plugin and picker packaged | BLOCKED on stock Thor, Android phone, physical controls and Bazzite testing. Native panel feature parity and physical roles remain open |
-| M0B | hg-field-v1 client_verified on Windows, 101 textures and frames. Private library scan complete | One exact edition only. Original town, collisions, interiors, warps, audio and other games pending |
+| M0B | hg-field-v1 client_verified on Windows, 101 textures and frames. Private library scan complete. New Bark outdoor grid and isolated walking study client_verified on Windows | One exact edition only. Original town, collisions, interiors, warps, audio and other games pending |
 | M1 | First-run interaction, one clothing reward and one purchase tested in the lab | Starter, Dyanari, battle, capture, academy, enrolment, transport, badge, call, lesson and bond acceptance pending |
 | M2–M9 | Design and host reference contracts | All campaign, asset, mechanics, scale and release gates remain open |
 

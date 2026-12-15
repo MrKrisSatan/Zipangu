@@ -8,3 +8,5 @@
 - Added original professor introduction, editable name and gender, persistent school uniform, a jacket reward and campus Storm coat sales. Preserved free access to separates and documented the HeartGold-first regional art plan.
 - Added portable Linux x86-64 tool downloads with hash verification.
 - Imported the US HeartGold field subset locally, added a scrolling pixel renderer and Android document staging. No extracted bytes ship in the executable or repository.
+
+- Added a bounded local New Bark movement grid and reversible Map study for the pinned US edition.

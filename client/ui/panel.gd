@@ -82,7 +82,14 @@ func draw_field() -> void:
 		box(Rect2(10,10,231,48),INK)
 		label(Vector2(24,31),"AETHERIS   /   FIELD LAB",15,GOLD)
 		label(Vector2(24,49),"Synthetic garden   ·   %s" % State.weather(view.data.steps),13)
-	if view.context != "dialogue":
+	if view.context == "study":
+		box(Rect2(10,10,260,48),INK)
+		label(Vector2(24,31),"NEW BARK   /   COLLISION STUDY",14,GOLD)
+		label(Vector2(24,49),"Preview tiles    ·    %d, %d" % [view.study_x,view.study_y],13)
+		button("back","Return",w-118,10,108,true)
+		if not show_controls:
+			return
+	elif view.context != "dialogue":
 		button("gear","Pokégear",w-118,10,108,view.context=="menu")
 		button("Weather","Weather",w-228,10,102)
 	if view.context == "pause":
@@ -107,6 +114,8 @@ func draw_field() -> void:
 	button("right","▶",114,h-107,48)
 	button("up","▲",62,h-159,48)
 	button("down","▼",62,h-55,48)
+	if view.context == "study":
+		return
 	button("confirm","A   Check",w-129,h-81,118,true,62)
 	button("back","B",w-68,h-137,56)
 	if w > 575:
@@ -118,6 +127,13 @@ func draw_gear() -> void:
 	var pad := 16.0
 	var d: Dictionary = view.data
 	var y := maxf(0,(canvas.y-(362 if wide else 562))/2)
+	if view.context == "study":
+		label(Vector2(24,y+50),"New Bark Town",24,GOLD)
+		label(Vector2(24,y+86),"Collision study   /   Preview tiles",16,MINT)
+		label(Vector2(24,y+124),"Walk with the field controls.",16)
+		label(Vector2(24,y+152),"Your academy save stays in place.",16)
+		button("back","Return to Aetheris",24,y+185,290,true)
+		return
 	label(Vector2(pad,y+36),"Pokégear",26)
 	label(Vector2(pad,y+57),"AETHERIS    /    SURVEY  01",13,MINT)
 	button("back","Back",w-100,y+12,84,true)
@@ -143,7 +159,10 @@ func draw_gear() -> void:
 		label(Vector2(32,y+383),"%s   /   ₽%d" % [State.OUTFITS[person.outfit],person.funds],17,MINT)
 		button("change","Change outfit   ·   %d owned" % State.clothes(d).size(),30,y+404,w-60)
 	elif title == "Map":
-		var origin := Vector2(w/2-102,y+336)
+		var step := 8 if view.grid_ready else 12
+		var origin := Vector2(w/2-8.5*step,y+333)
+		if view.grid_ready:
+			button("confirm","New Bark   ·   Collision study",30,y+425,w-60)
 		for z in State.MAP.size():
 			for x in State.MAP[z].length():
 				var tile: String = State.MAP[z][x]
@@ -156,7 +175,7 @@ func draw_gear() -> void:
 						colour = Color("57beff")
 					if point == Vector2i(d.x,d.y):
 						colour = Color("ff5353")
-					draw_rect(Rect2(origin+Vector2(x,z)*12,Vector2(11,11)),colour)
+					draw_rect(Rect2(origin+Vector2(x,z)*step,Vector2.ONE*(step-1)),colour)
 	else:
 		var found := int(d.found&1)+int((d.found>>1)&1)+int((d.found>>2)&1)
 		var details := [

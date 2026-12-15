@@ -57,7 +57,8 @@ func _ready() -> void:
 	if not images.is_empty():
 		local_art = true
 		island = LocalGarden.new()
-		island.setup(images)
+		state.grid = State.Town.load_grid()
+		island.setup(images,state.grid)
 		field.imported = true
 		arrival.imported = true
 		print("Verified field cache loaded: ",images.size())
@@ -113,7 +114,7 @@ func register(name_text: String, gender: String, source: String) -> void:
 func _process(delta: float) -> void:
 	if held_direction == "":
 		return
-	if state.context != "field":
+	if state.context not in ["field","study"]:
 		held_direction = ""
 		return
 	countdown -= delta
@@ -182,7 +183,12 @@ func refresh() -> void:
 		panel.notice = info if input.hint == "" else input.hint
 		panel.mode = MODES[mode]
 		panel.render(snapshot)
-	island.show_state(snapshot.data)
+	var pose: Dictionary = snapshot.data.duplicate(true)
+	if state.context == "study":
+		pose.x = state.study.x
+		pose.y = state.study.y
+		pose.study = true
+	island.show_state(pose)
 	layout()
 	if bridge and not arrival.visible:
 		bridge.publish(JSON.stringify(snapshot))
@@ -263,6 +269,8 @@ func native_event(raw: String) -> void:
 
 func convert_staged(source: String) -> void:
 	var result := FieldSource.convert(source)
+	if result == "ok":
+		result = State.Town.convert(source)
 	call_deferred("complete_import",result)
 
 func complete_import(result: String) -> void:
@@ -278,7 +286,8 @@ func complete_import(result: String) -> void:
 			local_art = true
 			field.imported = true
 			island = LocalGarden.new()
-			island.setup(images)
+			state.grid = State.Town.load_grid()
+			island.setup(images,state.grid)
 			viewport.add_child(island)
 			info = "HeartGold graphics ready."
 		else:
@@ -308,7 +317,7 @@ func _input(e: InputEvent) -> void:
 	if action != "":
 		field.show_controls = false
 		var source := "keyboard" if e is InputEventKey else "controller"
-		if action in State.DIR and state.context == "field":
+		if action in State.DIR and state.context in ["field","study"]:
 			held_direction = action
 			held_source = source
 			countdown = 0.32
@@ -394,7 +403,18 @@ func smoke() -> void:
 	for rect in gear.targets.values():
 		passed = verify_smoke(286, Rect2(Vector2.ZERO,gear.canvas).encloses(rect)) and passed
 	get_window().get_texture().get_image().save_png("user://landscape.png")
-	dispatch("back","keyboard",state.revision)
+	if "--town-smoke" in OS.get_cmdline_user_args():
+		var original := state.data.duplicate(true)
+		dispatch("confirm","controller",state.revision)
+		dispatch("left","keyboard",state.revision)
+		await RenderingServer.frame_post_draw
+		passed = verify_smoke(311, state.context == "study" and state.study == Vector2i(15,16) and field.visible) and passed
+		if "--private-preview" in OS.get_cmdline_user_args():
+			get_window().get_texture().get_image().save_png("user://local-study.png")
+		dispatch("back","controller",state.revision)
+		passed = verify_smoke(312, state.context == "field" and state.data == original) and passed
+	else:
+		dispatch("back","keyboard",state.revision)
 	var times := PackedFloat64Array()
 	var start := Time.get_ticks_usec()
 	for frame in 70:

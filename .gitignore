@@ -61,4 +61,8 @@ client/android/.build_version
 *.nds.tmp
 *.sav.*
 local-field.png
+local-study.png
+*.grid
+*.grid.tmp
+*.rgba.tmp
 zipangu-field-input.tmp

@@ -131,27 +131,35 @@ static func decode(bank: Dictionary, key: String, palette: String, size: int) ->
 		result.encode_u32(i*4,lookup[idx])
 	return result
 
-static func convert(source: String) -> String:
+static func read_tables(source: String, pins: Dictionary, tables: Dictionary) -> String:
 	var f := FileAccess.open(source,FileAccess.READ)
 	if not f or f.get_length() != 134217728 or FileAccess.get_sha256(source) != SOURCE:
 		return "Unsupported HeartGold revision"
 	f.seek(0x48)
 	var fat := f.get_32()
 	var length := f.get_32()
-	if fat > f.get_length()-length or length < 211*8:
+	if fat > f.get_length()-length or length % 8 != 0:
 		return "Invalid file table"
-	var tables := {}
-	for id in ARCHIVES:
+	for id in pins:
+		if id < 0 or id*8+8 > length:
+			return "Missing archive"
 		f.seek(fat+id*8)
 		var first := f.get_32()
 		var last := f.get_32()
-		if first >= last or last-first > 8388608 or last > f.get_length():
+		if first >= last or last-first > (19536660 if id == 194 else 8388608) or last > f.get_length():
 			return "Invalid archive size"
 		f.seek(first)
 		var data := f.get_buffer(last-first)
-		if digest(data,HashingContext.HASH_SHA1) != ARCHIVES[id]:
+		if digest(data,HashingContext.HASH_SHA1) != pins[id]:
 			return "Archive fingerprint mismatch"
 		tables[id] = data
+	return "ok"
+
+static func convert(source: String) -> String:
+	var tables := {}
+	var result := read_tables(source,ARCHIVES,tables)
+	if result != "ok":
+		return result
 	var sets := {}
 	var output := PackedByteArray()
 	var specs := plan()
@@ -166,16 +174,20 @@ static func convert(source: String) -> String:
 		output.append_array(decoded)
 	if digest(output,HashingContext.HASH_SHA256) != GOLDEN or FileAccess.get_sha256(source) != SOURCE:
 		return "Field pack verification failed"
-	if FileAccess.get_sha256(CACHE) == GOLDEN:
+	return publish(CACHE,GOLDEN,output)
+
+static func publish(path: String, expected: String, output: PackedByteArray) -> String:
+	if FileAccess.get_sha256(path) == expected:
 		return "ok"
-	var tmp := CACHE+".tmp"
+	var tmp := path+".tmp"
 	var dest := FileAccess.open(tmp,FileAccess.WRITE)
 	if not dest:
 		return "Cannot stage field cache"
 	dest.store_buffer(output)
 	dest.flush()
 	dest.close()
-	if FileAccess.get_sha256(tmp) != GOLDEN or DirAccess.rename_absolute(tmp,CACHE) != OK:
+	if FileAccess.get_sha256(tmp) != expected or DirAccess.rename_absolute(tmp,path) != OK:
+		DirAccess.remove_absolute(tmp)
 		return "Cannot publish field cache"
 	return "ok"
 

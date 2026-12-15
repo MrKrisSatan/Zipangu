@@ -18,7 +18,10 @@ var profile := {}
 var elapsed := 0.0
 
 
-func setup(images: Dictionary) -> void:
+var grid := PackedByteArray()
+
+func setup(images: Dictionary, town_grid: PackedByteArray) -> void:
+	grid = town_grid
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for key in images:
 		art[key] = ImageTexture.create_from_image(images[key])
@@ -33,10 +36,13 @@ func facing(delta: Vector2) -> int:
 
 func show_state(d: Dictionary) -> void:
 	var dest := Vector2(d.x,d.y)
-	if model.is_empty():
+	if model.is_empty() or d.has("study") != model.has("study"):
 		world = dest
 		from = dest
+		progress = 1.0
 		follower = dest + Vector2.RIGHT
+		if d.has("study") and not State.Town.permits(grid,Vector2i(follower)):
+			follower = dest
 		trailing = follower
 		tail_face = 9
 	elif dest != world:
@@ -70,11 +76,25 @@ func rect(p: Vector2, w: int, h: int, hex: String) -> void:
 	draw_rect(Rect2(p.round(),Vector2(w,h)),Color(hex))
 
 func tile(x: int, y: int) -> String:
+	if model.has("study"):
+		var spot := Vector2i(x,y)
+		var offset := State.Town.index_at(spot)
+		if offset < 0:
+			return " "
+		if State.Town.permits(grid,spot):
+			return "."
+		if grid[offset] == 21:
+			return "~"
+		if grid[offset] == 109:
+			return ">"
+		return "H" if grid[offset] in [0,105] else "T"
 	if y < 0 or y >= State.MAP.size() or x < 0 or x >= State.MAP[y].length():
 		return " "
 	return State.MAP[y][x]
 
 func path_at(x: int, y: int) -> bool:
+	if model.has("study"):
+		return false
 	return tile(x,y) == "=" or (y == 6 and x >= 2 and x <= 14) or (x == 7 and y == 5)
 
 func ground(x: int,y: int,p: Vector2) -> void:
@@ -98,14 +118,19 @@ func ground(x: int,y: int,p: Vector2) -> void:
 		if seed_id%3 == 0:
 			blit("pond_sub",p,Rect2(1,2,14,14),Vector2(14,14))
 	elif kind == ".":
-		if (y>=7 and x>=6 and x<=11) or (y==4 and x>=9 and x<=11):
+		if model.has("study"):
+			if seed_id in [0,9]:
+				stamp("flower01" if x%2 else "flower02",p)
+			elif seed_id%4 == 0:
+				stamp("grass01_a",p)
+		elif (y>=7 and x>=6 and x<=11) or (y==4 and x>=9 and x<=11):
 			blit("egrass",p,Rect2(0,0,16,16),CELL)
 			stamp("egrass_u",p-Vector2(0,6))
 		elif (x in [4,5,6,10,11] and y in [2,3]) or (y==5 and x in [4,5,11]) or seed_id == 2:
 			stamp("flower01" if (x+y)%2 else "flower02",p)
 		elif seed_id%4 == 1:
 			stamp("grass01_a",p)
-	if y == 1 and x in [4,5,6,10,11,12]:
+	if not model.has("study") and y == 1 and x in [4,5,6,10,11,12]:
 		blit("wall01_g",p,Rect2((x&1)*16,0,16,16),CELL)
 
 func tree(p: Vector2, foreground: bool) -> void:
@@ -184,6 +209,47 @@ func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
 		else:
 			rect(body+Vector2(2,0),4,5,fabric)
 
+func study_block(spot: Vector2i, p: Vector2) -> void:
+	# Preview architecture follows contiguous obstacle edges. No model geometry yet.
+	var x := spot.x
+	var y := spot.y
+	var left := tile(x-1,y) == "H"
+	var right := tile(x+1,y) == "H"
+	var door: bool = grid[State.Town.index_at(spot)] == 105
+	if not left and not right and not door:
+		blit("rock01",p-Vector2(1,5),Rect2(0,0,32,32),Vector2(18,20))
+		return
+	if tile(x,y+1) != "H":
+		rect(p,16,15,"805256")
+		rect(p,16,12,"ffe8be")
+		rect(p,16,2,"bc8a75")
+		if door:
+			rect(p+Vector2(1,0),14,15,"613d4b")
+			blit("wk_door1",p+Vector2(2,-2),Rect2(0,0,16,31),Vector2(12,16))
+		else:
+			rect(p+Vector2(3,2),10,9,"714f58")
+			rect(p+Vector2(4,3),8,6,"83c8da")
+			rect(p+Vector2(4,3),8,1,"e4ffff")
+			rect(p+Vector2(7,3),1,6,"f0dfb6")
+			rect(p+Vector2(2,10),12,1,"bb7869")
+	else:
+		rect(p,16,15,"79394c")
+		for i in 3:
+			var line := p+Vector2(0,5*i)
+			rect(line,16,4,"c35254")
+			rect(line,16,1,"fc876c")
+			for j in 2:
+				rect(line+Vector2(j*8+(i%2)*4,1),1,3,"983b4a")
+		if tile(x,y-1) != "H":
+			rect(p,16,3,"693a50")
+			rect(p+Vector2(0,1),16,1,"fba46b")
+		if tile(x,y+2) != "H":
+			rect(p+Vector2(-1,13),18,3,"643747")
+	if not left:
+		rect(p,2,15,"6a4052")
+	if not right:
+		rect(p+Vector2(14,0),2,15,"6a4052")
+
 func _draw() -> void:
 	if model.is_empty() or art.is_empty():
 		return
@@ -202,6 +268,14 @@ func _draw() -> void:
 			var spot := Vector2i(x,y)
 			var p := origin+Vector2(spot)*CELL
 			var kind := tile(x,y)
+			if model.has("study"):
+				if kind == "T" or (kind==" " and (x+y)%2==0):
+					tree(p,tile(x,y-1)==".")
+				elif kind == "H":
+					study_block(spot,p)
+				elif kind == ">":
+					blit("board_ab",p,Rect2(0,0,32,32),CELL)
+				continue
 			if spot in [Vector2i(1,3),Vector2i(14,4),Vector2i(7,9)]:
 				blit("rock01",p-Vector2(1,4),Rect2(0,0,32,32),Vector2(18,19))
 			elif kind == "T" or (kind==" " and (x+y)%2==0):
@@ -212,7 +286,7 @@ func _draw() -> void:
 				actor(p,"mount",13,false)
 			elif spot == Vector2i(8,2):
 				shop(p)
-		for i in State.STATIONS.size():
+		for i in (0 if model.has("study") else State.STATIONS.size()):
 			var gauge: Vector2i = State.STATIONS[i]
 			if y == gauge.y:
 				post(origin+Vector2(gauge)*CELL,i)

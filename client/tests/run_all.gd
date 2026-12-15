@@ -11,6 +11,8 @@ func check(ok: bool, label: String) -> void:
 		push_error(label)
 
 func _initialize() -> void:
+	test_study()
+	test_town_reader()
 	test_texture_reader()
 	test_inputs()
 	test_profile()
@@ -205,3 +207,63 @@ func test_texture_reader() -> void:
 	check(reader.decode(bank,"test","missing",8).is_empty(), "missing palette")
 	check(reader.plan().size() == 101, "field subset coverage")
 	check(reader.convert("res://project.godot") != "ok", "wrong source refused")
+
+func test_town_reader() -> void:
+	var reader = preload("res://platform/town.gd")
+	var matrix := PackedByteArray([2,1,1,1,1,65,9,0,60,0,3,4,7,0,10,0])
+	var cell: Dictionary = reader.locate(matrix,60)
+	check(cell == {"x":1,"y":0,"altitude":4,"land":10}, "matrix section order")
+	check(reader.locate(matrix,11).is_empty(), "missing town")
+	for entry in [[0,0],[1,255],[2,0],[3,2],[4,250],[6,60],[14,255]]:
+		var bad := matrix.duplicate()
+		bad[entry[0]] = entry[1]
+		if entry[0] == 14:
+			bad[15] = 255
+		check(reader.locate(bad,60).is_empty(), "invalid matrix %d" % entry[0])
+	check(reader.locate(matrix.slice(0,-1),60).is_empty(), "short matrix")
+	check(reader.locate(matrix+PackedByteArray([0]),60).is_empty(), "trailing matrix")
+	var land := PackedByteArray()
+	land.resize(20+2048+48+28+16)
+	for pair in [[0,2048],[4,48],[8,28],[12,16],[16,0x1234],[20,0x8000],[2124,28],[2132,20],[2140,8]]:
+		land.encode_u32(pair[0],pair[1])
+	for pos in [2116,2136,2144]:
+		var tag: String = {2116:"BMD0",2136:"MDL0",2144:"BDHC"}[pos]
+		for i in 4:
+			land[pos+i] = tag.unicode_at(i)
+	land.encode_u16(2128,16)
+	land.encode_u16(2130,1)
+	var surface: Dictionary = reader.land_data(land)
+	check(surface.get("buildings") == 1 and surface.tiles.size() == 2048, "land boundaries")
+	check(not reader.permits(surface.tiles,Vector2i.ZERO) and reader.permits(surface.tiles,Vector2i.ONE), "foot grid")
+	for pos in [Vector2i(-1,1),Vector2i(32,0),Vector2i(0,32)]:
+		check(not reader.permits(surface.tiles,pos), "no row wrap")
+	for pos in [0,4,8,12,16,18,2116,2124,2130,2132,2136,2140,2144,2148]:
+		var bad := land.duplicate()
+		bad[pos] ^= 1
+		check(reader.land_data(bad).is_empty(), "invalid land section at %d" % pos)
+	check(reader.land_data(land.slice(0,-1)).is_empty(), "truncated terrain")
+	check(reader.land_data(land+PackedByteArray([0])).is_empty(), "trailing terrain")
+	check(reader.land_data(PackedByteArray()).is_empty(), "empty land")
+
+func test_study() -> void:
+	var game := State.new()
+	var register := game.command("register","touch")
+	register.payload = {"name":"Lee","gender":"Boy"}
+	game.apply(register)
+	var initial := game.data.duplicate(true)
+	game.persist = func(_d): return false
+	game.apply(game.command("Map","keyboard"))
+	game.apply(game.command("confirm","controller"))
+	check(game.context == "field","missing pack keeps garden")
+	game.grid.resize(2048)
+	game.grid[State.Town.index_at(Vector2i(16,15))+1] = 128
+	game.grid[State.Town.index_at(Vector2i(17,16))] = 21
+	game.apply(game.command("Map","keyboard"))
+	game.apply(game.command("confirm","controller"))
+	check(game.context == "study","local study")
+	for action in ["up","right"]:
+		check(game.apply(game.command(action,"keyboard")) == "blocked","exclude blocked or special")
+	check(game.apply(game.command("left","touch")) == "ok" and game.study == Vector2i(15,16),"study movement")
+	check(game.apply(game.command("Trainer","touch")) == "invalid","study isolates tabs")
+	game.apply(game.command("back","controller"))
+	check(game.context == "field" and game.data == initial,"study preserves save")

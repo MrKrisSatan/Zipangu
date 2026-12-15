@@ -44,6 +44,7 @@
       "bounded_header_tests": "data_ready",
       "asset_extraction": "client_verified for hg-field-v1 only",
       "town": "planned",
+      "new_bark_grid": "client_verified",
       "gate": "M0A physical acceptance pending",
       "evidence": "worklog/M0B.md",
       "other_sources": "planned"

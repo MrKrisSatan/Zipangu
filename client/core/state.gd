@@ -5,6 +5,9 @@ const GENDERS := ["Boy", "Girl", "Non-binary", "Prefer not to say"]
 const OUTFITS := {"academy_uniform":"School uniform", "survey_jacket":"Survey jacket", "raincoat":"Storm coat"}
 const SHOP := Vector2i(8,3)
 const PRICE := 2400
+const Town = preload("res://platform/town.gd")
+var grid := PackedByteArray()
+var study := Vector2i(16,16)
 var pending_sale := false
 const DIR := {"left":Vector2i.LEFT, "right":Vector2i.RIGHT, "up":Vector2i.UP, "down":Vector2i.DOWN}
 const STATIONS := [Vector2i(3,3), Vector2i(13,4), Vector2i(10,9)]
@@ -103,6 +106,7 @@ static func weather(steps: int) -> String:
 
 func snapshot() -> Dictionary:
 	return {"session_id":session, "revision":revision, "context":context, "tab":tab,
+		"grid_ready":grid.size() == 2048, "study_x":study.x,"study_y":study.y,
 		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data)}
 
 func apply(c: Command) -> String:
@@ -117,7 +121,23 @@ func apply(c: Command) -> String:
 	var a := c.action
 	var next := data.duplicate(true)
 	var line := ""
-	if a == "register":
+	if context == "study":
+		if a in ["back","gear","pause","confirm"]:
+			context = "field"
+		elif DIR.has(a):
+			var destination := study + Vector2i(DIR[a])
+			if not Town.permits(grid,destination):
+				return "blocked"
+			study = destination
+		else:
+			return "invalid"
+	elif context == "menu" and tab == 2 and a == "confirm" and grid.size() == 2048:
+		var spawn := Vector2i(16,16)
+		if not data.has("profile") or not Town.permits(grid,spawn):
+			return "invalid"
+		study = spawn
+		context = "study"
+	elif a == "register":
 		if context != "field" or data.has("profile") or c.payload.size() != 2:
 			return "invalid"
 		if not valid_name(c.payload.get("name")) or c.payload.get("gender") not in GENDERS:

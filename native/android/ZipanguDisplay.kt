@@ -296,7 +296,11 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
             val title = actions[index]
             val body = when (title) {
                 "Weather" -> listOf("Clear","Breeze","Rain","Cloud")[(d.getInt("steps") / 24) % 4]
-                "Map" -> "Garden   " + d.getInt("x") + ", " + d.getInt("y")
+                "Map" -> when {
+                    field == "study" -> "New Bark study  ·  Back to return"
+                    s.optBoolean("grid_ready") -> "Confirm to start New Bark collision study"
+                    else -> "Garden   " + d.getInt("x") + ", " + d.getInt("y")
+                }
                 "Trainer" -> "Steps   " + d.getInt("steps")
                 "Bag" -> if (d.getBoolean("reward")) "Sky pin" else "Empty"
                 else -> s.getString("task")

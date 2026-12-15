@@ -11,6 +11,12 @@ func _initialize() -> void:
 	if result != "ok":
 		quit(1)
 		return
+	var town := preload("res://platform/town.gd")
+	result = town.convert(args[0])
+	print("Town grid import: ",result)
+	if result != "ok" or town.load_grid().size() != 2048:
+		quit(1)
+		return
 	var images := Source.load_images()
 	print("Verified local field textures: ",images.size())
 	quit(0 if images.size() == Source.plan().size() else 1)

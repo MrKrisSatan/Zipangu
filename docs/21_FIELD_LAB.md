@@ -14,6 +14,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1
 
 The import command accepts `-Rom` followed by an explicit local path. Windows uses the per-user Zipangu/FieldLab directory under AppData/Roaming. Keep that directory private. The menu identifies LOCAL GRAPHICS or SYNTHETIC PREVIEW. The build process excludes player files and artwork. Changing computers requires a separate local import. The approved subset and proof are in [M0B](../worklog/M0B.md). The miniature academy map and survey are original.
 
+## Local New Bark study
+
+Run the import again on machines with only the first field cache. The same command now verifies a separate private grid. Choose **Map → New Bark · Collision study** or press M then Enter. Walk with the usual controls and use Back to return. Android uses the same conversion through Import HG. A missing or damaged grid leaves the garden map available.
+
+This diagnostic view combines the real outdoor movement grid with preview architecture and field textures. Doorways, water and special tiles are closed. No campaign trip, story event, step counter, reward, starter claim or save write occurs. The location resets when you leave.
+
 ## Controls
 
 | Action | Keyboard | Controller |
