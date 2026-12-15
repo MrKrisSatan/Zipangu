@@ -149,6 +149,8 @@ func dispatch(action: String, source: String, revision: int) -> void:
 		return
 	if not slot.locked:
 		info = ""
+	if not action in State.DIR:
+		held_direction = ""
 	match action:
 		"layout","swap":
 			if attached:
@@ -244,16 +246,17 @@ func smoke() -> void:
 		mode = i
 		refresh()
 		await get_tree().process_frame
-		passed = passed and field.visible and (gear.visible == (i != 0))
+		passed = verify_smoke(249, field.visible and (gear.visible == (i != 0))) and passed
 		if i == 3:
-			passed = passed and desktop.visible and gear.get_parent() == desktop
+			passed = verify_smoke(251, desktop.visible and gear.get_parent() == desktop) and passed
 			dispatch("swap","keyboard",state.revision)
-			passed = passed and field.get_parent() == desktop
+			passed = verify_smoke(253, field.get_parent() == desktop) and passed
 			desktop.close_requested.emit()
-			passed = passed and not desktop.visible and mode == 0
+			passed = verify_smoke(255, not desktop.visible and mode == 0) and passed
 	mode = 1
 	swapped = false
 	refresh()
+	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var pos: Vector2 = gear.position + gear.offset + gear.targets["Weather"].get_center()*gear.scale_ui
 	for press in [true,false]:
@@ -261,12 +264,12 @@ func smoke() -> void:
 		tap.position = pos
 		tap.pressed = press
 		get_window().push_input(tap,true)
-	passed = passed and state.tab == 3 and state.revision == 1
+	passed = verify_smoke(267, state.tab == 3 and state.revision == 1) and passed
 	var pad := InputEventJoypadButton.new()
 	pad.button_index = JOY_BUTTON_B
 	pad.pressed = true
 	get_window().push_input(pad,true)
-	passed = passed and state.context == "field" and state.revision == 2
+	passed = verify_smoke(272, state.context == "field" and state.revision == 2) and passed
 	pad.pressed = false
 	get_window().push_input(pad,true)
 	dispatch("Quests","mouse",state.revision)
@@ -274,7 +277,31 @@ func smoke() -> void:
 	await RenderingServer.frame_post_draw
 	var image := get_window().get_texture().get_image()
 	image.save_png("user://smoke.png")
+	mode = 0
+	dispatch("Map","keyboard",state.revision)
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(284, gear.visible and not field.visible and gear.wide) and passed
+	for rect in gear.targets.values():
+		passed = verify_smoke(286, Rect2(Vector2.ZERO,gear.canvas).encloses(rect)) and passed
+	get_window().get_texture().get_image().save_png("user://landscape.png")
+	dispatch("back","keyboard",state.revision)
+	var times := PackedFloat64Array()
+	var start := Time.get_ticks_usec()
+	for frame in 70:
+		await RenderingServer.frame_post_draw
+		var now := Time.get_ticks_usec()
+		if frame >= 10:
+			times.append((now-start)/1000.0)
+		start = now
+	times.sort()
+	print("Field 60 frames, median ms=",times[29]," p95 ms=",times[56])
 	dispatch("left","keyboard",state.revision)
-	passed = passed and state.data.x == 7
+	passed = verify_smoke(300, state.data.x == 7) and passed
 	print("WINDOW SMOKE ", passed, " desktop=",desktop != null)
 	get_tree().quit(0 if passed else 1)
+
+func verify_smoke(line: int, ok: bool) -> bool:
+	if not ok:
+		push_error("Window assertion %d failed at revision %d in mode %d" % [line,state.revision,mode])
+	return ok

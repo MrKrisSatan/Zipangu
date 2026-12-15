@@ -18,6 +18,8 @@ var canvas := Vector2.ZERO
 var notice := ""
 var mode := ""
 var native := false
+var wide := false
+var column := 0.0
 
 func render(snapshot: Dictionary) -> void:
 	view = snapshot
@@ -34,7 +36,7 @@ func label(at: Vector2, line: String, pt := 18, colour := MILK, width := -1.0, a
 
 func button(id: String, title: String, x: float, y: float, w: float, active := false, h := 48.0) -> void:
 	var r := Rect2(x,y,w,h)
-	targets[id] = r
+	targets[id] = Rect2(r.position+Vector2(column,0),r.size)
 	box(r,GOLD if active else NAVY)
 	label(Vector2(x,y+h*0.5+6),title,16,INK if active else MILK,w,HORIZONTAL_ALIGNMENT_CENTER)
 
@@ -43,9 +45,12 @@ func _draw() -> void:
 	if view.is_empty() or size.x < 1 or size.y < 1:
 		return
 	scale_ui = minf(size.x / (374 if gear else 480), size.y / (562 if gear else 352))
+	wide = gear and size.x > size.y*1.55
+	if wide:
+		scale_ui = minf(size.x/748,size.y/362)
 	if OS.get_name() != "Android":
 		scale_ui = minf(1.35,scale_ui)
-	canvas = Vector2(minf(size.x/scale_ui,680 if gear else 1150),size.y/scale_ui)
+	canvas = Vector2(minf(size.x/scale_ui,(1100 if wide else 680) if gear else 1150),size.y/scale_ui)
 	offset = (size-canvas*scale_ui)/2
 	if gear:
 		draw_rect(Rect2(Vector2.ZERO,size),INK)
@@ -91,10 +96,10 @@ func draw_field() -> void:
 		label(Vector2(172,h-30),view.task,15,MILK,w-314,HORIZONTAL_ALIGNMENT_CENTER)
 
 func draw_gear() -> void:
-	var w := canvas.x
+	var w := canvas.x/2 if wide else canvas.x
 	var pad := 16.0
 	var d: Dictionary = view.data
-	var y := maxf(0,(canvas.y-562)/2)
+	var y := maxf(0,(canvas.y-(362 if wide else 562))/2)
 	label(Vector2(pad,y+36),"Pokégear",26)
 	label(Vector2(pad,y+57),"AETHERIS    /    SURVEY  01",13,MINT)
 	button("back","Back",w-100,y+12,84,true)
@@ -102,6 +107,10 @@ func draw_gear() -> void:
 	for i in 9:
 		button(State.TABS[i],State.TABS[i],pad+(i%3)*(bw+6),y+74+int(i/3.0)*54,bw,view.tab==i)
 	button("Settings","Settings",pad,y+236,w-32,view.tab==9)
+	if wide:
+		column = w
+		draw_set_transform(offset+Vector2(column*scale_ui,0),0,Vector2.ONE*scale_ui)
+		y -= 222
 	box(Rect2(pad,y+296,w-32,184),Color("334c69"))
 	var title: String = State.TABS[view.tab]
 	label(Vector2(32,y+327),title,21,GOLD)
@@ -137,6 +146,10 @@ func draw_gear() -> void:
 			"Wind readings    %d / 3\n%s" % [found,view.task],
 			"Surveyor   /   Aetheris\n%d steps   ·   %d pins" % [d.steps,int(d.reward)]]
 		draw_multiline_string(ThemeDB.fallback_font,Vector2(32,y+359),details[view.tab],HORIZONTAL_ALIGNMENT_LEFT,w-68,18,5,MILK)
+	if wide:
+		column = 0.0
+		draw_set_transform(offset,0,Vector2.ONE*scale_ui)
+		y += 22
 	button("previous","‹   Previous",pad,y+496,(w-38)/2)
 	button("next","Next   ›",w/2+3,y+496,(w-38)/2)
 

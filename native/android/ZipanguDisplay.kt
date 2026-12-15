@@ -1,0 +1,269 @@
+package org.zipangu.fieldlab
+
+import android.app.Activity
+import android.app.Presentation
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.hardware.display.DisplayManager
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.DisplayMetrics
+import android.view.Display
+import android.view.WindowManager
+import android.widget.Button
+import android.widget.GridLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import org.godotengine.godot.Godot
+import org.godotengine.godot.plugin.GodotPlugin
+import org.godotengine.godot.plugin.SignalInfo
+import org.godotengine.godot.plugin.UsedByGodot
+import org.json.JSONObject
+import java.util.UUID
+
+/** A Presentation owns no gameplay or save state. Only immutable view data crosses the bridge. */
+class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayListener {
+    private val ui = Handler(Looper.getMainLooper())
+    private var manager: DisplayManager? = null
+    private var panel: Gear? = null
+    private var latest: JSONObject? = null
+    private var active = false
+    private var ready = false
+    private var closed = false
+    private var enabled = true
+    private val pickRequest = 7351
+
+    override fun getPluginName() = "ZipanguDisplay"
+    override fun getPluginSignals() = setOf(SignalInfo("displayEvent", String::class.java))
+
+    private fun send(event: JSONObject) {
+        if (!closed && ready) emitSignal("displayEvent", event.toString())
+    }
+
+    private fun report(message: String, attached: Boolean = false) {
+        send(JSONObject().put("attached", attached).put("notice", message))
+    }
+
+    @UsedByGodot fun probe() {
+        ui.post {
+            if (!closed) {
+                enabled = true
+                ready = true
+                discover()
+            }
+        }
+    }
+
+    @UsedByGodot fun detach() {
+        ui.post { enabled = false; dismissPanel() }
+    }
+
+    @UsedByGodot fun publish(json: String) {
+        ui.post {
+            if (!closed) {
+                latest = JSONObject(json)
+                panel?.render()
+            }
+        }
+    }
+
+    private fun dismissPanel() {
+        val previous = panel
+        panel = null
+        previous?.dismiss()
+    }
+
+    private fun discover() {
+        if (!active || !enabled || !ready || closed) return
+        val host = activity ?: return
+        val displays = manager ?: return
+        val mainId = host.display?.displayId
+        val eligible = displays.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION)
+            .filter { it.displayId != mainId && it.isValid && it.state != Display.STATE_OFF }
+        if (panel != null && eligible.any { it.displayId == panel?.display?.displayId }) {
+            report(if (panel?.calibrated == true) "Second screen active" else "Tap the target on the other screen", panel?.calibrated == true)
+            return
+        }
+        dismissPanel()
+        val display = eligible.firstOrNull()
+        if (display == null) {
+            report("Single screen · no presentation display")
+            return
+        }
+        try {
+            val next = Gear(host, display)
+            panel = next
+            next.setOnDismissListener {
+                if (panel === next) {
+                    panel = null
+                    report("Display lost · single screen")
+                }
+            }
+            next.show()
+            report("Tap the target on the other screen")
+        } catch (_: RuntimeException) {
+            dismissPanel()
+            report("Display unavailable · single screen")
+        }
+    }
+
+    override fun onMainResume() {
+        if (closed || active) return
+        active = true
+        manager = activity?.getSystemService(DisplayManager::class.java)
+        manager?.registerDisplayListener(this, ui)
+        discover()
+    }
+
+    override fun onMainPause() {
+        active = false
+        manager?.unregisterDisplayListener(this)
+        manager = null
+        dismissPanel()
+        report("Single screen")
+    }
+
+    override fun onMainDestroy() {
+        closed = true
+        onMainPause()
+        latest = null
+        ui.removeCallbacksAndMessages(null)
+    }
+
+    override fun onDisplayAdded(id: Int) = discover()
+    override fun onDisplayRemoved(id: Int) = discover()
+    override fun onDisplayChanged(id: Int) = discover()
+
+    @UsedByGodot fun pick() {
+        ui.post {
+            val host = activity ?: return@post
+            try {
+                val open = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "*/*"
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                host.startActivityForResult(open, pickRequest)
+            } catch (_: RuntimeException) {
+                report("No document picker available")
+            }
+        }
+    }
+
+    override fun onMainActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode != pickRequest || closed) return
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null || uri.scheme != "content") {
+            send(JSONObject().put("notice","Selection cancelled"))
+            return
+        }
+        val resolver = activity?.contentResolver ?: return
+        Thread {
+            val message = try {
+                val readable = resolver.openInputStream(uri)?.use { it.read() >= 0 } == true
+                if (readable) "Readable file · no import" else "Empty or unavailable"
+            } catch (_: Exception) { "Read access unavailable" }
+            ui.post { send(JSONObject().put("notice",message)) }
+        }.start()
+    }
+
+    private inner class Gear(ctx: Context, screen: Display) : Presentation(ctx, screen) {
+        var calibrated = false
+        private lateinit var content: LinearLayout
+        private lateinit var detail: TextView
+        private val actions = listOf("Party","Bag","Map","Weather","Dex","Academy","Contacts","Quests","Trainer","Settings")
+        private val controls = mutableListOf<Button>()
+        private var shown: JSONObject? = null
+
+        override fun onCreate(savedInstanceState: Bundle?) {
+            super.onCreate(savedInstanceState)
+            window?.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
+            val metrics = DisplayMetrics()
+            @Suppress("DEPRECATION")
+            display.getRealMetrics(metrics)
+            content = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(24,24,24,24)
+                setBackgroundColor(Color.rgb(25,40,64))
+            }
+            setContentView(ScrollView(context).apply { addView(content) })
+            detail = TextView(context).apply {
+                setTextColor(Color.WHITE)
+                textSize = 19f
+                text = "Zipangu · touch check\n" + display.name + "  " +
+                    metrics.widthPixels + " × " + metrics.heightPixels + "  " +
+                    metrics.densityDpi + " dpi  " + display.refreshRate.toInt() + " Hz  flags " + display.flags
+            }
+            content.addView(detail)
+            content.addView(Button(context).apply {
+                text = "Tap to use this display"
+                setOnClickListener {
+                    if (panel !== this@Gear) return@setOnClickListener
+                    calibrated = true
+                    content.removeView(this)
+                    addControls()
+                    render()
+                    report("Second screen active", true)
+                }
+            })
+        }
+
+        private fun addControls() {
+            val grid = GridLayout(context).apply { columnCount = 2 }
+            content.addView(grid)
+            for (action in actions + listOf("confirm","back","detach")) {
+                val btn = Button(context).apply {
+                    text = if (action == "detach") "Single screen" else action
+                    layoutParams = GridLayout.LayoutParams().apply {
+                        width = 0
+                        columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                    }
+                    var captured: JSONObject? = null
+                    setOnTouchListener { _, event ->
+                        when (event.actionMasked) {
+                            android.view.MotionEvent.ACTION_DOWN -> captured = shown
+                            android.view.MotionEvent.ACTION_CANCEL -> captured = null
+                        }
+                        false
+                    }
+                    setOnClickListener {
+                        val s = captured ?: return@setOnClickListener
+                        captured = null
+                        if (panel !== this@Gear || !active) return@setOnClickListener
+                        send(JSONObject().put("id", UUID.randomUUID().toString())
+                            .put("session_id",s.getString("session_id")).put("revision",s.getLong("revision"))
+                            .put("context",s.getString("context")).put("action",action))
+                    }
+                }
+                controls.add(btn)
+                grid.addView(btn)
+            }
+        }
+
+        fun render() {
+            if (!calibrated) return
+            val s = latest ?: return
+            val d = s.getJSONObject("data")
+            val index = s.getInt("tab")
+            val field = s.getString("context")
+            val title = actions[index]
+            val body = when (title) {
+                "Weather" -> listOf("Clear","Breeze","Rain","Cloud")[(d.getInt("steps") / 24) % 4]
+                "Map" -> "Garden   " + d.getInt("x") + ", " + d.getInt("y")
+                "Trainer" -> "Steps   " + d.getInt("steps")
+                "Bag" -> if (d.getBoolean("reward")) "Sky pin" else "Empty"
+                else -> s.getString("task")
+            }
+            detail.text = "Pokégear   /   " + title + "\n" + (s.optString("message").ifEmpty { body })
+            controls.forEachIndexed { i, button ->
+                if (button.isPressed) button.cancelPendingInputEvents()
+                button.isEnabled = i >= actions.size || field in listOf("field","menu")
+                button.alpha = if (i == index) 1f else 0.8f
+            }
+            shown = s
+        }
+    }
+}

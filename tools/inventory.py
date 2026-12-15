@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 from tools.preflight import inspect
+from tools.headers import inspect_header
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,8 +26,13 @@ def identify(path):
             result["evidence"] = "invalid code"
             return result
         result.update(game_code=product.decode(), revision=header[rev],
-                      language="likely English (regional code E)" if product.endswith(b"E") else None,
+                      language="likely English (regional code E)" if product.endswith(b"E") else ("likely English (US/EU edition)" if product in (b"IRBO", b"IREO") else None),
                       evidence="header hints only", resources="DS filesystem untested" if ds else "GBA layout untested")
+        try:
+            result.update(inspect_header(header,result["bytes"],ds))
+            result["header_checked"] = True
+        except ValueError as exc:
+            result.update(header_checked=False, reason=str(exc))
     return result
 
 def main():
