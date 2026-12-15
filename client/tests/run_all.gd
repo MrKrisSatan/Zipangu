@@ -11,6 +11,7 @@ func check(ok: bool, label: String) -> void:
 		push_error(label)
 
 func _initialize() -> void:
+	test_admission()
 	test_study()
 	test_town_reader()
 	test_texture_reader()
@@ -267,3 +268,79 @@ func test_study() -> void:
 	check(game.apply(game.command("Trainer","touch")) == "invalid","study isolates tabs")
 	game.apply(game.command("back","controller"))
 	check(game.context == "field" and game.data == initial,"study preserves save")
+
+func test_admission() -> void:
+	var rules = State.Identity
+	var game := State.new()
+	var path := "user://academy-"+game.session
+	var slot := Slot.new(path)
+	game.persist = slot.save
+	var reg := game.command("register","touch")
+	reg.payload = {"name":"Lee","gender":"Girl"}
+	game.apply(reg)
+	var old := game.data.duplicate(true)
+	var legacy := Slot.new(path).read()
+	check(legacy == old and not legacy.has("identity"),"old save stays unassigned")
+	for action in ["Academy","confirm","right","back"]:
+		check(game.apply(game.command(action,"keyboard")) == "ok","defer "+action)
+	check(game.data == old and game.context == "field" and slot.generation == 1,"defer leaves original")
+	for action in ["Academy","confirm","right","right","confirm","left","left","left","left",
+			"left","left","left","confirm","right","confirm","back","confirm"]:
+		check(game.apply(game.command(action,"controller")) == "ok","review "+action)
+	check(game.context == "admission" and game.page == 3,"review required")
+	var sign := game.command("confirm","touch")
+	game.persist = func(_d): return false
+	check(game.apply(sign) == "storage" and game.data == old and game.page == 3,"enrolment rollback")
+	game.persist = slot.save
+	check(game.apply(sign) == "ok" and game.apply(sign) == "duplicate","one signature")
+	var id: Dictionary = game.data.identity
+	check(id.house == "celebi" and id.background == "professor_assistant" and id.aim == "ranger","stable selection")
+	check(game.data.profile == old.profile and Slot.new(path).read() == game.data,"upgrade preserves profile")
+	check(slot.decode(path+".1").payload == old,"legacy backup retained")
+	game.apply(game.command("Academy","touch"))
+	game.apply(game.command("confirm","touch"))
+	check(game.context != "admission" and game.context != "journal","no reroll or early reward")
+	var bad := game.data.duplicate(true)
+	bad.identity.house = "other"
+	check(not slot.save(bad),"reject unknown house")
+	bad = game.data.duplicate(true)
+	bad.identity.entry = "report"
+	check(not slot.save(bad),"reject premature event")
+	bad = game.data.duplicate(true)
+	bad.identity.licence = true
+	check(not slot.save(bad),"no free licence")
+	game.data.merge({"reward":true,"found":7,"met":true},true)
+	for action in ["Academy","confirm","next","back","Academy","confirm"]:
+		game.apply(game.command(action,"controller"))
+	check(game.context == "journal" and game.data.identity.entry == "","social choice cancellable")
+	var event := game.command("confirm","touch")
+	game.persist = func(_d): return false
+	check(game.apply(event) == "storage" and game.data.identity.entry == "","event rollback")
+	game.persist = slot.save
+	check(game.apply(event) == "ok" and game.apply(event) == "duplicate","one social entry")
+	var restored := Slot.new(path).read()
+	check(restored == game.data and restored.identity.entry == "report" and restored.reward,"journal survives restart")
+	check(rules.award(restored.identity) == [130,90],"combined effects capped and rounded")
+	check(rules.adjust(11,100) == 14 and rules.adjust(10,-100) == 8,"clamp once before rounding")
+	var valid_combos := 0
+	for house in rules.HOUSES:
+		for background in rules.BACKGROUNDS:
+			for aim in rules.AIMS:
+				var item := {"house":house,"background":background,"aim":aim,"entry":"workshop"}
+				var points: Array = rules.award(item)
+				if rules.valid(item,true) and points[0] >= 75 and points[1] >= 75 and points.max() <= 130:
+					valid_combos += 1
+	check(valid_combos == 1024,"every identity has a valid workshop")
+	var finished := State.new()
+	finished.data = restored
+	finished.apply(finished.command("Academy","controller"))
+	finished.apply(finished.command("confirm","controller"))
+	check(finished.context == "field" and finished.data == restored,"no second social entry after restart")
+	var failed := FileAccess.open(path+"."+str(slot.generation%2),FileAccess.WRITE)
+	failed.store_string("truncated")
+	failed.close()
+	var recovery := Slot.new(path)
+	var fallback := recovery.read()
+	check(fallback.has("identity") and fallback.identity.entry == "" and recovery.warning != "", "recover prior enrolled generation")
+	for suffix in [".0",".1"]:
+		DirAccess.remove_absolute(path+suffix)

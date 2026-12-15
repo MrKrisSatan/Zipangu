@@ -17,16 +17,20 @@ func decode(file: String) -> Dictionary:
 	if json.parse(f.get_as_text()) != OK or not json.data is Dictionary:
 		return {}
 	var e: Dictionary = json.data
-	if e.get("schema_version") != 1 or e.get("content_revision") != "field-1" or e.get("slot_id") != "lab" or e.get("source_fingerprints") != []:
+	var legacy: bool = e.get("schema_version") == 1 and e.get("content_revision") == "field-1"
+	var enrolled: bool = e.get("schema_version") == 2 and e.get("content_revision") == "field-2"
+	if not (legacy or enrolled) or e.get("slot_id") != "lab" or e.get("source_fingerprints") != []:
 		locked = true
 		return {}
 	if not e.get("payload") is Dictionary or not State.valid(e.payload):
+		return {}
+	if enrolled != e.payload.has("identity"):
 		return {}
 	if typeof(e.get("generation")) != TYPE_FLOAT or e.generation < 1 or e.generation > 9007199254740991 or int(e.generation) != e.generation:
 		return {}
 	if e.payload.has("profile"):
 		e.payload.profile.funds = int(e.payload.profile.funds)
-	e.schema_version = 1
+	e.schema_version = 2 if enrolled else 1
 	e.generation = int(e.generation)
 	for k in ["x","y","steps","found"]:
 		e.payload[k] = int(e.payload[k])
@@ -54,7 +58,9 @@ func read() -> Dictionary:
 func save(d: Dictionary) -> bool:
 	if locked or not State.valid(d):
 		return false
-	var e := {"schema_version":1,"content_revision":"field-1","slot_id":"lab",
+	# Upgrade only on confirmed admission. The old generation remains recoverable.
+	var version := 2 if d.has("identity") else 1
+	var e := {"schema_version":version,"content_revision":"field-"+str(version),"slot_id":"lab",
 		"source_fingerprints":[],"generation":generation+1,"payload":d}
 	e.checksum = JSON.stringify(e).sha256_text()
 	var dest := path + "." + str((generation+1)%2)

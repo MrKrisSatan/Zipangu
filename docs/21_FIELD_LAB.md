@@ -2,6 +2,14 @@
 
 This is a private debug build of the Aetheris garden. Complete the professor’s registration, talk to Sora by the path and use Check beside the three gold gauges. Return to Sora to collect a pin and jacket. A Storm coat costs 2,400 of the 3,000 starting funds at the striped awning north of the path. Use the Trainer card to cycle owned outfits. Progress saves automatically. Identity is final after confirmation for this single-slot prototype.
 
+## Academy enrolment
+
+New trainers see the enrolment desk after the professor confirms their name and gender. Choose a house, a background and a career goal. Use arrows or Previous and Next to browse, Confirm to advance and Back to edit. Review the combined journal effects before signing. **Enrol saves a fixed Field Lab record.** The goal grants no professional licence. Pick Later on the first page to keep exploring. Existing trainers can use Pokégear → Academy → Visit the enrolment desk. No identity is assigned automatically.
+
+After earning the Sky pin, visit Academy for Sora’s optional wind journal. Preview a lab report or field workshop and confirm one entry. Both keep your pin and jacket. The journal scores use provisional house and background adjustments. Check your result on the Academy tab. On physical dual display the enrolment and journal pages use the primary screen.
+
+Signing upgrades the lab checkpoint to field-2. Keep both rotating generations together and use this build or newer once enrolled. Old clients cannot read the new schema. Closing an unsigned draft leaves your previous save intact.
+
 ## Import local graphics
 
 The current Windows profile already has the verified field pack if the local import command has succeeded. On a second PC clone the repository, place the supported unmodified US English HeartGold revision 0 dump in `private/roms/` and run the following from the root.

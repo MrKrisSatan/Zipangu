@@ -107,6 +107,8 @@ func register(name_text: String, gender: String, source: String) -> void:
 		return
 	arrival.visible = false
 	clear_inputs()
+	state.apply(state.command("Academy",source))
+	state.apply(state.command("confirm",source))
 	if bridge:
 		bridge.probe()
 	refresh()
@@ -169,7 +171,7 @@ func layout() -> void:
 	second.position = companion.position
 	second.size = companion.size
 	field.single = mode == 0 and not attached
-	gear.visible = mode != 0 or (state.context == "menu" and not attached)
+	gear.visible = mode != 0 or (state.context == "menu" and not attached) or state.context in ["admission","journal"]
 	field.visible = mode != 0 or not gear.visible
 	if local_art:
 		surface.stretch_shrink = clampi(roundi(minf(field.size.x/256,field.size.y/192)),1,12)
@@ -249,10 +251,15 @@ func native_event(raw: String) -> void:
 			import_thread.start(convert_staged.bind(bridge.stagedFile()))
 		return
 	if event.has("action"):
-		if attached and event.get("action") == "detach":
+		if not attached or not bridge or event.get("session_id") != state.session or event.get("context") != state.context:
+			return
+		if event.get("revision") != state.revision or not event.get("id") is String or not event.get("action") is String:
+			return
+		if event.action == "detach":
 			bridge.detach()
 			attached = false
-		elif attached and event.get("session_id") == state.session and event.get("context") == state.context:
+			clear_inputs()
+		else:
 			var c := state.command(event.action,"touch")
 			c.view_revision = int(event.revision)
 			c.id = event.id
@@ -354,6 +361,12 @@ func smoke() -> void:
 	arrival.navigate("confirm","controller")
 	arrival.navigate("confirm","controller")
 	passed = verify_smoke(302, not arrival.visible and state.data.profile.name == "Alex" and state.data.profile.gender == "Girl") and passed
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(320, gear.visible and state.context == "admission" and gear.targets.has("confirm")) and passed
+	if not local_art:
+		get_window().get_texture().get_image().save_png("user://desk.png")
+	dispatch("back","controller",state.revision)
+	passed = verify_smoke(321, state.context == "field" and not state.data.has("identity")) and passed
 	var first_revision := state.revision
 	for i in (4 if desktop else 3):
 		mode = i
@@ -415,6 +428,17 @@ func smoke() -> void:
 		passed = verify_smoke(312, state.context == "field" and state.data == original) and passed
 	else:
 		dispatch("back","keyboard",state.revision)
+	dispatch("Academy","keyboard",state.revision)
+	dispatch("confirm","controller",state.revision)
+	for action in ["right","right","confirm","confirm","right","confirm"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(322, state.page == 3 and gear.visible and not field.visible) and passed
+	if not local_art:
+		get_window().get_texture().get_image().save_png("user://review.png")
+	for phase in ["down","up"]:
+		gear.pointer(0,gear.offset+gear.targets["confirm"].get_center()*gear.scale_ui,phase,"touch")
+	passed = verify_smoke(323, state.context == "field" and state.data.get("identity",{}).get("house") == "celebi") and passed
 	var times := PackedFloat64Array()
 	var start := Time.get_ticks_usec()
 	for frame in 70:
@@ -427,6 +451,19 @@ func smoke() -> void:
 	print("Field 60 frames, median ms=",times[29]," p95 ms=",times[56])
 	dispatch("left","keyboard",state.revision)
 	passed = verify_smoke(300, state.data.x == 7) and passed
+	# Use only the isolated smoke state. Walk the survey and sign the optional journal.
+	for action in ["confirm","confirm","left","left","left","up","up","confirm","back",
+			"right","right","right","right","right","right","right","right","confirm","back",
+			"down","down","down","down","left","left","confirm","back","up","up","left","left","confirm","back",
+			"Academy","confirm","next"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(324, state.context == "journal" and state.activity == 1 and gear.visible) and passed
+	if not local_art:
+		get_window().get_texture().get_image().save_png("user://journal.png")
+	dispatch("confirm","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(325, state.context == "menu" and state.data.reward and state.data.identity.entry == "workshop") and passed
 	print("WINDOW SMOKE ", passed, " desktop=",desktop != null)
 	get_tree().quit(0 if passed else 1)
 

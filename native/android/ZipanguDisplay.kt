@@ -301,14 +301,26 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                     s.optBoolean("grid_ready") -> "Confirm to start New Bark collision study"
                     else -> "Garden   " + d.getInt("x") + ", " + d.getInt("y")
                 }
-                "Trainer" -> "Steps   " + d.getInt("steps")
+                "Trainer" -> d.optJSONObject("profile")?.let {
+                    it.getString("name") + "  ·  ₽" + it.getInt("funds") + "\n" +
+                        it.getString("outfit").replace('_',' ') + "  ·  Confirm to change"
+                } ?: "Steps   " + d.getInt("steps")
+                "Academy" -> when {
+                    field == "admission" || field == "journal" -> "Continue on the main screen"
+                    !d.has("identity") -> "Confirm to enrol"
+                    else -> s.optString("academy")
+                }
                 "Bag" -> if (d.getBoolean("reward")) "Sky pin" else "Empty"
                 else -> s.getString("task")
             }
             detail.text = "Pokégear   /   " + title + "\n" + (s.optString("message").ifEmpty { body })
             controls.forEachIndexed { i, button ->
                 if (button.isPressed) button.cancelPendingInputEvents()
-                button.isEnabled = i >= actions.size || field in listOf("field","menu")
+                button.isEnabled = when (field) {
+                    "admission", "journal" -> i == controls.lastIndex
+                    "field", "menu" -> true
+                    else -> i >= actions.size
+                }
                 button.alpha = if (i == index) 1f else 0.8f
             }
             shown = s

@@ -74,6 +74,8 @@ func _draw() -> void:
 func draw_field() -> void:
 	var w := canvas.x
 	var h := canvas.y
+	if view.context in ["admission","journal"]:
+		return
 	if imported and view.context == "field" and not show_controls:
 		if single:
 			button("gear","Pokégear",w-118,h-58,108)
@@ -122,7 +124,86 @@ func draw_field() -> void:
 		box(Rect2(172,h-57,w-314,42),INK)
 		label(Vector2(172,h-30),view.task,15,MILK,w-314,HORIZONTAL_ALIGNMENT_CENTER)
 
+const Rules = preload("res://core/identity.gd")
+const COLOURS := {"victini":"a53246","darkrai":"593b91","celebi":"18705a","hoopa":"9b396a"}
+
+func draw_desk() -> void:
+	var journal: bool = view.context == "journal"
+	var id: Dictionary = view.data.identity.duplicate() if journal else view.draft
+	var page: int = view.page
+	var review := not journal and page == 3
+	var w := canvas.x/2 if wide else canvas.x
+	var y := (canvas.y-(362 if wide else 562))/2
+	var accent := Color(COLOURS[id.house])
+	var heading: String = "Sora’s wind journal" if journal else ["Choose a house","Your background","Career goal","Review your record"][page]
+	label(Vector2(20,y+31),"AETHERIS    /    "+("FIELD NOTES" if journal else "ENROLMENT     %d / 4" % (page+1)),14,MINT)
+	label(Vector2(20,y+71),heading,25)
+	var name_text: String = view.data.profile.name
+	var subtitle := "House, background and goal"
+	var gain := ""
+	var cost := ""
+	var note := ""
+	var position := ""
+	if journal:
+		id.entry = Rules.EVENTS[view.activity]
+		name_text = "Lab report" if view.activity == 0 else "Field workshop"
+		subtitle = "Sora   /   Survey partner"
+		gain = "Those gusts nearly took my notebook!"
+		cost = "Shall we chart the readings together" if view.activity == 0 else "Shall we teach the first years how"
+		note = "and send them to the lab?" if view.activity == 0 else "to read the gauges?"
+	elif review:
+		gain = Rules.HOUSES[id.house][0]+" House"
+		cost = Rules.BACKGROUNDS[id.background][0]
+		note = "Goal   ·   "+Rules.AIMS[id.aim][0]
+	else:
+		var table: Dictionary = Rules.TABLES[page]
+		var key: String = id[Rules.FIELDS[page]]
+		var row: Array = table[key]
+		name_text = row[0]
+		position = "%02d / %02d" % [table.keys().find(key)+1,table.size()]
+		subtitle = row[1] if page == 0 else ("Personal history" if page == 1 else "Future qualification")
+		gain = "+   "+row[2 if page == 0 else 1]
+		cost = "−   "+row[3 if page == 0 else 2]
+		note = ["All starter choices stay open.","Your background is permanent.","No licence is awarded at enrolment."][page]
+	box(Rect2(16,y+90,w-32,77),accent)
+	label(Vector2(30,y+120),name_text,20,MILK,w-60)
+	label(Vector2(30,y+148),subtitle,15,MILK,w-60)
+	label(Vector2(22,y+198),gain,16,MINT,w-42)
+	label(Vector2(22,y+224),cost,16,GOLD if not journal else MILK,w-42)
+	label(Vector2(22,y+250),note,15,MILK,w-42)
+	if wide:
+		column = w
+		draw_set_transform(offset+Vector2(column*scale_ui,0),0,Vector2.ONE*scale_ui)
+		y -= 230
+	box(Rect2(16,y+272,w-32,122),NAVY)
+	if journal:
+		label(Vector2(30,y+302),"ONE JOURNAL ENTRY",13,GOLD)
+		label(Vector2(30,y+339),Rules.result(id),17,MINT,w-60)
+		label(Vector2(30,y+371),"Your pin and jacket are yours to keep.",15,MILK,w-60)
+	else:
+		label(Vector2(30,y+302),"SORA’S JOURNAL   /   COMBINED EFFECT",13,GOLD)
+		var values := Rules.rates(id)
+		for i in 4:
+			var x := 30+(i%2)*(w-58)/2
+			var line := "%s  %+d%%" % [Rules.METRICS[i],values[i]]
+			label(Vector2(x,y+339+floori(i/2.0)*28),line,15,MINT if values[i] > 0 else MILK)
+	if not review:
+		button("previous","‹   Previous",16,y+409,113)
+		button("next","Next   ›",w-129,y+409,113)
+		label(Vector2(130,y+439),"or" if journal else position,14,MILK,w-260,HORIZONTAL_ALIGNMENT_CENTER)
+	else:
+		label(Vector2(18,y+432),"Confirm to save these choices.",16,GOLD)
+		label(Vector2(18,y+455),"This lab record cannot be edited.",15)
+	button("back","Later" if journal or page == 0 else "Back",16,y+483,112)
+	button("confirm","Record choice" if journal else ("Enrol" if review else "Choose"),138,y+483,w-154,true)
+	if wide:
+		column = 0
+		draw_set_transform(offset,0,Vector2.ONE*scale_ui)
+
 func draw_gear() -> void:
+	if view.context in ["admission","journal"]:
+		draw_desk()
+		return
 	var w := canvas.x/2 if wide else canvas.x
 	var pad := 16.0
 	var d: Dictionary = view.data
@@ -158,6 +239,21 @@ func draw_gear() -> void:
 		label(Vector2(32,y+355),"%s   ·   %s" % [person.name, person.gender],16,MILK,w-68)
 		label(Vector2(32,y+383),"%s   /   ₽%d" % [State.OUTFITS[person.outfit],person.funds],17,MINT)
 		button("change","Change outfit   ·   %d owned" % State.clothes(d).size(),30,y+404,w-60)
+	elif title == "Academy" and d.has("profile"):
+		if not d.has("identity"):
+			label(Vector2(32,y+363),"House and background unassigned",16)
+			button("confirm","Visit the enrolment desk",30,y+406,w-60,true)
+		else:
+			var id: Dictionary = d.identity
+			label(Vector2(32,y+354),Rules.HOUSES[id.house][0]+"   ·   "+Rules.AIMS[id.aim][0]+" goal",15,MINT,w-66)
+			label(Vector2(32,y+379),Rules.BACKGROUNDS[id.background][0],16,MILK,w-66)
+			if d.reward and id.entry == "":
+				button("confirm","Sora’s wind journal",30,y+406,w-60,true)
+			elif id.entry != "":
+				label(Vector2(32,y+415),"Sora   /   "+("Lab report" if id.entry == "report" else "Field workshop"),15,GOLD)
+				label(Vector2(32,y+444),Rules.result(id),16,MILK,w-66)
+			else:
+				label(Vector2(32,y+434),"Finish Sora’s survey for the journal.",15)
 	elif title == "Map":
 		var step := 8 if view.grid_ready else 12
 		var origin := Vector2(w/2-8.5*step,y+333)

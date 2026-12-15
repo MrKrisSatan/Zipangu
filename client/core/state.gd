@@ -5,6 +5,10 @@ const GENDERS := ["Boy", "Girl", "Non-binary", "Prefer not to say"]
 const OUTFITS := {"academy_uniform":"School uniform", "survey_jacket":"Survey jacket", "raincoat":"Storm coat"}
 const SHOP := Vector2i(8,3)
 const PRICE := 2400
+const Identity = preload("res://core/identity.gd")
+var draft := {}
+var page := 0
+var activity := 0
 const Town = preload("res://platform/town.gd")
 var grid := PackedByteArray()
 var study := Vector2i(16,16)
@@ -85,7 +89,11 @@ static func valid(d: Dictionary) -> bool:
 			return false
 		if profile.get("funds") != (3000 - PRICE if profile.coat else 3000):
 			return false
-	if d.size() != (7 if d.has("profile") else 6) or typeof(d.get("reward")) != TYPE_BOOL or typeof(d.get("met")) != TYPE_BOOL:
+	if typeof(d.get("reward")) != TYPE_BOOL or typeof(d.get("met")) != TYPE_BOOL:
+		return false
+	if d.has("identity") and (not d.has("profile") or not Identity.valid(d.identity,d.reward)):
+		return false
+	if d.size() != 6+int(d.has("profile"))+int(d.has("identity")):
 		return false
 	for k in ["x","y","found","steps"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or d[k] < 0 or d[k] > 2147483647 or d[k] != int(d[k]):
@@ -104,8 +112,19 @@ static func objective(d: Dictionary) -> String:
 static func weather(steps: int) -> String:
 	return ["Clear", "Breeze", "Rain", "Cloud"][int(steps / 24.0) % 4]
 
+func academy_summary() -> String:
+	if not data.has("identity"):
+		return ""
+	var id: Dictionary = data.identity
+	var note := Identity.result(id)
+	if note == "":
+		note = "Confirm for Sora’s journal" if data.reward else "Finish Sora’s survey"
+	return "%s   ·   %s\n%s   ·   %s" % [Identity.HOUSES[id.house][0],
+		Identity.BACKGROUNDS[id.background][0],Identity.AIMS[id.aim][0],note]
+
 func snapshot() -> Dictionary:
 	return {"session_id":session, "revision":revision, "context":context, "tab":tab,
+		"academy":academy_summary(),"draft":draft.duplicate(true),"page":page,"activity":activity,
 		"grid_ready":grid.size() == 2048, "study_x":study.x,"study_y":study.y,
 		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data)}
 
@@ -121,7 +140,45 @@ func apply(c: Command) -> String:
 	var a := c.action
 	var next := data.duplicate(true)
 	var line := ""
-	if context == "study":
+	if context == "admission":
+		if a == "back" and page > 0:
+			page -= 1
+		elif a in ["gear","pause","back"]:
+			draft.clear()
+			page = 0
+			context = "field"
+		elif a == "confirm":
+			if page < 3:
+				page += 1
+			else:
+				next.identity = draft.duplicate(true)
+		elif page < 3 and (a in ["previous","next"] or DIR.has(a)):
+			var key: String = Identity.FIELDS[page]
+			var options: Array = Identity.TABLES[page].keys()
+			var delta := -1 if a in ["left","up","previous"] else 1
+			draft[key] = options[posmod(options.find(draft[key])+delta,options.size())]
+		else:
+			return "invalid"
+	elif context == "journal":
+		if a in ["gear","pause","back"]:
+			context = "field"
+		elif a in ["previous","next"] or DIR.has(a):
+			activity = 1-activity
+		elif a == "confirm":
+			next.identity.entry = Identity.EVENTS[activity]
+		else:
+			return "invalid"
+	elif context == "menu" and tab == 5 and a == "confirm" and data.has("profile"):
+		if not data.has("identity"):
+			draft = Identity.start()
+			page = 0
+			context = "admission"
+		elif data.reward and data.identity.entry == "":
+			activity = 0
+			context = "journal"
+		else:
+			context = "field"
+	elif context == "study":
 		if a in ["back","gear","pause","confirm"]:
 			context = "field"
 		elif DIR.has(a):
@@ -213,6 +270,10 @@ func apply(c: Command) -> String:
 		if persist.is_valid() and not persist.call(next):
 			return "storage"
 		data = next
+		if context in ["admission","journal"]:
+			draft.clear()
+			page = 0
+			context = "field" if context == "admission" else "menu"
 	if pending_sale and context == "dialogue":
 		pending_sale = false
 		context = "field"

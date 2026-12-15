@@ -63,7 +63,14 @@
     "v5_acceptance": "Prototype one repeatable Eclipse wild encounter and one base encounter; verify capture/save/reload",
     "v6_acceptance": "Academy intro, starter, Dyanari battle, two sky routes, first badge call, required lesson and field-tool use, one bond event and save/reload",
     "opening_acceptance": "Professor-led name and gender confirmation, school uniform at Aetheris, optional earned and shop outfits, persist selections and entitlements.",
-    "prototype_evidence": "Synthetic lab only. No academy or campaign acceptance.",
+    "prototype_evidence": "Windows Field Lab only. No complete academy or campaign acceptance.",
+    "progress": {
+      "lab_identity": "client_verified",
+      "lab_sora_journal": "client_verified",
+      "field_1_to_2_save": "client_verified",
+      "district_gameplay": "planned",
+      "evidence": "worklog/M1.md"
+    },
     "v8_acceptance": "V8-A/B slice: identity selection (house/background/intended specialisation), positive and negative effects, north academy entrance, central park, representative hall, battle/centre, shop and south airport; retain existing starter, Dyanari, two-region, battle/capture, lesson and bond gates.",
     "charizard_acceptance": "Professor dialogue, permanent Charizard contact after starter, two lab departures and first badge/call/class/free return to saved safe location; no duplicate starter claims or altered rival gates.",
     "themed_gym_acceptance": "Keep existing two-region slice; if original-region gym is present, prove themed/rental battle and badge/class flow; otherwise synthetic contract only."

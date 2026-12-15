@@ -10,3 +10,4 @@
 - Imported the US HeartGold field subset locally, added a scrolling pixel renderer and Android document staging. No extracted bytes ship in the executable or repository.
 
 - Added a bounded local New Bark movement grid and reversible Map study for the pinned US edition.
+- Added v8 Field Lab enrolment, 36 identity options, field-2 saves, an optional journal with Sora and updated native display summaries.
