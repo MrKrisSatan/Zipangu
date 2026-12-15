@@ -54,3 +54,11 @@ history/
 .env.*
 **/android/build/
 client/android/.build_version
+
+# Private field conversions, thumbnail previews and paired native generations.
+*.rgba
+*.zipangusave.*
+*.nds.tmp
+*.sav.*
+local-field.png
+zipangu-field-input.tmp

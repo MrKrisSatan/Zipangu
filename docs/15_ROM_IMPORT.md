@@ -16,3 +16,6 @@ I01 known candidate vs unknown hash; malformed/truncated header rejection; ident
 
 ## Header probe · 15 December 2026
 The local scanner reads 512-byte headers for DS and GBA. It validates the [DS header](https://fileformats.org/code/firmware/nds/header/) CRC and table ranges and the [GBA header](https://fileformats.org/code/firmware/gba/header/) fixed byte and complement. The [regional catalogue](https://gameverifying.com/wiki/lists/pokemon) informs tentative English labels for IRBO and IREO. Header checks never certify resources. The registry retains candidate status until complete adapter and fixture evidence. No private hashes are required on GitHub.
+
+## Verified field subset · 15 December 2026
+The Windows lab now supports hg-field-v1 for exactly one source. See [evidence and archive mapping](../worklog/M0B.md), [local installation](21_FIELD_LAB.md) and data/rom_sources.json. The earlier unverified status is historical for this subset. Full adapter gates, migration and other editions remain open.

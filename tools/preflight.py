@@ -1,4 +1,4 @@
-"""Read-only fingerprint probe; never claims that a candidate is importable."""
+"""Read-only fingerprint probe; distinguishes a tested field subset from an unverified candidate."""
 import hashlib, json, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -9,7 +9,10 @@ def inspect(path):
             h1.update(block);h2.update(block);size+=len(block)
     registry=json.loads((ROOT/'data/rom_sources.json').read_text())
     match=next((x for x in registry['sources'] if x['sha1']==h1.hexdigest() or x['sha256']==h2.hexdigest()),None)
-    return {'bytes':size,'sha1':h1.hexdigest(),'sha256':h2.hexdigest(),'candidate':match['id'] if match else None,'status':match['status'] if match else 'unknown_revision','import_verified':False}
+    verified = bool(match and match.get('sha256') == h2.hexdigest() and
+                    match.get('size') == size and match.get('status') == 'field_subset_verified')
+    return {'verified_adapters':[a['id'] for a in match['adapters']] if verified else [],
+            'bytes':size,'sha1':h1.hexdigest(),'sha256':h2.hexdigest(),'candidate':match['id'] if match else None,'status':match['status'] if match else 'unknown_revision','import_verified':verified}
 def main():
     if len(sys.argv)!=2:
         print('Usage: python tools/preflight.py private/roms/heartgold.nds');return 2

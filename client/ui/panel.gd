@@ -8,6 +8,14 @@ const GOLD := Color("ffcb61")
 const MINT := Color("82e7c6")
 signal chosen(action: String, source: String, revision: int)
 var gear := false
+var imported := false
+var show_controls := OS.get_name() == "Android"
+var last_pointer := 0
+
+func _process(_delta: float) -> void:
+	if imported and show_controls and OS.get_name() != "Android" and captured.is_empty() and Time.get_ticks_msec()-last_pointer > 3200:
+		show_controls = false
+		queue_redraw()
 var single := false
 var view := {}
 var targets := {}
@@ -66,11 +74,17 @@ func _draw() -> void:
 func draw_field() -> void:
 	var w := canvas.x
 	var h := canvas.y
-	box(Rect2(10,10,231,48),INK)
-	label(Vector2(24,31),"AETHERIS   /   FIELD LAB",15,GOLD)
-	label(Vector2(24,49),"Synthetic garden   ·   %s" % State.weather(view.data.steps),13)
-	button("gear","Pokégear",w-118,10,108,view.context=="menu")
-	button("Weather","Weather",w-228,10,102)
+	if imported and view.context == "field" and not show_controls:
+		if single:
+			button("gear","Pokégear",w-118,h-58,108)
+		return
+	if not imported:
+		box(Rect2(10,10,231,48),INK)
+		label(Vector2(24,31),"AETHERIS   /   FIELD LAB",15,GOLD)
+		label(Vector2(24,49),"Synthetic garden   ·   %s" % State.weather(view.data.steps),13)
+	if view.context != "dialogue":
+		button("gear","Pokégear",w-118,10,108,view.context=="menu")
+		button("Weather","Weather",w-228,10,102)
 	if view.context == "pause":
 		box(Rect2(w/2-160,h/2-66,320,132),INK)
 		label(Vector2(w/2-134,h/2-25),"Paused   /   Auto-save on",19,MINT)
@@ -122,7 +136,7 @@ func draw_gear() -> void:
 		button("layout",mode,30,y+342,(w-66)/2)
 		button("physical" if native and mode == "Single" else "swap","Dual display" if native and mode == "Single" else "Swap",w/2+3,y+342,(w-66)/2)
 		button("rebind","Controls",30,y+403,(w-66)/2)
-		button("picker" if native else "pause","Local file" if native else "Close gear",w/2+3,y+403,(w-66)/2)
+		button("picker" if native else "pause","Import HG" if native else "Close gear",w/2+3,y+403,(w-66)/2)
 	elif title == "Trainer" and d.has("profile"):
 		var person: Dictionary = d.profile
 		label(Vector2(32,y+355),"%s   ·   %s" % [person.name, person.gender],16,MILK,w-68)
@@ -178,6 +192,11 @@ func pointer(id: int, pos: Vector2, phase: String, source: String) -> void:
 			chosen.emit(hit[0],source,hit[1])
 
 func _gui_input(event: InputEvent) -> void:
+	if imported and (event is InputEventMouseMotion or event is InputEventScreenTouch or event is InputEventMouseButton):
+		last_pointer = Time.get_ticks_msec()
+		if not show_controls and (not event is InputEventMouseMotion or (event.position.y > size.y*0.88 and event.relative.length_squared()>0)):
+			show_controls = true
+			queue_redraw()
 	if event is InputEventScreenTouch:
 		pointer(event.index,event.position,"cancel" if event.canceled else ("down" if event.pressed else "up"),"touch")
 	elif event is InputEventScreenDrag:

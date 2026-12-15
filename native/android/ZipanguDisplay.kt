@@ -23,6 +23,8 @@ import org.godotengine.godot.plugin.SignalInfo
 import org.godotengine.godot.plugin.UsedByGodot
 import org.json.JSONObject
 import java.util.UUID
+import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** A Presentation owns no gameplay or save state. Only immutable view data crosses the bridge. */
 class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayListener {
@@ -32,7 +34,9 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
     private var latest: JSONObject? = null
     private var active = false
     private var ready = false
-    private var closed = false
+    @Volatile private var closed = false
+    private val copying = AtomicBoolean(false)
+    private var staged: File? = null
     private var enabled = true
     private val pickRequest = 7351
 
@@ -113,6 +117,7 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
     override fun onMainResume() {
         if (closed || active) return
         active = true
+        if (!copying.get()) activity?.cacheDir?.let { File(it, "zipangu-field-input.tmp").delete() }
         manager = activity?.getSystemService(DisplayManager::class.java)
         manager?.registerDisplayListener(this, ui)
         discover()
@@ -137,9 +142,20 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
     override fun onDisplayRemoved(id: Int) = discover()
     override fun onDisplayChanged(id: Int) = discover()
 
+    @UsedByGodot fun stagedFile(): String = staged?.absolutePath.orEmpty()
+
+    @UsedByGodot fun clearStaged() {
+        ui.post {
+            staged?.delete()
+            staged = null
+            copying.set(false)
+        }
+    }
+
     @UsedByGodot fun pick() {
         ui.post {
             val host = activity ?: return@post
+            if (copying.get()) return@post
             try {
                 val open = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
@@ -160,13 +176,41 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
             send(JSONObject().put("notice","Selection cancelled"))
             return
         }
-        val resolver = activity?.contentResolver ?: return
+        val host = activity ?: return
+        val resolver = host.contentResolver
+        if (!copying.compareAndSet(false, true)) return
+        val dir = host.cacheDir
+        val target = File(dir, "zipangu-field-input.tmp")
+        send(JSONObject().put("notice","Reading local HeartGold file…"))
         Thread {
             val message = try {
-                val readable = resolver.openInputStream(uri)?.use { it.read() >= 0 } == true
-                if (readable) "Readable file · no import" else "Empty or unavailable"
-            } catch (_: Exception) { "Read access unavailable" }
-            ui.post { send(JSONObject().put("notice",message)) }
+                val limit = 134217728L
+                if (dir.usableSpace < limit + 2097152L) error("storage")
+                var total = 0L
+                resolver.openInputStream(uri)?.use { input ->
+                    target.outputStream().buffered().use { output ->
+                        val chunk = ByteArray(262144)
+                        while (!closed) {
+                            val amount = input.read(chunk)
+                            if (amount <= 0) break
+                            total += amount
+                            if (total > limit) break
+                            output.write(chunk,0,amount)
+                        }
+                    }
+                }
+                if (total == limit && !closed) null else "Expected a 128 MiB HeartGold dump"
+            } catch (_: Exception) { "Check file access and storage space" }
+            ui.post {
+                if (closed || message != null) {
+                    target.delete()
+                    copying.set(false)
+                    if (!closed) send(JSONObject().put("notice",message))
+                } else {
+                    staged = target
+                    send(JSONObject().put("staged",true))
+                }
+            }
         }.start()
     }
 

@@ -42,9 +42,11 @@
     "progress": {
       "private_inventory": "data_ready",
       "bounded_header_tests": "data_ready",
-      "asset_extraction": "planned",
+      "asset_extraction": "client_verified for hg-field-v1 only",
       "town": "planned",
-      "gate": "M0A physical acceptance pending"
+      "gate": "M0A physical acceptance pending",
+      "evidence": "worklog/M0B.md",
+      "other_sources": "planned"
     }
   },
   {

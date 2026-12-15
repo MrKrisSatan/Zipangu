@@ -169,7 +169,7 @@ func _draw() -> void:
 			label(Vector2(306,126),"Welcome to Zipangu!",30)
 			draw_multiline_string(ThemeDB.fallback_font,Vector2(306,168),"I’m Professor Aster. I study the winds that carry Pokémon between our islands.\n\nThat speck above the clouds? That’s your new school. Let’s get you ready for your first day.",HORIZONTAL_ALIGNMENT_LEFT,442,20,-1,MILK)
 			button("next","Begin   ›",306,346,448,true,54)
-			label(Vector2(306,329),"FIELD LAB    ·    SYNTHETIC PREVIEW",12,MINT)
+			label(Vector2(306,329),"FIELD LAB    ·    LOCAL GRAPHICS" if imported else "FIELD LAB    ·    SYNTHETIC PREVIEW",12,MINT)
 		1:
 			label(Vector2(306,113),"What’s your name?",21)
 			label(Vector2(306,153),draft+"_",24,MINT,432)

@@ -19,3 +19,13 @@ class InventoryTest(unittest.TestCase):
                 self.assertEqual(path.read_bytes(), mock)
                 path.write_bytes(b'short')
                 self.assertEqual(identify(path)['evidence'], 'short header')
+
+    def test_heartgold_registry_matches_native_reader(self):
+        import json
+        root = Path(__file__).resolve().parents[1]
+        source = json.loads((root / "data/rom_sources.json").read_bytes())["sources"][0]
+        reader = (root / "client/platform/heartgold.gd").read_text(encoding="utf-8")
+        self.assertIn(source['sha256'],reader)
+        self.assertIn(source['adapters'][0]['sha256'],reader)
+        self.assertEqual(source['adapters'][0]['count'],101)
+        self.assertEqual(source['adapters'][0]['id'],'hg-field-v1')

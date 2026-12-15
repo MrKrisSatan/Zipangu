@@ -7,12 +7,27 @@
       "family": "nds",
       "role": "base",
       "sha1": "4fcded0e2713dc03929845de631d0932ea2b5a37",
-      "sha256": null,
-      "status": "candidate_unverified",
+      "sha256": "65f02a56842b75aa92d775d56d657a56fe3fa993550b04dc20704ab82d760105",
+      "status": "field_subset_verified",
       "content": [
         "johto",
         "kanto",
         "field_assets"
+      ],
+      "revision": 0,
+      "language": "en",
+      "game_code": "IPKE",
+      "size": 134217728,
+      "adapters": [
+        {
+          "id": "hg-field-v1",
+          "platform_evidence": "Windows 11 x64",
+          "format": "NARC / NSBTX I2 and I4",
+          "count": 101,
+          "verified_scope": "Aetheris field art only",
+          "sha256": "6c9f1a419acf5974a3da8271a26adbcac5b3c06d272b478dc843340f7d836d01",
+          "provenance": "worklog/M0B.md"
+        }
       ]
     },
     {

@@ -4,6 +4,8 @@ const Slot = preload("res://core/slot.gd")
 const PanelView = preload("res://ui/panel.gd")
 const Router = preload("res://platform/router.gd")
 const Island = preload("res://game/island.gd")
+const LocalGarden = preload("res://game/garden.gd")
+const FieldSource = preload("res://platform/heartgold.gd")
 const MODES := ["Single","Side by side","Stacked","Two windows"]
 var state := State.new()
 var input := Router.new()
@@ -12,11 +14,13 @@ var field := PanelView.new()
 var gear := PanelView.new()
 var viewport := SubViewport.new()
 var surface := SubViewportContainer.new()
-var island := Island.new()
+var island
+var local_art := false
 var desktop: Window
 var mode := 1
 var swapped := false
 var bridge: Object
+var import_thread := Thread.new()
 var attached := false
 var info := ""
 var testing := false
@@ -48,6 +52,17 @@ func _ready() -> void:
 	surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	surface.add_child(viewport)
 	viewport.own_world_3d = true
+	surface.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var images := {} if testing and "--field-smoke" not in OS.get_cmdline_user_args() else FieldSource.load_images()
+	if not images.is_empty():
+		local_art = true
+		island = LocalGarden.new()
+		island.setup(images)
+		field.imported = true
+		arrival.imported = true
+		print("Verified field cache loaded: ",images.size())
+	else:
+		island = Island.new()
 	viewport.add_child(island)
 	field.chosen.connect(dispatch)
 	gear.chosen.connect(dispatch)
@@ -152,8 +167,11 @@ func layout() -> void:
 	first.size = world.size
 	second.position = companion.position
 	second.size = companion.size
+	field.single = mode == 0 and not attached
 	gear.visible = mode != 0 or (state.context == "menu" and not attached)
 	field.visible = mode != 0 or not gear.visible
+	if local_art:
+		surface.stretch_shrink = clampi(roundi(minf(field.size.x/256,field.size.y/192)),1,12)
 	island.fit(field.size)
 	field.queue_redraw()
 	gear.queue_redraw()
@@ -194,7 +212,7 @@ func dispatch(action: String, source: String, revision: int) -> void:
 			if not testing:
 				input.prefs.save("user://layout.cfg")
 		"picker":
-			if bridge:
+			if bridge and not import_thread.is_started():
 				bridge.pick()
 		"physical":
 			if bridge:
@@ -218,6 +236,12 @@ func native_event(raw: String) -> void:
 	var event = JSON.parse_string(raw)
 	if not event is Dictionary:
 		return
+	if event.has("staged"):
+		if not import_thread.is_started():
+			info = "Checking HeartGold graphics…"
+			refresh()
+			import_thread.start(convert_staged.bind(bridge.stagedFile()))
+		return
 	if event.has("action"):
 		if attached and event.get("action") == "detach":
 			bridge.detach()
@@ -237,6 +261,34 @@ func native_event(raw: String) -> void:
 	info = event.get("notice","")
 	refresh()
 
+func convert_staged(source: String) -> void:
+	var result := FieldSource.convert(source)
+	call_deferred("complete_import",result)
+
+func complete_import(result: String) -> void:
+	import_thread.wait_to_finish()
+	bridge.clearStaged()
+	if result != "ok":
+		info = result
+	else:
+		var images := FieldSource.load_images()
+		if not images.is_empty():
+			viewport.remove_child(island)
+			island.queue_free()
+			local_art = true
+			field.imported = true
+			island = LocalGarden.new()
+			island.setup(images)
+			viewport.add_child(island)
+			info = "HeartGold graphics ready."
+		else:
+			info = "Cache verification failed."
+	refresh()
+
+func _exit_tree() -> void:
+	if import_thread.is_started():
+		import_thread.wait_to_finish()
+
 func _input(e: InputEvent) -> void:
 	if arrival.visible and arrival.step == 1 and e is InputEventKey:
 		arrival.type_key(e)
@@ -254,6 +306,7 @@ func _input(e: InputEvent) -> void:
 		if absf(e.axis_value) < 0.34 and input.axes.is_empty():
 			held_direction = ""
 	if action != "":
+		field.show_controls = false
 		var source := "keyboard" if e is InputEventKey else "controller"
 		if action in State.DIR and state.context == "field":
 			held_direction = action
@@ -327,7 +380,12 @@ func smoke() -> void:
 	dispatch("back","mouse",state.revision)
 	await RenderingServer.frame_post_draw
 	var image := get_window().get_texture().get_image()
-	image.save_png("user://smoke.png")
+	if not local_art:
+		image.save_png("user://smoke.png")
+	elif "--private-preview" in OS.get_cmdline_user_args():
+		image.save_png("user://local-field.png")
+	if "--field-smoke" in OS.get_cmdline_user_args():
+		passed = verify_smoke(310, local_art) and passed
 	mode = 0
 	dispatch("Map","keyboard",state.revision)
 	await get_tree().process_frame

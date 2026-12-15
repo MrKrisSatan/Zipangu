@@ -1,5 +1,5 @@
 # Pokémon Zipangu v7 | Native Client / Celestial Academy
-The first playable build is **Field Lab**, an offline synthetic prototype. Meet the professor, enter your name and gender, and start in the Aetheris garden wearing your school uniform. Talk to Sora, survey the three gold wind gauges and return for a jacket. Walk north to the striped awning to buy a Storm coat. Use Trainer to change clothes. The actual campaign and local HeartGold import remain in development.
+The first playable build is **Field Lab**, an offline prototype with optional locally imported HeartGold field graphics. Meet the professor, enter your name and gender, and start in the Aetheris garden wearing your school uniform. Talk to Sora, survey the three gold wind gauges and return for a jacket. Walk north to the striped awning to buy a Storm coat. Use Trainer to change clothes. The full campaign and a complete imported town remain in development.
 
 ## Portable tools on Windows 11 x64
 
@@ -14,6 +14,14 @@ Omit `-Android` for desktop only. This opens the Godot editor. Press F6 on main.
 [Installer](tools/portable.ps1) · [Version and checksum pins](toolchain.lock.json) · [Godot builds](https://github.com/godotengine/godot-builds/releases/tag/4.8-stable) · [JDK](https://adoptium.net/) · [Android tools](https://developer.android.com/studio#command-tools) · [Python](https://www.python.org/downloads/release/python-31210/)
 
 The repository provides the scripts. Large third-party tool archives download directly from their publishers. No SDK licence files, game data or signing keys transfer between computers. See [status](STATUS.md) for actual verification.
+
+## Use your HeartGold graphics
+
+For the verified US English revision 0 only, place your own dump in `private/roms` and run the command below. Restart the client after import. This converts 101 field images into a private per-user cache. It never modifies the ROM. Use [the device guide](docs/21_FIELD_LAB.md) for Android and Linux. Other revisions and game families remain unsupported. With no valid cache the lab falls back to synthetic geometry.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\import_field.ps1
+```
 
 ## Build and play
 
@@ -39,4 +47,4 @@ V7 replaces the ROM-patching implementation, not the game design. V6 academy rul
 - tools/tests: existing rules plus executable host references for source identification, layout, touch mapping, command gating and atomic save.
 - Local reference material and historical engineering files stay outside Git.
 
-Normal development uses the synthetic lab. The intended campaign requires a verified local source. Keep dumps under private/roms locally. Run `python -m tools.inventory` from the root to create the private scan. No extractors or campaign maps are certified yet.
+Normal development uses the synthetic lab. The intended campaign requires a verified local source. Keep dumps under private/roms locally. Run `python -m tools.inventory` from the root to create the private scan. Only [one field graphics subset](worklog/M0B.md) has been verified. The original town, campaigns and other game formats remain open.

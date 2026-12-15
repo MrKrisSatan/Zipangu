@@ -1,0 +1,64 @@
+# Field Lab · installation and controls
+
+This is a private debug build of the Aetheris garden. Complete the professor’s registration, talk to Sora by the path and use Check beside the three gold gauges. Return to Sora to collect a pin and jacket. A Storm coat costs 2,400 of the 3,000 starting funds at the striped awning north of the path. Use the Trainer card to cycle owned outfits. Progress saves automatically. Identity is final after confirmation for this single-slot prototype.
+
+## Import local graphics
+
+The current Windows profile already has the verified field pack if the local import command has succeeded. On a second PC clone the repository, place the supported unmodified US English HeartGold revision 0 dump in `private/roms/` and run the following from the root.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\import_field.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1
+.\build\Zipangu.exe
+```
+
+The import command accepts `-Rom` followed by an explicit local path. Windows uses the per-user Zipangu/FieldLab directory under AppData/Roaming. Keep that directory private. The menu identifies LOCAL GRAPHICS or SYNTHETIC PREVIEW. The build process excludes player files and artwork. Changing computers requires a separate local import. The approved subset and proof are in [M0B](../worklog/M0B.md). The miniature academy map and survey are original.
+
+## Controls
+
+| Action | Keyboard | Controller |
+| --- | --- | --- |
+| Walk or choose | Arrows or WASD | D-pad or left stick |
+| Check or confirm | Enter or Space | A |
+| Back | Escape | B |
+| Pokégear | X | X |
+| Previous or next tab | Q or E | Shoulder buttons |
+| Map | M | Select |
+| Layout | Tab | Y |
+| Swap desktop or split panes | F2 | Right stick button |
+| Pause | P | Start |
+
+Type the name directly, or use the letter grid with touch or D-pad and A. Start accepts a name. On the field, move the mouse to the bottom edge or click to show controls. Use the Trainer tab and Change outfit, or A when focused there. F3 or Settings → Controls adds a binding by selecting the existing action then an unused button. Escape cancels. Closing the companion window returns to single-screen play. Use the synthetic lab for code-only testing. The import and save folders are separate from the repository.
+
+## Linux x86-64
+
+With Python 3.10+, curl and a graphical desktop run the following from a writable checkout. No root needed. The bootstrap fetches the official editor and matching desktop templates into work. To use a prebuilt executable, mark it executable. The import step uses the checkout and the pinned editor.
+
+```sh
+python3 tools/linux.py
+work/kit-linux/Godot_v4.8-stable_linux.x86_64 --headless --path client --script res://tests/import_field.gd -- "/absolute/path/to/heartgold.nds"
+chmod +x build/Zipangu.x86_64
+./build/Zipangu.x86_64
+```
+
+Linux native execution and Bazzite gaming mode are unverified.
+
+## Android ARM64 and Thor
+
+Build with `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1 -Android`. On the stock device enable developer options and USB debugging, connect by USB and accept this computer on the device. Use a single authorised device. Do not publish serials, personal paths, graphics or private dumps.
+
+```powershell
+$adb = ".\work\sdk\platform-tools\adb.exe"
+& $adb devices
+& $adb install -r .\build\zipangu-debug.apk
+& $adb shell getprop ro.build.version.incremental
+& $adb shell dumpsys display
+& $adb shell am start -n org.zipangu.fieldlab/com.godot.game.GodotAppLauncher
+```
+
+1. Record build hash, device variant, stock firmware, display count, flags, dimensions, rotation, density and refresh rate locally. Verify offline cold launch, introduction and the shared save after reopening.
+2. Finish the introduction. If there is a presentation display, tap its calibration target. Confirm independent content, touch all four corners and navigate with the controller. Compare command counts on both screens. If unavailable, confirm a reason and a playable single screen. To access the full Godot Settings page use Single screen on the native panel. Try Dual display again in Settings.
+3. On the single screen choose Pokégear → Settings → Import HG, then pick the supported local dump through Android’s document picker. Keep at least 130 MiB free. Confirm the field changes and persists offline. Verify cancellation, wrong file, insufficient room, permission revocation and relaunch. The process stages a bounded temporary input in the app cache. The app never writes to the original URI.
+4. Test 20 disconnect, fold, sleep, rotation and resume cycles during interaction. Test Home, recents, process recreation, controller disconnect, blocked input and no repeated purchase. Record 30-minute thermal and memory evidence. Check doc 16 D01–D10 before closing the gate. Battle, cross-save, physical role reversal and full native UI parity remain unimplemented.
+
+An absent ADB device blocks hardware acceptance. A desktop preview cannot establish physical lower-panel operation. Keep signing keys local. A debug APK built with a different key cannot upgrade the prior install in place. Preserve saves before considering any package removal.

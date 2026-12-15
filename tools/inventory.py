@@ -31,6 +31,8 @@ def identify(path):
         try:
             result.update(inspect_header(header,result["bytes"],ds))
             result["header_checked"] = True
+            if "hg-field-v1" in result["verified_adapters"]:
+                result.update(resources="Windows field artwork subset only", language="English", evidence="exact US fingerprint")
         except ValueError as exc:
             result.update(header_checked=False, reason=str(exc))
     return result

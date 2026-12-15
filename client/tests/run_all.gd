@@ -11,6 +11,7 @@ func check(ok: bool, label: String) -> void:
 		push_error(label)
 
 func _initialize() -> void:
+	test_texture_reader()
 	test_inputs()
 	test_profile()
 	test_survey()
@@ -157,3 +158,50 @@ func test_profile() -> void:
 	check(Slot.new(path).read() == game.data, "wardrobe resume")
 	for suffix in [".0",".1"]:
 		DirAccess.remove_absolute(path+suffix)
+
+func test_texture_reader() -> void:
+	var reader = preload("res://platform/heartgold.gd")
+	var empty := PackedByteArray()
+	check(reader.member(empty,0).is_empty(), "short NARC")
+	check(reader.open_set(empty).is_empty(), "short BTX")
+	var container := PackedByteArray()
+	container.resize(64)
+	for tag in {0:"NARC",16:"BTAF",36:"BTNF",44:"GMIF"}:
+		var name: String = {0:"NARC",16:"BTAF",36:"BTNF",44:"GMIF"}[tag]
+		for i in 4:
+			container[tag+i] = name.unicode_at(i)
+	container.encode_u32(8,64)
+	container.encode_u32(20,20)
+	container.encode_u32(24,1)
+	container.encode_u32(32,12)
+	container.encode_u32(40,8)
+	container.encode_u32(48,20)
+	check(reader.member(container,0).size() == 12, "bounded synthetic member")
+	check(reader.member(container,1).is_empty(), "index limit")
+	container.encode_u32(32,0xffffffff)
+	check(reader.member(container,0).is_empty(), "oversized span")
+	container.encode_u32(20,0xffff)
+	check(reader.member(container,0).is_empty(), "bad names table")
+	var block := PackedByteArray()
+	block.resize(16)
+	var pixels := PackedByteArray()
+	pixels.resize(32)
+	var colours := PackedByteArray()
+	colours.resize(32)
+	var bank := {"textures":{"test":0},"palettes":{"p":8},"block":block,"pixels":pixels,"colours":colours}
+	block.encode_u16(2,(3<<10)|0x2000)
+	colours.encode_u16(2,31)
+	colours.encode_u16(4,31<<5)
+	pixels[0] = 0x21
+	var rgba: PackedByteArray = reader.decode(bank,"test","p",8)
+	check(rgba.size() == 256 and rgba.decode_u32(0) == 0xff0000ff and rgba.decode_u32(4) == 0xff00ff00 and rgba[11] == 0, "I4 pixel order and alpha")
+	block.encode_u16(2,2<<10)
+	pixels[0] = 9
+	rgba = reader.decode(bank,"test","p",8)
+	check(rgba.size() == 256 and rgba.decode_u32(4) == 0xff00ff00 and rgba[11] == 255, "I2 palette and opaque zero")
+	block.encode_u16(8,64)
+	check(reader.decode(bank,"test","p",8).is_empty(), "palette offset")
+	check(reader.decode(bank,"test","p",4096).is_empty(), "pixel cap")
+	check(reader.decode(bank,"test","missing",8).is_empty(), "missing palette")
+	check(reader.plan().size() == 101, "field subset coverage")
+	check(reader.convert("res://project.godot") != "ok", "wrong source refused")

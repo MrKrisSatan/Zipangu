@@ -1,0 +1,227 @@
+extends Node2D
+## Aetheris uses the same collision, quest and state as the synthetic garden.
+## Draw a small orthographic pixel field at native texel scale, nearest-filtered.
+const State = preload("res://core/state.gd")
+const CELL := Vector2(16,15)
+var art := {}
+var world := Vector2.ZERO
+var from := Vector2.ZERO
+var follower := Vector2.ZERO
+var trailing := Vector2.ZERO
+var face := 5
+var tail_face := 5
+var turn := 0
+var progress := 1.0
+var model := {}
+var bank := "hero"
+var profile := {}
+var elapsed := 0.0
+
+
+func setup(images: Dictionary) -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	for key in images:
+		art[key] = ImageTexture.create_from_image(images[key])
+
+func fit(_area: Vector2) -> void:
+	queue_redraw()
+
+func facing(delta: Vector2) -> int:
+	if delta.x != 0:
+		return 13 if delta.x > 0 else 9
+	return 5 if delta.y >= 0 else 1
+
+func show_state(d: Dictionary) -> void:
+	var dest := Vector2(d.x,d.y)
+	if model.is_empty():
+		world = dest
+		from = dest
+		follower = dest + Vector2.RIGHT
+		trailing = follower
+		tail_face = 9
+	elif dest != world:
+		from = world
+		trailing = follower
+		follower = world
+		world = dest
+		face = facing(world-from)
+		tail_face = facing(follower-trailing)
+		turn += 1
+		progress = 0.0
+	model = d
+	profile = d.get("profile",{})
+	bank = "heroine" if profile.get("gender") == "Girl" else "hero"
+	queue_redraw()
+
+func _process(delta: float) -> void:
+	var tick := int(elapsed*6.0)
+	elapsed += delta
+	if progress < 1.0 or tick != int(elapsed*6.0) or State.weather(model.get("steps",0))=="Rain":
+		progress = minf(1,progress+delta/0.15)
+		queue_redraw()
+
+func blit(key: String, p: Vector2, src: Rect2, target: Vector2, tint := Color.WHITE) -> void:
+	draw_texture_rect_region(art[key],Rect2(p.round(),target),src,tint)
+
+func stamp(key: String, p: Vector2) -> void:
+	draw_texture(art[key],p.round())
+
+func rect(p: Vector2, w: int, h: int, hex: String) -> void:
+	draw_rect(Rect2(p.round(),Vector2(w,h)),Color(hex))
+
+func tile(x: int, y: int) -> String:
+	if y < 0 or y >= State.MAP.size() or x < 0 or x >= State.MAP[y].length():
+		return " "
+	return State.MAP[y][x]
+
+func path_at(x: int, y: int) -> bool:
+	return tile(x,y) == "=" or (y == 6 and x >= 2 and x <= 14) or (x == 7 and y == 5)
+
+func ground(x: int,y: int,p: Vector2) -> void:
+	var kind := tile(x,y)
+	var seed_id := posmod(x*47+y*71+x*y*11,37)
+	blit("grass02",p,Rect2(0,0,16,16),CELL)
+	if path_at(x,y):
+		blit("road01",p,Rect2((x&1)*16,(y&1)*16,16,16),CELL)
+		# Sample the hand-drawn verge from the road atlas, rotating for each open edge.
+		for dir in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			if path_at(x+dir.x,y+dir.y):
+				continue
+			var angle := Vector2.LEFT.angle_to(Vector2(dir))
+			draw_set_transform(p+Vector2(8,8),angle)
+			blit("road01_r",Vector2(-8,-8),Rect2(2,0,11,16),Vector2(5,16))
+			draw_set_transform(Vector2.ZERO,0)
+	elif kind == "~":
+		blit("pond_on",p,Rect2((x&1)*16,(y&1)*16,16,16),CELL)
+		if tile(x,y-1) != "~":
+			blit("pond_edge",p,Rect2(0,0,16,16),Vector2(16,5))
+		if seed_id%3 == 0:
+			blit("pond_sub",p,Rect2(1,2,14,14),Vector2(14,14))
+	elif kind == ".":
+		if (y>=7 and x>=6 and x<=11) or (y==4 and x>=9 and x<=11):
+			blit("egrass",p,Rect2(0,0,16,16),CELL)
+			stamp("egrass_u",p-Vector2(0,6))
+		elif (x in [4,5,6,10,11] and y in [2,3]) or (y==5 and x in [4,5,11]) or seed_id == 2:
+			stamp("flower01" if (x+y)%2 else "flower02",p)
+		elif seed_id%4 == 1:
+			stamp("grass01_a",p)
+	if y == 1 and x in [4,5,6,10,11,12]:
+		blit("wall01_g",p,Rect2((x&1)*16,0,16,16),CELL)
+
+func tree(p: Vector2, foreground: bool) -> void:
+	var shift := 11 if foreground else 0
+	draw_ellipse_shadow(p+Vector2(8,10+shift),12)
+	blit("tree01gs",p+Vector2(-6,-19+shift),Rect2(11,15,42,43),Vector2(28,34))
+
+func draw_ellipse_shadow(p: Vector2, radius: int) -> void:
+	draw_set_transform(p.round(),0,Vector2(1,0.38))
+	draw_circle(Vector2.ZERO,radius,Color(0.06,0.17,0.21,0.35))
+	draw_set_transform(Vector2.ZERO,0)
+
+func shop(p: Vector2) -> void:
+	var a := p+Vector2(-19,-34)
+	rect(a+Vector2(-3,39),61,12,"478b70")
+	rect(a,45,47,"564858")
+	rect(a+Vector2(1,1),43,45,"fae3b0")
+	for i in 6:
+		blit("kn_h01_a",a+Vector2(i*8,21),Rect2(34,3,8,23),Vector2(8,24))
+	for i in 7:
+		blit("kn_h01_a",a+Vector2(i*8-4,2),Rect2(2,1,8,30),Vector2(8,22))
+	rect(a+Vector2(-4,24),56,2,"833948")
+	rect(a+Vector2(-3,1),54,2,"bd5355")
+	rect(a+Vector2(-3,0),54,1,"663c4b")
+	blit("wk_door1",a+Vector2(19,30),Rect2(0,0,16,31),Vector2(16,17))
+	for side in [4,38]:
+		var b := a+Vector2(side,30)
+		rect(b,11,11,"61505a")
+		rect(b+Vector2(1,1),9,8,"8ee3ea")
+		rect(b+Vector2(1,2),9,3,"5aa6c7")
+		rect(b+Vector2(5,0),1,10,"fff3cb")
+		rect(b+Vector2(-1,10),13,2,"c37945")
+	for i in 7:
+		rect(a+Vector2(13+i*4,25),4,6,"fff6d7" if i%2 else "dc4545")
+		rect(a+Vector2(13+i*4,31),4,1,"b3977c" if i%2 else "96363d")
+	for side in [0,40]:
+		blit("yo_sp1",a+Vector2(side,39),Rect2(0,0,16,32),Vector2(9,13))
+
+func post(p: Vector2,index: int) -> void:
+	var done: bool = (int(model.found)&(1<<index))!=0
+	var a := p+Vector2(6,-5)
+	draw_ellipse_shadow(p+Vector2(8,12),6)
+	rect(a,4,18,"57483f")
+	rect(a+Vector2(1,1),2,16,"c58d59")
+	rect(a-Vector2(4,1),14,9,"4b4347")
+	rect(a-Vector2(3,0),12,7,"6fa896" if done else "f9c45a")
+	rect(a+Vector2(-3,0),12,1,"fff4ab")
+	rect(a+Vector2(-1,3),8,1,"665539")
+	if not done:
+		rect(a+Vector2(2,-5),1,4,"fff7aa")
+		rect(a+Vector2(1,-4),3,1,"fff7aa")
+
+func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
+	var frame := heading
+	if walking and progress < 0.85 and progress > 0.06:
+		frame += 1 if turn%2 else 3
+	var a := p.round()+Vector2(-8,-16)
+	draw_ellipse_shadow(a+Vector2(16,28),9)
+	stamp(key+"."+str(frame),a)
+	if key == "mount":
+		rect(a+Vector2(13,21),6,4,"305b9f")
+		rect(a+Vector2(16,21),2,4,"659adc")
+	if key == bank:
+		# Small outfit layer on the locally sourced trainer frame.
+		var coat: String = profile.get("outfit","academy_uniform")
+		var fabric: String = {"academy_uniform":"293965","survey_jacket":"216c68","raincoat":"f8ad36"}[coat]
+		var body := a+Vector2(12,21 if frame==heading else 20)
+		if heading == 5:
+			rect(body,8,5,fabric)
+			rect(body+Vector2(1,0),6,1,"fffce7")
+			rect(body+Vector2(3,1),2,3,"ffc744")
+			rect(body+Vector2(6,3),1,1,"ffe18a")
+		elif heading == 1:
+			rect(body+Vector2(-1,1),2,4,fabric)
+			rect(body+Vector2(7,1),2,4,fabric)
+		else:
+			rect(body+Vector2(2,0),4,5,fabric)
+
+func _draw() -> void:
+	if model.is_empty() or art.is_empty():
+		return
+	var size := get_viewport_rect().size
+	var player := (from.lerp(world,progress)*CELL).round()
+	var partner := (trailing.lerp(follower,progress)*CELL).round()
+	var origin := (size/2-player-Vector2(8,0)).round()
+	var low := Vector2i((-origin/CELL).floor())-Vector2i(2,2)
+	var high := Vector2i(((size-origin)/CELL).ceil())+Vector2i(2,3)
+	for y in range(low.y,high.y):
+		for x in range(low.x,high.x):
+			ground(x,y,origin+Vector2(x,y)*CELL)
+	var row := roundi(player.y/CELL.y)
+	for y in range(low.y,high.y):
+		for x in range(low.x,high.x):
+			var spot := Vector2i(x,y)
+			var p := origin+Vector2(spot)*CELL
+			var kind := tile(x,y)
+			if spot in [Vector2i(1,3),Vector2i(14,4),Vector2i(7,9)]:
+				blit("rock01",p-Vector2(1,4),Rect2(0,0,32,32),Vector2(18,19))
+			elif kind == "T" or (kind==" " and (x+y)%2==0):
+				tree(p,tile(x,y-1) in [".","=","~"])
+			elif spot in State.STATIONS:
+				pass
+			elif spot == State.SORA:
+				actor(p,"mount",13,false)
+			elif spot == Vector2i(8,2):
+				shop(p)
+		for i in State.STATIONS.size():
+			var gauge: Vector2i = State.STATIONS[i]
+			if y == gauge.y:
+				post(origin+Vector2(gauge)*CELL,i)
+		if y == roundi(partner.y/CELL.y):
+			actor(origin+partner,"pikachu",tail_face,true)
+		if y == row:
+			actor(origin+player,bank,face,true)
+	if State.weather(model.steps) == "Rain":
+		draw_rect(Rect2(Vector2.ZERO,size),Color(0.08,0.14,0.26,0.14))
+		for i in 46:
+			var pt := Vector2(fposmod(i*67-elapsed*27,size.x),fposmod(i*97+elapsed*132,size.y))
+			draw_line(pt,pt+Vector2(-2,10),Color(0.7,0.9,1,0.65))
