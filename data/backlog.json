@@ -63,7 +63,8 @@
     "v6_acceptance": "Academy intro, starter, Dyanari battle, two sky routes, first badge call, required lesson and field-tool use, one bond event and save/reload",
     "opening_acceptance": "Professor-led name and gender confirmation, school uniform at Aetheris, optional earned and shop outfits, persist selections and entitlements.",
     "prototype_evidence": "Synthetic lab only. No academy or campaign acceptance.",
-    "v8_acceptance": "V8-A/B slice: identity selection (house/background/intended specialisation), positive and negative effects, north academy entrance, central park, representative hall, battle/centre, shop and south airport; retain existing starter, Dyanari, two-region, battle/capture, lesson and bond gates."
+    "v8_acceptance": "V8-A/B slice: identity selection (house/background/intended specialisation), positive and negative effects, north academy entrance, central park, representative hall, battle/centre, shop and south airport; retain existing starter, Dyanari, two-region, battle/capture, lesson and bond gates.",
+    "charizard_acceptance": "Professor dialogue, permanent Charizard contact after starter, two lab departures and first badge/call/class/free return to saved safe location; no duplicate starter claims or altered rival gates."
   },
   {
     "id": "M2",
@@ -78,7 +79,8 @@
     "v5_acceptance": "Audit stable form IDs, persistent encounter state, Mew bond flag and save data",
     "v6_acceptance": "Audit academy starter, 80 lesson bits, call queue, tool unlocks, bond ledger, schedule and island map memory",
     "native_acceptance": "Atomic save/migration/fault injection, PC 1800, command dedup, display recovery, performance and asset coverage.",
-    "v8_acceptance": "Identity and modifier schema, stable IDs, save migration, event/reward deduplication, optional trait budget, bounded NPC tick and city graph reference tests. Benchmark streaming and memory."
+    "v8_acceptance": "Identity and modifier schema, stable IDs, save migration, event/reward deduplication, optional trait budget, bounded NPC tick and city graph reference tests. Benchmark streaming and memory.",
+    "charizard_acceptance": "Transport command deduplication, atomic save recovery, cancellation, stale waypoint/indoor/weather fallback, story/field gate checks and migration."
   },
   {
     "id": "M3",
@@ -114,7 +116,8 @@
     "v5_acceptance": "Integrate weather bonus without making weather mandatory; permanent post-clear base access",
     "v6_acceptance": "All ten reciprocal sky links, safe returns, class gate and field action checks, timetable and UI",
     "regional_assets": "Use locally validated HeartGold inputs as primary field source, author missing matching assets including airport and railway station kits.",
-    "v8_acceptance": "City streaming, tram, ten reciprocal airport routes, safe return/fast class access, NPC schedules, rivalry/house point simulation, lower-screen city and identity panels."
+    "v8_acceptance": "City streaming, tram, ten reciprocal airport routes, safe return/fast class access, NPC schedules, rivalry/house point simulation, lower-screen city and identity panels.",
+    "charizard_acceptance": "All ten authored lab arrivals, free per-region return/resume, public airport separation (near Celadon/Goldenrod), accessible flight app, safe storm transfer and no gate bypass."
   },
   {
     "id": "M6",
@@ -155,7 +158,8 @@
     "v4_acceptance": "Legal teams, postgame rematches and availability; all relationship routes",
     "v5_acceptance": "Check all Eclipse captures and independent player Mew acquisition; full rival roster includes Mew",
     "v6_acceptance": "All bond paths, reward alternatives, catch-up and traversal without HMs; no missed rewards",
-    "v8_acceptance": "World Championship, career posts, repeatable expeditions, Pokémon cosmetics, challenge modes/NG+, portable saves, searchable PC, mod manager, themes, local soundtrack, speed/battery settings. Optional LAN only after offline foundation; separate opt-in."
+    "v8_acceptance": "World Championship, career posts, repeatable expeditions, Pokémon cosmetics, challenge modes/NG+, portable saves, searchable PC, mod manager, themes, local soundtrack, speed/battery settings. Optional LAN only after offline foundation; separate opt-in.",
+    "charizard_acceptance": "Optional mount qualification and bond events; Charizard contact remains free postgame."
   },
   {
     "id": "M9",
@@ -169,6 +173,7 @@
     "v5_acceptance": "Test all three endings, weather states and repeat captures in native client",
     "v6_acceptance": "Native-client test all first destinations, 80 badge-class transactions and all endings with accessible campus",
     "native_acceptance": "Windows and Bazzite exports, Android arm64 APK, physical Thor dual screen, single screen touch/controller, cross-save, full offline play and provenance audit.",
-    "v8_acceptance": "V8-A–F: identity balance and all combinations, city connectivity/scale, NPC persistence, playable coverage of optional systems, no lost story/lesson/rare capture, real Windows/Bazzite/Android and Thor tests, performance/thermal/rights audit."
+    "v8_acceptance": "V8-A–F: identity balance and all combinations, city connectivity/scale, NPC persistence, playable coverage of optional systems, no lost story/lesson/rare capture, real Windows/Bazzite/Android and Thor tests, performance/thermal/rights audit.",
+    "charizard_acceptance": "All ten zero-badge lab departures; preserve gym progression and eleven starter claims, 80 class loops, safe travel across weather/platforms including physical Thor."
   }
 ]
