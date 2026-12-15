@@ -63,3 +63,6 @@ See [doc 23](docs/23_CHARIZARD_TRANSPORT.md): lab-first departure to any region,
 
 ### Trainer Constellation (planned)
 [Doc 27](docs/27_TRAINER_TALENT_TREE.md) defines a 689-node interconnected trainer talent tree spanning 16 specialisations. The compact manifest and reference graph generator support deterministic paths, cap-aware modifiers, affection perks, and classless hybrid builds. Runtime implementation follows the existing backlog.
+
+### Trainer progression and mastery (planned)
+[Doc 28](docs/28_TRAINER_PROGRESSION.md) expands the Constellation with separate trainer levels, milestone rewards, vocational mastery, assessments, and cosmetic legacy. The existing 190-point budget and all campaign requirements remain.
