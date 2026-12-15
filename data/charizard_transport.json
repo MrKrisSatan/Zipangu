@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/23_CHARIZARD_TRANSPORT.md",
+  "service_id": "professor_charizard",
+  "species": "Charizard",
+  "working_name": "Atlas",
+  "owner": "academy_professor",
+  "registration_gate": "academy_intro_and_starter_complete",
+  "owned_by_player": false,
+  "party_slot_required": false,
+  "hm_required": false,
+  "badges_required": 0,
+  "fee": 0,
+  "postgame_available": true,
+  "first_departure": "professor_dialogue_at_celestial_park",
+  "initial_arrival": "regional_lab_exterior",
+  "academy_landing": "aetheris_celestial_park_landing",
+  "preserve_regional_starter_claims": true,
+  "arrival_awards_starter": false,
+  "return_policy": {
+    "per_region": true,
+    "validate_safe_waypoint": true,
+    "stale_fallback": "authorised_safe_waypoint_or_lab",
+    "indoor_policy": "legal_exit_or_authorised_sheltered_pickup",
+    "storm_policy": "free_safe_alternative",
+    "blocked_contexts": [
+      "battle",
+      "cutscene",
+      "forced_movement",
+      "unsafe_transaction",
+      "story_lock"
+    ],
+    "mandatory_lesson_return_free": true
+  },
+  "public_airport": {
+    "retained": true,
+    "first_departure_default": false,
+    "mandatory_lesson_commute_default": false,
+    "reciprocal": true
+  },
+  "regions": [
+    {
+      "region_id": "kanto",
+      "lab_town": "Pallet Town",
+      "professor": "Professor Oak",
+      "first_gym": "Pewter City",
+      "arrival_waypoint_id": "kanto_professor_lab_exterior",
+      "public_airport_area": "Near Celadon City",
+      "existing_transport_hub": "Saffron",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "johto",
+      "lab_town": "New Bark Town",
+      "professor": "Professor Elm",
+      "first_gym": "Violet City",
+      "arrival_waypoint_id": "johto_professor_lab_exterior",
+      "public_airport_area": "Near Goldenrod City",
+      "existing_transport_hub": "Goldenrod",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "hoenn",
+      "lab_town": "Littleroot Town",
+      "professor": "Professor Birch",
+      "first_gym": "Rustboro City",
+      "arrival_waypoint_id": "hoenn_professor_lab_exterior",
+      "public_airport_area": "Slateport",
+      "existing_transport_hub": "Slateport",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "sinnoh",
+      "lab_town": "Sandgem Town",
+      "professor": "Professor Rowan",
+      "first_gym": "Oreburgh City",
+      "arrival_waypoint_id": "sinnoh_professor_lab_exterior",
+      "public_airport_area": "Jubilife",
+      "existing_transport_hub": "Jubilife",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "sevii",
+      "lab_town": "One Island",
+      "professor": null,
+      "first_gym": null,
+      "arrival_waypoint_id": "sevii_professor_lab_exterior",
+      "public_airport_area": "One Island",
+      "existing_transport_hub": "One Island",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "almia",
+      "lab_town": "Chicole Village",
+      "professor": null,
+      "first_gym": null,
+      "arrival_waypoint_id": "almia_professor_lab_exterior",
+      "public_airport_area": "Pueltown",
+      "existing_transport_hub": "Pueltown",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "oshu",
+      "lab_town": "Frostgate",
+      "professor": null,
+      "first_gym": null,
+      "arrival_waypoint_id": "oshu_professor_lab_exterior",
+      "public_airport_area": "Crane Harbour",
+      "existing_transport_hub": "Crane Harbour",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "hokuriku",
+      "lab_town": "Coppervale",
+      "professor": null,
+      "first_gym": null,
+      "arrival_waypoint_id": "hokuriku_professor_lab_exterior",
+      "public_airport_area": "Cloudrest",
+      "existing_transport_hub": "Cloudrest",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "sanin",
+      "lab_town": "Reedport",
+      "professor": null,
+      "first_gym": null,
+      "arrival_waypoint_id": "sanin_professor_lab_exterior",
+      "public_airport_area": "Reedport",
+      "existing_transport_hub": "Reedport",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    },
+    {
+      "region_id": "shikoku",
+      "lab_town": "Petalport",
+      "professor": null,
+      "first_gym": null,
+      "arrival_waypoint_id": "shikoku_professor_lab_exterior",
+      "public_airport_area": "Petalport",
+      "existing_transport_hub": "Petalport",
+      "landing_status": "planned",
+      "first_visit_badges_required": 0
+    }
+  ],
+  "optional_owned_mounts": {
+    "qualification_required": true,
+    "examples": [
+      "Dragonite",
+      "Salamence",
+      "Corviknight",
+      "Flygon",
+      "Pidgeot",
+      "Noivern",
+      "Charizard"
+    ],
+    "replaces_service": false
+  }
+}
