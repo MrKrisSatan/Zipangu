@@ -255,6 +255,18 @@ func post(p: Vector2,index: int) -> void:
 		rect(a+Vector2(2,-5),1,4,"fff7aa")
 		rect(a+Vector2(1,-4),3,1,"fff7aa")
 
+func partner_sprite(p: Vector2) -> void:
+	if not model.has("party"):
+		actor(p,"pikachu",tail_face,true)
+		return
+	if model.party.hp == 0:
+		return
+	var frame := ((tail_face-1)>>1)+int(progress > 0.06 and progress < 0.85)
+	var key: String = "partner_"+model.party.starter+"."+str(frame)
+	if art.has(key):
+		draw_ellipse_shadow(p+Vector2(8,11),8)
+		stamp(key,p+Vector2(-8,-16))
+
 func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
 	var frame := heading
 	if walking and progress < 0.85 and progress > 0.06:
@@ -366,7 +378,7 @@ func _draw() -> void:
 			if y == gauge.y:
 				post(origin+Vector2(gauge)*spacing,i)
 		if y == roundi(partner.y/spacing.y):
-			actor(origin+partner,"pikachu",tail_face,true)
+			partner_sprite(origin+partner)
 		if y == row:
 			actor(origin+player,bank,face,true)
 	if not model.has("study"):

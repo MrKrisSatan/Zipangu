@@ -1,6 +1,6 @@
 # Field Lab · installation and controls
 
-This is a private debug build of the Aetheris garden. Complete the professor’s registration, talk to Sora by the path and use Check beside the three gold gauges. Return to Sora to collect a pin and jacket. A Storm coat costs 2,400 of the 3,000 starting funds at the striped awning north of the path. Use the Trainer card to cycle owned outfits. Progress saves automatically. Identity is final after confirmation for this single-slot prototype.
+This private debug build starts in the Aetheris garden. Complete the professor’s registration, talk to Sora by the path and use Check beside the three gold gauges. Return to Sora to collect a pin and jacket. A Storm coat costs 2,400 of the 3,000 starting funds at the striped awning north of the path. Use the Trainer card to cycle owned outfits. Progress saves automatically. Identity is final after confirmation for this single-slot prototype.
 
 ## Academy enrolment
 
@@ -24,7 +24,16 @@ Walk south from the garden starting square. At the bottom of the centre path, co
 | South | Visit South Airport. Its east and west paths lead to the arcade and Pokémon Centre. |
 | North-west | Return to the survey garden for Sora and the New Bark study. |
 
-The two residence courtyards connect to the academy and their respective side streets. All public routes are free, including for trainers who deferred enrolment. Check the district for a short introduction. These are compact early courtyards with one public hall. The stadium, Centre and terminal are landmarks. Their battles, healing and flights are pending. Regional departures with the professor remain separate from public flights.
+The two residence courtyards connect to the academy and their respective side streets. All public routes are free, including for trainers who deferred enrolment. Check the district for a short introduction. These are compact early courtyards with one public hall. South Airport is open for exploration. Regional travel and public flights are still in development.
+
+## Your first partner and practical
+
+1. Finish enrolment. From Celestial Park, head north to North Academy and enter the building on the right. In Founders’ Hall, step up off the exit arrow and press Check. Browse the three level 5 choices. Confirm once to review, then confirm your permanent choice of Eevee, Pikachu or Riolu.
+2. Open Pokégear to see your partner in Party, the two starting Potions in Bag and your first Pokédex entry. Leave the hall and go west through West Residence, then south to Celestial Stadium. Alternatively, take the west exit of Celestial Park.
+3. Step away from the exit arrow and press Check. Accept Dyanari’s challenge and choose a move each turn. A Potion restores up to 20 HP and uses your turn. You earn the trainer licence whether you win or lose. Party shows the first result even after a rematch.
+4. Go south from the stadium to the Pokémon Centre. Step off the arrow and press Check to restore all HP and move points for free. This also revives a fainted partner. Potions stay spent.
+
+**Back up both checkpoint files before confirming a partner if you plan to use older builds.** Confirmation upgrades the save to field-4. The older generation rotates out on the next successful write. Closing the game mid-match returns you to the pre-match checkpoint. Completed rematches save HP, move points and Potion use.
 
 ## Import local graphics
 
@@ -89,6 +98,6 @@ $adb = ".\work\sdk\platform-tools\adb.exe"
 1. Record build hash, device variant, stock firmware, display count, flags, dimensions, rotation, density and refresh rate locally. Verify offline cold launch, introduction and the shared save after reopening.
 2. Finish the introduction. If there is a presentation display, tap its calibration target. Confirm independent content, touch all four corners and navigate with the controller. Compare command counts on both screens. If unavailable, confirm a reason and a playable single screen. To access the full Godot Settings page use Single screen on the native panel. Try Dual display again in Settings.
 3. On the single screen choose Pokégear → Settings → Import HG, then pick the supported local dump through Android’s document picker. Keep at least 130 MiB free. Confirm the field changes and persists offline. Verify cancellation, wrong file, insufficient room, permission revocation and relaunch. The process stages a bounded temporary input in the app cache. The app never writes to the original URI.
-4. Test 20 disconnect, fold, sleep, rotation and resume cycles during interaction. Test Home, recents, process recreation, controller disconnect, blocked input and no repeated purchase. Record 30-minute thermal and memory evidence. Check doc 16 D01–D10 before closing the gate. Battle, cross-save, physical role reversal and full native UI parity remain unimplemented.
+4. Test 20 disconnect, fold, sleep, rotation and resume cycles during interaction. Test Home, recents, process recreation, controller disconnect, blocked input and no repeated purchase. Record 30-minute thermal and memory evidence. Check doc 16 D01–D10 before closing the gate. Test the partner confirmation and move buttons during a display disconnect. Confirm that restarting mid-match restores the pre-match checkpoint. Cross-save, physical role reversal and full native UI parity remain open.
 
 An absent ADB device blocks hardware acceptance. A desktop preview cannot establish physical lower-panel operation. Keep signing keys local. A debug APK built with a different key cannot upgrade the prior install in place. Preserve saves before considering any package removal.

@@ -258,7 +258,7 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
         private fun addControls() {
             val grid = GridLayout(context).apply { columnCount = 2 }
             content.addView(grid)
-            for (action in actions + listOf("confirm","back","detach")) {
+            for ((slot, action) in (actions + listOf("confirm","back","detach")).withIndex()) {
                 val btn = Button(context).apply {
                     text = if (action == "detach") "Single screen" else action
                     layoutParams = GridLayout.LayoutParams().apply {
@@ -277,9 +277,15 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                         val s = captured ?: return@setOnClickListener
                         captured = null
                         if (panel !== this@Gear || !active) return@setOnClickListener
+                        val options = s.optJSONObject("practice")?.optJSONArray("options")
+                        val choice = if (options == null || action == "detach") action else {
+                            val item = options.optJSONObject(slot) ?: return@setOnClickListener
+                            if (!item.optBoolean("enabled")) return@setOnClickListener
+                            item.getString("id")
+                        }
                         send(JSONObject().put("id", UUID.randomUUID().toString())
                             .put("session_id",s.getString("session_id")).put("revision",s.getLong("revision"))
-                            .put("context",s.getString("context")).put("action",action))
+                            .put("context",s.getString("context")).put("action",choice))
                     }
                 }
                 controls.add(btn)
@@ -294,7 +300,15 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
             val index = s.getInt("tab")
             val field = s.getString("context")
             val title = actions[index]
+            val practice = s.optJSONObject("practice")
+            val options = practice?.optJSONArray("options")
+            val party = d.optJSONObject("party")
             val body = when (title) {
+                "Party" -> party?.let {
+                    it.getString("starter").replaceFirstChar { c -> c.uppercase() } +
+                        "  ·  Lv. 5  ·  HP " + it.getInt("hp") + "\nPractical   " + it.getString("practical")
+                } ?: "Enrol at Academy and visit Founders’ Hall"
+                "Dex" -> party?.let { "Owned   " + it.getString("starter") } ?: "Visit Founders’ Hall"
                 "Weather" -> listOf("Clear","Breeze","Rain","Cloud")[(d.getInt("steps") / 24) % 4]
                 "Map" -> when {
                     field == "study" -> "New Bark study  ·  Back to return"
@@ -311,18 +325,38 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                     !d.has("identity") -> "Confirm to enrol"
                     else -> s.optString("academy")
                 }
-                "Bag" -> if (d.getBoolean("reward")) "Sky pin" else "Empty"
+                "Bag" -> (if (d.getBoolean("reward")) "Sky pin   ·   " else "") +
+                    "Potions   " + (party?.optInt("potions") ?: 0)
                 else -> s.getString("task")
             }
             detail.text = "Pokégear   /   " + title + "\n" + (s.optString("message").ifEmpty { body })
+            if (options != null) {
+                val round = practice.optJSONObject("duel")?.optInt("turn")
+                detail.text = when (field) {
+                    "starter" -> "Choose your first partner"
+                    "pledge" -> "Confirm your permanent choice"
+                    "challenge" -> "Dyanari   /   Practical"
+                    "battle" -> "Turn $round   /   Clear"
+                    else -> "Match complete"
+                }
+            }
+            val defaults = actions + listOf("Confirm","Back","Single screen")
             controls.forEachIndexed { i, button ->
                 if (button.isPressed) button.cancelPendingInputEvents()
-                button.isEnabled = when (field) {
+                val choice = options?.optJSONObject(i)
+                button.visibility = if (options != null && choice == null && i != controls.lastIndex)
+                    android.view.View.GONE else android.view.View.VISIBLE
+                button.text = if (choice == null) defaults[i] else listOf(
+                    choice.getString("name"), choice.optString("detail")
+                ).filter { it.isNotEmpty() }.joinToString("\n")
+                button.isEnabled = if (options != null) {
+                    i == controls.lastIndex || choice?.optBoolean("enabled") == true
+                } else when (field) {
                     "admission", "journal" -> i == controls.lastIndex
                     "field", "menu" -> true
                     else -> i >= actions.size
                 }
-                button.alpha = if (i == index) 1f else 0.8f
+                button.alpha = if (i == (practice?.optInt("cursor",index) ?: index)) 1f else 0.8f
             }
             shown = s
         }

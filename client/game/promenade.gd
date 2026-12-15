@@ -302,7 +302,7 @@ func _draw() -> void:
 					draw_circle(p+Vector2(8,-3),9,Color("347969"))
 					draw_circle(p+Vector2(7,-6),7,Color("7dbf68"))
 		if not art.is_empty() and row == roundi(partner.y/CELL.y):
-			actor(origin+partner,"pikachu",tail_face,true)
+			partner_sprite(origin+partner)
 		if row == roundi(player.y/CELL.y):
 			if not art.is_empty():
 				actor(origin+player,bank,face,true)

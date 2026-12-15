@@ -9,6 +9,8 @@ const Identity = preload("res://core/identity.gd")
 var draft := {}
 var page := 0
 var activity := 0
+const Trial = preload("res://core/practical.gd")
+var practice := {}
 const City = preload("res://core/city.gd")
 const Town = preload("res://platform/town.gd")
 var grid := PackedByteArray()
@@ -55,6 +57,8 @@ func command(action: String, source: String) -> Command:
 	c.session_id = session
 	c.id = session + "-" + str(nonce)
 	c.action = action
+	if action == "confirm" and not practice.is_empty():
+		c.action = Trial.options(practice)[practice.cursor].id
 	c.source = source
 	c.view_revision = revision
 	c.context = context
@@ -102,7 +106,9 @@ static func valid(d: Dictionary) -> bool:
 		return false
 	if d.has("district") and (not d.has("profile") or not d.district is String or not City.NAMES.has(d.district)):
 		return false
-	if d.size() != 6+int(d.has("profile"))+int(d.has("identity"))+int(d.has("district")):
+	if d.has("party") and (not d.has("identity") or not d.has("district") or not Trial.valid(d.party)):
+		return false
+	if d.size() != 6+int(d.has("profile"))+int(d.has("identity"))+int(d.has("district"))+int(d.has("party")):
 		return false
 	for k in ["x","y","found","steps"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or d[k] < 0 or d[k] > 2147483647 or d[k] != int(d[k]):
@@ -110,6 +116,8 @@ static func valid(d: Dictionary) -> bool:
 	return can_stand(d.get("district","garden"),Vector2i(int(d.x),int(d.y))) and d.found <= 7 and (not d.reward or (d.met and d.found == 7))
 
 static func objective(d: Dictionary) -> String:
+	if d.has("party") and d.party.practical == "pending":
+		return "Meet Dyanari at Celestial Stadium."
 	if d.reward:
 		return "Survey complete! You earned the Sky pin."
 	if d.found == 7:
@@ -142,11 +150,13 @@ func snapshot() -> Dictionary:
 		route = "▼   Celestial Park"
 	if place == "shopping" and point == City.DESK:
 		route = "Check   ›   Outfit counter"
-	return {"session_id":session, "revision":revision, "context":context, "tab":tab,
+	if route == "" and place in ["hall","battle","medical"]:
+		route = {"hall":"Check   ›   Orientation","battle":"Check   ›   Practical","medical":"Check   ›   Restore HP and PP"}[place]
+	return {"practice":Trial.view(practice),"session_id":session, "revision":revision, "context":context, "tab":tab,
 		"location":City.NAMES[place],"route":route,"directions":City.directions(place),
 		"academy":academy_summary(),"draft":draft.duplicate(true),"page":page,"activity":activity,
 		"grid_ready":grid.size() == 2048, "study_x":study.x,"study_y":study.y,
-		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data) if place == "garden" else "Open Map for walking routes."}
+		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data) if place == "garden" or (data.has("party") and data.party.practical == "pending") else "Open Map for walking routes."}
 
 func apply(c: Command) -> String:
 	if c.session_id != session:
@@ -162,7 +172,13 @@ func apply(c: Command) -> String:
 	var line := ""
 	var place: String = data.get("district","garden")
 	var here := Vector2i(data.x,data.y)
-	if context == "admission":
+	var scene := practice.duplicate(true)
+	if not practice.is_empty():
+		if not Trial.navigate(scene,a,next):
+			return "invalid"
+		if context == "pledge" and scene.is_empty() and next.has("party"):
+			line = "%s joined you! Take two Potions and a Pokédex. Meet Dyanari at Celestial Stadium." % next.party.starter.capitalize()
+	elif context == "admission":
 		if a == "back" and page > 0:
 			page -= 1
 		elif a in ["gear","pause","back"]:
@@ -274,6 +290,24 @@ func apply(c: Command) -> String:
 		else:
 			pending_sale = true
 			line = "Campus shop   /   Buy a Storm coat for ₽2,400? You have ₽3,000."
+	elif context == "field" and a == "confirm" and place == "hall" and not data.has("party"):
+		if data.has("identity"):
+			scene = Trial.start("starter")
+		else:
+			line = "Professor Aster   /   Use Pokégear → Academy to enrol, then come back to choose a partner."
+	elif context == "field" and a == "confirm" and place == "battle":
+		if not data.has("party"):
+			line = "Dyanari   /   Your partner is waiting at Founders’ Hall. Look inside the North Academy."
+		elif data.party.hp == 0:
+			line = "Dyanari   /   Let your partner rest. The Pokémon Centre is just south of here."
+		else:
+			scene = Trial.start("challenge",data.party)
+	elif context == "field" and a == "confirm" and place == "medical":
+		if data.has("party"):
+			Trial.heal(next.party)
+			line = "Pokémon Centre   /   Your %s is rested. HP and move PP are full." % data.party.starter.capitalize()
+		else:
+			line = "Pokémon Centre   /   We’ll look after your partner for free after orientation."
 	elif context == "field" and a == "confirm" and place != "garden":
 		line = City.inspect(place,here,data)
 	elif context == "field" and a == "confirm":
@@ -304,6 +338,9 @@ func apply(c: Command) -> String:
 			draft.clear()
 			page = 0
 			context = "field" if context == "admission" else "menu"
+	if not practice.is_empty() or not scene.is_empty():
+		practice = scene
+		context = scene.get("stage","field")
 	if pending_sale and context == "dialogue":
 		pending_sale = false
 		context = "field"

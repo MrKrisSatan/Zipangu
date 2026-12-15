@@ -1,5 +1,8 @@
 extends Control
 ## One logical canvas per surface, including its own pointer capture.
+const PracticalView = preload("res://ui/practical_view.gd")
+var art := {}
+var clock_time := 0.0
 const State = preload("res://core/state.gd")
 const INK := Color("192840")
 const NAVY := Color("243b58")
@@ -14,6 +17,9 @@ var show_controls := OS.get_name() == "Android"
 var last_pointer := 0
 
 func _process(_delta: float) -> void:
+	if visible and not view.get("practice",{}).is_empty():
+		clock_time += _delta
+		queue_redraw()
 	if imported and show_controls and OS.get_name() != "Android" and captured.is_empty() and Time.get_ticks_msec()-last_pointer > 3200:
 		show_controls = false
 		queue_redraw()
@@ -52,6 +58,9 @@ func button(id: String, title: String, x: float, y: float, w: float, active := f
 func _draw() -> void:
 	targets.clear()
 	if view.is_empty() or size.x < 1 or size.y < 1:
+		return
+	if not view.get("practice",{}).is_empty():
+		PracticalView.draw(self)
 		return
 	scale_ui = minf(size.x / (374 if gear else 480), size.y / (562 if gear else 352))
 	wide = gear and size.x > size.y*1.55
@@ -240,6 +249,14 @@ func draw_gear() -> void:
 		button("physical" if native and mode == "Single" else "swap","Dual display" if native and mode == "Single" else "Swap",w/2+3,y+342,(w-66)/2)
 		button("rebind","Controls",30,y+403,(w-66)/2)
 		button("picker" if native else "pause","Import HG" if native else "Close gear",w/2+3,y+403,(w-66)/2)
+	elif title == "Party" and d.has("party"):
+		var partner: Dictionary = d.party
+		label(Vector2(32,y+354),"%s    Lv. 5    HP %d / %d" % [partner.starter.capitalize(),partner.hp,State.Trial.STATS[partner.starter][0]],16,MINT)
+		for i in 2:
+			var move: Array = State.Trial.MOVES[State.Trial.SETS[partner.starter][i]]
+			label(Vector2(32,y+380+i*24),"%s    %d / %d PP" % [move[0],partner.pp[i],move[1]],15)
+		var hint: String = "Practical at Celestial Stadium" if partner.practical == "pending" else "Licensed   ·   First match "+partner.practical
+		label(Vector2(32,y+443),hint,15,GOLD)
 	elif title == "Trainer" and d.has("profile"):
 		var person: Dictionary = d.profile
 		label(Vector2(32,y+355),"%s   ·   %s" % [person.name, person.gender],16,MILK,w-68)
@@ -285,10 +302,10 @@ func draw_gear() -> void:
 	else:
 		var found := int(d.found&1)+int((d.found>>1)&1)+int((d.found>>2)&1)
 		var details := [
-			"No partners in the field lab.",
-			"Sky pin   ×   %d" % int(d.reward), "",
+			"Enrol at Academy, then visit Founders’ Hall for your first partner.",
+			"Sky pin   ×   %d\nPotions   ×   %d" % [int(d.reward),d.get("party",{}).get("potions",0)], "",
 			"Now    %s\nIn 24 steps    %s\nIn 48 steps    %s" % [State.weather(d.steps),State.weather(d.steps+24),State.weather(d.steps+48)],
-			"No species in this synthetic survey.",
+			("Owned   ·   "+d.party.starter.capitalize()+("\nSeen   ·   Eclipse Cleffa" if d.party.practical != "pending" else "")) if d.has("party") else "Your Pokédex arrives with your partner.",
 			"Field practice   /   Wind survey\n%s" % view.task,
 			"Sora   /   Garden path\n%s" % ("Survey partner" if d.met else "Introduce yourself"),
 			"Wind readings    %d / 3\n%s" % [found,view.task],

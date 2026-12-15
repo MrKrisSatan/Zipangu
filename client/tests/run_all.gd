@@ -14,6 +14,8 @@ func _initialize() -> void:
 	test_admission()
 	test_study()
 	test_city()
+	test_duel()
+	test_orientation()
 	test_buildings()
 	test_mesh()
 	test_town_reader()
@@ -493,3 +495,148 @@ func test_buildings() -> void:
 	check(reader.unpack(one).is_empty(),"partial model cache")
 	check(reader.block(fixture).is_empty(),"bad building container")
 	check(reader.convert(fixture,fixture,{}).is_empty(),"incomplete town")
+
+func prepared_game():
+	var game := State.new()
+	var cmd := game.command("register","touch")
+	cmd.payload = {"name":"Ren","gender":"Boy"}
+	game.apply(cmd)
+	game.data.merge({"district":"hall","x":8,"y":6},true)
+	game.data.identity = State.Identity.start()
+	return game
+
+func test_orientation() -> void:
+	var game = prepared_game()
+	var path: String = "user://orientation-"+game.session
+	var slot := Slot.new(path)
+	game.persist = slot.save
+	check(slot.save(game.data),"pre-orientation checkpoint")
+	var before: Dictionary = game.data.duplicate(true)
+	for a in ["confirm","right","confirm","back","back"]:
+		check(game.apply(game.command(a,"controller")) == "ok","starter browse")
+	check(game.context == "field" and game.data == before,"no implicit choice")
+	for a in ["confirm","right","confirm"]:
+		game.apply(game.command(a,"keyboard"))
+	check(game.context == "pledge" and not game.data.has("party"),"explicit starter confirmation")
+	var accept = game.command("confirm","touch")
+	game.persist = func(_d): return false
+	check(game.apply(accept) == "storage" and game.data == before and game.context == "pledge","claim rollback")
+	game.persist = slot.save
+	check(game.apply(accept) == "ok" and game.apply(accept) == "duplicate","one academy claim")
+	check(game.data.party.starter == "pikachu" and game.data.party.level == 5,"chosen partner")
+	check(Slot.new(path).read() == game.data and slot.decode(path+".1").payload == before,"field-3 to field-4")
+	var bad: Dictionary = game.data.duplicate(true)
+	bad.party.starter = "cleffa"
+	check(not slot.save(bad),"no rival party import")
+	bad = game.data.duplicate(true)
+	bad.party.pp[0] = -1
+	check(not slot.save(bad),"no negative PP")
+	bad = game.data.duplicate(true)
+	bad.party.licence = true
+	check(not slot.save(bad),"no unearned licence flag")
+	game.apply(game.command("confirm","keyboard"))
+	check(game.context != "starter","no second starter")
+	if game.context == "dialogue":
+		game.apply(game.command("back","touch"))
+	game.data.district = "battle"
+	check(slot.save(game.data),"arena checkpoint")
+	var start: Dictionary = game.data.duplicate(true)
+	for a in ["confirm","confirm"]:
+		game.apply(game.command(a,"controller"))
+	check(game.context == "battle","Dyanari practical")
+	var stale = game.command("confirm","touch")
+	var first = game.command("confirm","controller")
+	check(game.apply(first) == "ok" and game.apply(first) == "duplicate","no repeat attack")
+	check(game.apply(stale) == "stale","second screen stale attack")
+	check(game.apply(game.command(first.action,"touch")) == "invalid","prior turn ID")
+	check(game.apply(game.command("Trainer","keyboard")) == "invalid","no field actions in battle")
+	check(Slot.new(path).read() == start,"interruption returns to pre-battle checkpoint")
+	var turn: Dictionary
+	for i in 32:
+		if game.context != "battle":
+			break
+		turn = game.snapshot().practice
+		var action = game.command("confirm","controller")
+		game.persist = func(_d): return false
+		if game.apply(action) == "storage":
+			check(game.snapshot().practice == turn and game.data == start,"atomic final turn")
+			game.persist = slot.save
+			check(game.apply(action) == "ok","final turn retry")
+			break
+	check(game.context == "results" and game.data.party.practical in ["won","lost"],"licence earned")
+	check(Slot.new(path).read() == game.data,"recorded once")
+	game.apply(game.command("confirm","touch"))
+	game.data.district = "medical"
+	game.apply(game.command("confirm","keyboard"))
+	check(game.data.party.hp == State.Trial.STATS.pikachu[0] and game.data.party.pp[0] == 30,"Centre restores HP and PP")
+	for suffix in [".0",".1"]:
+		DirAccess.remove_absolute(path+suffix)
+
+func test_duel() -> void:
+	var rules = State.Trial
+	for id in rules.STARTERS:
+		var party: Dictionary = rules.claim(id)
+		var a: Dictionary = rules.begin(party)
+		var b: Dictionary = rules.begin(party)
+		for i in 40:
+			if a.result != "":
+				break
+			rules.resolve(a,0)
+			rules.resolve(b,0)
+		check(a == b and a.result != "","seeded duel "+id)
+		check(party == rules.claim(id),"encounter isolation")
+		var passive: Dictionary = rules.begin(party)
+		for i in 40:
+			if passive.result != "":
+				break
+			rules.resolve(passive,1)
+		check(passive.result == "lost","status-only loss "+id)
+	var duel: Dictionary = rules.begin(rules.claim("eevee"))
+	var full := duel.duplicate(true)
+	check(not rules.resolve(duel,2) and duel == full,"no waste at full health")
+	duel.hero.hp = 3
+	check(rules.resolve(duel,2) and duel.potions == 1 and duel.hero.hp > 3,"potion consumes turn")
+	duel.hero.pp[0] = 0
+	var spent := duel.duplicate(true)
+	check(not rules.resolve(duel,0) and duel == spent,"depleted move blocked")
+	duel.hero.pp = [0,0]
+	check(rules.resolve(duel,0),"struggle prevents lock")
+	var lose = prepared_game()
+	lose.data.party = rules.claim("eevee")
+	lose.data.district = "battle"
+	for a in ["confirm","confirm"]:
+		lose.apply(lose.command(a,"touch"))
+	for i in 40:
+		if lose.context != "battle":
+			break
+		lose.apply(lose.command(lose.snapshot().practice.options[1].id,"touch"))
+	check(lose.data.party.practical == "lost" and lose.context == "results","loss grants licence")
+	lose.apply(lose.command("confirm","keyboard"))
+	lose.apply(lose.command("confirm","keyboard"))
+	check(lose.context == "dialogue","fainted partner needs care")
+	lose.apply(lose.command("back","keyboard"))
+	lose.data.district = "medical"
+	lose.apply(lose.command("confirm","touch"))
+	lose.apply(lose.command("back","touch"))
+	lose.data.district = "battle"
+	for a in ["confirm","confirm"]:
+		lose.apply(lose.command(a,"touch"))
+	check(lose.practice.first == false,"repeat is a practice match")
+	for i in 40:
+		if lose.context != "battle":
+			break
+		lose.apply(lose.command("confirm","controller"))
+	check(lose.practice.duel.result == "won" and lose.data.party.practical == "lost","rematch preserves first result")
+	check(lose.data.profile.funds == 3000 and lose.data.party.potions == 2,"no extra rematch reward")
+	var visitor = prepared_game()
+	visitor.data.erase("identity")
+	visitor.apply(visitor.command("confirm","touch"))
+	check(visitor.context == "dialogue" and not visitor.data.has("party"),"enrolment precedes orientation")
+	for id in rules.STARTERS:
+		var student = prepared_game()
+		for action in ["confirm","choose_"+id,"claim"]:
+			student.apply(student.command(action,"touch"))
+		check(student.data.party == rules.claim(id),"touch selection "+id)
+		var altered: Dictionary = student.snapshot()
+		altered.data.party.pp[0] = 0
+		check(student.data.party.pp[0] > 0,"party snapshot isolated")

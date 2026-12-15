@@ -72,6 +72,9 @@
       "field_1_to_2_save": "client_verified",
       "walking_graph": "client_verified",
       "field_3_save": "client_verified",
+      "academy_starter": "client_verified",
+      "first_practical": "client_verified",
+      "field_4_save": "client_verified",
       "district_gameplay": "planned",
       "evidence": "worklog/M1.md"
     },

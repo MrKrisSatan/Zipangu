@@ -14,3 +14,6 @@
 
 - Imported and verified one local New Bark textured terrain mesh. The study retains its tile fallback.
 - Linked ten Aetheris district courtyards and South Airport, with Founders’ Hall, Pokégear walking directions, shared coat purchases and field-3 checkpoints.
+
+- Added local New Bark building and door models and 32 partner and rival frames. Re-run the private import on older installations.
+- Added a permanent academy starter, field-4 saves, Dyanari’s practical, rematches, Party and Pokédex summaries, Potions and free Pokémon Centre recovery.

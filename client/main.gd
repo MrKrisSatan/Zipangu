@@ -61,6 +61,8 @@ func _ready() -> void:
 		state.grid = State.Town.load_grid()
 		island.setup(images,state.grid)
 		field.imported = true
+		field.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		field.art = island.art
 		field.land = island.has_mesh
 		gear.land = island.has_mesh
 		arrival.imported = true
@@ -176,7 +178,7 @@ func layout() -> void:
 	first.size = world.size
 	second.position = companion.position
 	second.size = companion.size
-	field.single = mode == 0 and not attached
+	field.single = mode == 0 and (not attached or not state.practice.is_empty())
 	gear.visible = mode != 0 or (state.context == "menu" and not attached) or state.context in ["admission","journal"]
 	field.visible = mode != 0 or not gear.visible
 	if promenade.visible:
@@ -329,6 +331,8 @@ func complete_import(result: String) -> void:
 			gear.land = island.has_mesh
 			viewport.add_child(island)
 			promenade.art = island.art
+			field.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			field.art = island.art
 			info = "HeartGold graphics ready."
 		else:
 			info = "Cache verification failed."
@@ -549,6 +553,55 @@ func smoke() -> void:
 	passed = verify_smoke(335, state.data.get("district") == "hall") and passed
 	dispatch("confirm","controller",state.revision)
 	passed = verify_smoke(336, state.data.get("district") == "academy" and Vector2i(state.data.x,state.data.y) == State.City.DESK) and passed
+	# Sign for a partner, cross West Residence, play the practical, then visit the Centre.
+	dispatch("confirm","controller",state.revision)
+	dispatch("up","keyboard",state.revision)
+	dispatch("confirm","keyboard",state.revision)
+	dispatch("right","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(340,state.context == "starter" and field.targets.has("choose_pikachu")) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-starter.png")
+	if field.targets.has("choose_pikachu"):
+		for phase in ["down","up"]:
+			field.pointer(1,field.offset+field.targets["choose_pikachu"].get_center()*field.scale_ui,phase,"touch")
+	dispatch("confirm","controller",state.revision)
+	passed = verify_smoke(341,state.data.get("party",{}).get("starter") == "pikachu") and passed
+	dispatch("confirm","keyboard",state.revision)
+	dispatch("down","keyboard",state.revision)
+	dispatch("down","keyboard",state.revision)
+	for i in 2:
+		dispatch("down","keyboard",state.revision)
+	for i in 21:
+		dispatch("left","keyboard",state.revision)
+	for i in 10:
+		dispatch("down","keyboard",state.revision)
+	passed = verify_smoke(342,state.data.district == "battle") and passed
+	mode = 1
+	dispatch("confirm","controller",state.revision)
+	dispatch("confirm","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(343,state.context == "battle" and gear.visible and gear.targets.size() >= 2) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-duel.png")
+	for arrangement in [2,0,1]:
+		mode = arrangement
+		refresh()
+		await RenderingServer.frame_post_draw
+		var actions := field if mode == 0 else gear
+		for rect in actions.targets.values():
+			passed = verify_smoke(346, Rect2(Vector2.ZERO,actions.canvas).encloses(rect)) and passed
+		passed = verify_smoke(347, actions.targets.size() == 2 and state.practice.duel.turn == 1) and passed
+	for i in 20:
+		if state.context != "battle":
+			break
+		dispatch("confirm","controller",state.revision)
+	passed = verify_smoke(344,state.context == "results" and state.data.get("party",{}).get("practical") == "won") and passed
+	dispatch("confirm","keyboard",state.revision)
+	for i in 8:
+		dispatch("down","keyboard",state.revision)
+	dispatch("confirm","controller",state.revision)
+	passed = verify_smoke(345,state.data.district == "medical" and state.data.get("party",{}).get("hp") == State.Trial.STATS.pikachu[0]) and passed
 	print("WINDOW SMOKE ", passed, " desktop=",desktop != null)
 	get_tree().quit(0 if passed else 1)
 
