@@ -5,7 +5,9 @@ const BLUE := Color("203553")
 const CREAM := Color("fff5d9")
 const COLOUR := {"eevee":"d79360","pikachu":"ffc95a","riolu":"5ba6e7","cleffa":"dc90f6",
 	"bulbasaur":"77c794","charmander":"ff995f","squirtle":"83cde8",
-	"chikorita":"99cd6f","cyndaquil":"efaa55","totodile":"58acca"}
+	"chikorita":"99cd6f","cyndaquil":"efaa55","totodile":"58acca",
+	"rattata":"bb87c9","pidgey":"e6b371","sentret":"d7b788","hoothoot":"be885d",
+	"geodude":"cbb897","onix":"a3a4b4","pidgeotto":"fcb05c","bellsprout":"e0dc6f","zubat":"8eb6e8"}
 
 static func draw(p) -> void:
 	var s: Dictionary = p.view.practice
@@ -50,45 +52,57 @@ static func scenery(p) -> void:
 	p.draw_line(Vector2(0,151),Vector2(480,245),Color("d8edae"),3)
 	p.draw_line(Vector2(0,245),Vector2(480,151),Color("d8edae"),3)
 
-static func partner(p, id: String, foot: Vector2, size: int, rear := false, fainted := false) -> void:
-	var key := "partner_"+id+"."+str((0 if rear else 2)+(int(p.clock_time*3)%2))
-	var colour := Color(COLOUR[id])
+static func partner(p, id: String, foot: Vector2, size: int, rear := false, fainted := false, arena := "") -> void:
+	var species := "cleffa" if id == Rules.RIVAL else id
+	var pose := 0 if rear else 2
+	if arena != "":
+		pose = 6 if rear else 4
+	var key := "partner_"+species+"."+str(pose+(int(p.clock_time*3)%2))
+	var colour := Color(COLOUR.get(species,"9ac4de"))
 	var offset: Vector2 = p.offset+foot*p.scale_ui
 	p.draw_set_transform(offset,0,Vector2(1,0.22)*p.scale_ui)
-	p.draw_circle(Vector2.ZERO,size*0.47,Color("409985"))
-	p.draw_circle(Vector2(0,-12),size*0.46,Color("c1e689"))
-	p.draw_circle(Vector2(0,-6),size*0.29,Color("77b877"))
+	var surface := Color("c1e689")
+	if arena == "rock":
+		surface = Color("f2ba71")
+	elif arena == "flying":
+		surface = Color("b9e6f6")
+	p.draw_circle(Vector2.ZERO,size*0.47,Color("409985") if arena == "" else surface.darkened(0.52))
+	p.draw_circle(Vector2(0,-12),size*0.46,surface)
+	p.draw_circle(Vector2(0,-6),size*0.29,Color("77b877") if arena == "" else surface.darkened(0.23))
 	p.draw_set_transform(p.offset,0,Vector2.ONE*p.scale_ui)
 	if fainted:
 		return
 	var bob := roundf(sin(p.clock_time*4)*1.5)
 	if p.art.has(key):
-		var tint := Color(0.80,0.65,1.0) if id == "cleffa" else Color.WHITE
+		var tint := Color(0.80,0.65,1.0) if id == Rules.RIVAL else Color.WHITE
 		p.draw_texture_rect(p.art[key],Rect2(foot+Vector2(-size*0.5,-size*0.89+bob),Vector2.ONE*size),false,tint)
 	else:
 		var centre := foot-Vector2(0,42+bob)
 		p.draw_circle(centre,36,BLUE)
 		p.draw_circle(centre,32,colour)
 		p.draw_circle(centre,25,CREAM)
-		p.label(centre+Vector2(-24,9),id.left(1).to_upper(),28,BLUE,48,HORIZONTAL_ALIGNMENT_CENTER)
-	if id == "cleffa":
+		p.label(centre+Vector2(-24,9),species.left(1).to_upper(),28,BLUE,48,HORIZONTAL_ALIGNMENT_CENTER)
+	if id == Rules.RIVAL:
 		for i in 4:
 			var light := foot+Vector2(-53+36*i,-72+roundf(5*sin(3*p.clock_time+i*2)))
 			p.draw_line(light-Vector2(0,5),light+Vector2(0,5),Color("fff5ce"),2)
 			p.draw_line(light-Vector2(3,0),light+Vector2(3,0),Color("fff5ce"),2)
 
-static func gauge(p, mon: Dictionary, x: float, y: float) -> void:
-	var maximum: int = Rules.STATS[mon.id][0]
-	var name: String = "Eclipse Cleffa" if mon.id == Rules.RIVAL else mon.id.capitalize()
-	var alert := "SLP" if mon.sleep else ("PAR" if mon.paralysed else "Lv. 5")
+static func species_name(id: String) -> String:
+	return "Eclipse Cleffa" if id == Rules.RIVAL else id.capitalize()
+
+static func gauge(p, mon: Dictionary, x: float, y: float, field := false) -> void:
+	var maximum: int = mon.max_hp if field else Rules.STATS[mon.id][0]
+	var name: String = mon.name if field else species_name(mon.id)
+	var alert := "Lv. %d" % mon.level if field else ("SLP" if mon.sleep else ("PAR" if mon.paralysed else "Lv. 5"))
 	p.box(Rect2(x,y,205,72),BLUE,10)
 	p.label(Vector2(x+12,y+22),name,16,CREAM)
 	p.label(Vector2(x+151,y+22),alert,13,p.GOLD)
 	p.box(Rect2(x+12,y+32,181,9),p.INK,4)
 	if mon.hp > 0:
 		p.box(Rect2(x+12,y+32,181.0*mon.hp/maximum,9),p.MINT if mon.hp*3 > maximum else p.GOLD,4)
-	p.label(Vector2(x+12,y+60),Rules.TYPES[mon.id],13,p.MINT)
-	p.label(Vector2(x+112,y+60),"HP %d / %d" % [mon.hp,maximum],13,CREAM)
+	p.label(Vector2(x+12,y+60),mon.type if field else Rules.TYPES[mon.id],13,p.MINT)
+	p.label(Vector2(x+112,y+60),"HP %d / %d" % [mon.hp,maximum],13,CREAM,81,HORIZONTAL_ALIGNMENT_RIGHT)
 
 # The service panel consumes snapshots only. Route, storage and claim decisions stay in Journey.
 static func cloud(p, x: int, y: int, unit: int, shade: Color) -> void:
@@ -164,11 +178,13 @@ static func laboratory(p, s: Dictionary) -> void:
 		p.box(Rect2(x-64,54,128,141),glass.lightened(0.76 if selected else 0.48),7)
 		var tag := "Lv. 5"
 		if computer:
-			tag = "Lead" if i == 0 else ("PC" if s.options[i].id.begins_with("withdraw/") else "Team")
+			tag = "PC" if s.options[i].id.begins_with("withdraw/") else "Team"
+			if i == 0 and s.get("offset",0) == 0:
+				tag = "Lead"
 		p.box(Rect2(x-36,61,72,23),BLUE,6)
 		p.label(Vector2(x-36,78),tag,13,p.MINT,72,HORIZONTAL_ALIGNMENT_CENTER)
 		partner(p,id,Vector2(x,176),128 if selected else 108)
-		p.label(Vector2(x-65,218),id.capitalize(),16,ink,130,HORIZONTAL_ALIGNMENT_CENTER)
+		p.label(Vector2(x-65,218),species_name(id),16,ink,130,HORIZONTAL_ALIGNMENT_CENTER)
 
 static func harbour(p, s: Dictionary) -> void:
 	p.draw_rect(Rect2(0,0,480,242),Color("24746f"))
@@ -211,7 +227,7 @@ static func constellation(p, s: Dictionary) -> void:
 		var pos := Vector2(8+(i*117)%467,9+(i*i*29)%219)
 		p.draw_rect(Rect2(pos,Vector2.ONE*(1+i%2)),Color("bbdfff",0.75))
 	partner(p,s.actors[0],Vector2(84,182),134)
-	p.label(Vector2(12,224),s.actors[0].capitalize(),16,CREAM,144,HORIZONTAL_ALIGNMENT_CENTER)
+	p.label(Vector2(12,224),species_name(s.actors[0]),16,CREAM,144,HORIZONTAL_ALIGNMENT_CENTER)
 	var points := [Vector2(185,133),Vector2(294,88),Vector2(403,133)]
 	for i in 3:
 		var at: Vector2 = points[i]
@@ -229,8 +245,176 @@ static func constellation(p, s: Dictionary) -> void:
 	var status: String = "Choose your origin" if t.origin == "" else t.origin.capitalize()+"   ·   %d / 2" % t.nodes.size()
 	p.label(Vector2(156,218),status,16,p.MINT,292,HORIZONTAL_ALIGNMENT_CENTER)
 
+# Local follower poses, with a shared outdoor horizon for service screens and wild encounters.
+static func hills(p, flying: bool) -> void:
+	for i in 16:
+		var top := Color("577dce") if flying else Color("3fa7cc")
+		var base := Color("ffdcac") if flying else Color("d7f3db")
+		p.draw_rect(Rect2(0,i*8,480,8),top.lerp(base,i/14.0))
+	var sun := Vector2(297 if flying else 257,58)
+	p.draw_circle(sun,22,Color("fff9c8",0.28))
+	p.draw_circle(sun,16,Color("fff9c8"))
+	for i in 5:
+		var x := floori(fposmod(i*132-p.clock_time*(12 if flying else 5),660))-110
+		cloud(p,x,24+i*19%46,4+i%3,Color("fffbea"))
+	for x in range(0,480,6):
+		var y := 73+floori(3*sin(x*0.036)+sin(x*0.08))*3
+		p.draw_rect(Rect2(x,y,6,108-y),Color("8ab4c7"))
+		y = 81+floori(4*sin(x*0.05))*3
+		p.draw_rect(Rect2(x,y,6,108-y),Color("627fa0") if flying else Color("4b9e95"))
+
+static func meadow(p) -> void:
+	hills(p,false)
+	var leaves := [Color("96cd77"),Color("66b06a"),Color("379467"),Color("2b7d68")]
+	for i in 24:
+		var x := i*20
+		var y := 82+(i*13)%17
+		for k in 4:
+			p.draw_rect(Rect2(x+6-k*2,y+k*4,8+k*4,114-y-k*4),leaves[k])
+	for i in 16:
+		p.draw_rect(Rect2(0,110+i*9,480,9),Color("bbdf77").lerp(Color("50b987"),i/15.0))
+	for i in 91:
+		var x := 5+(i*133+i*i*11)%468
+		var y := 117+(i*37)%124
+		var bloom := i%6 == 0
+		p.draw_rect(Rect2(x-3,y,9,3),Color("48996a"))
+		p.draw_rect(Rect2(x,y-5,3,6),Color("f8cd54") if bloom else Color("79b957"))
+		p.draw_rect(Rect2(x-4,y-4,3,4),CREAM if bloom else Color("dbf18b"))
+		p.draw_rect(Rect2(x+4,y-3,3,4),CREAM if bloom else Color("a8e788"))
+
+static func court(p, flying: bool) -> void:
+	if flying:
+		hills(p,true)
+		for i in 12:
+			p.draw_rect(Rect2(14+i*40,82,6,30),BLUE)
+		p.draw_rect(Rect2(0,80,480,5),CREAM)
+		for x in [269,458]:
+			p.draw_rect(Rect2(x,47,4,65),BLUE)
+			p.draw_circle(Vector2(x+2,47),5,p.GOLD)
+			for i in 8:
+				var y := 51+i+roundi(3*sin(i*0.6-p.clock_time*5))
+				p.draw_rect(Rect2(x-i*6-6,y,6,16-i),CREAM if i%2 else Color("d85648"))
+	else:
+		p.draw_rect(Rect2(0,0,480,112),Color("442f42"))
+		for i in 15:
+			var y := 14+(i*19)%55
+			var x := i*32
+			p.draw_rect(Rect2(x+2,y,30,112-y),Color("89504a"))
+			p.draw_rect(Rect2(x+4,y,16,112-y),Color("b06848"))
+			p.draw_rect(Rect2(x+2,y,30,6),Color("f9ac66"))
+			p.draw_rect(Rect2(x+4,y+8,5,32),Color("df8750"))
+		for x in [28,240,452]:
+			p.draw_rect(Rect2(x-2,0,4,60),p.INK)
+			p.draw_circle(Vector2(x,60),27,Color("ffcb61",0.16))
+			p.draw_rect(Rect2(x-9,47,18,28),p.INK)
+			p.draw_rect(Rect2(x-7,50,14,20),p.GOLD)
+			p.draw_rect(Rect2(x-4,52,8,16),CREAM)
+	var tile := Color("619abf") if flying else Color("bb795a")
+	p.draw_rect(Rect2(0,108,480,136),tile)
+	for i in 8:
+		p.draw_rect(Rect2(0,108+i*17,480,4),tile.lightened(0.12))
+		for k in 8:
+			p.draw_rect(Rect2(k*64+i%2*32,108+i*17,3,17),tile.darkened(0.14))
+	p.draw_rect(Rect2(0,108,480,4),CREAM)
+	p.draw_set_transform(p.offset+Vector2(240,171)*p.scale_ui,0,Vector2(1,0.29)*p.scale_ui)
+	for radius in [178,167,44]:
+		p.draw_circle(Vector2.ZERO,radius,CREAM,false,4)
+	p.draw_set_transform(p.offset,0,Vector2.ONE*p.scale_ui)
+
+static func capture(p, foot: Vector2, settled: bool) -> void:
+	var centre := foot-Vector2(0,23)
+	p.draw_circle(centre,22,p.INK)
+	p.draw_circle(centre,19,CREAM)
+	p.draw_arc(centre,9.5,PI,TAU,20,Color("e65a4a"),19)
+	p.draw_rect(Rect2(centre-Vector2(20,2),Vector2(40,5)),p.INK)
+	p.draw_circle(centre,8,p.INK)
+	p.draw_circle(centre,5,p.MINT if settled else Color("f06854"))
+	if not settled:
+		return
+	for i in 3:
+		var pos := centre+Vector2((i-1)*34,-26-(i%2)*12+roundf(3*sin(i+p.clock_time*4)))
+		p.draw_rect(Rect2(pos-Vector2(2,7),Vector2(4,14)),p.GOLD)
+		p.draw_rect(Rect2(pos-Vector2(6,2),Vector2(12,4)),CREAM)
+
+# Keep the one-shot effect clock local to the drawing surface. Cursor updates
+# leave the turn unchanged and must not replay a hit or a healing animation.
+static func effect_time(p, d: Dictionary) -> float:
+	var token := [d.kind,d.hero.id,d.foe.id,d.turn,d.effect]
+	if p.get_meta("expedition_event",[]) != token:
+		p.set_meta("expedition_event",token)
+		p.set_meta("expedition_time",p.clock_time)
+	return p.clock_time-p.get_meta("expedition_time")
+
+static func feedback(p, d: Dictionary, hero: Vector2, foe: Vector2, elapsed: float) -> void:
+	elapsed /= 0.65
+	if elapsed >= 1.0 or d.effect not in ["hit","breakout","healed","weaken"]:
+		return
+	var opacity := 1.0-elapsed*elapsed
+	if d.effect in ["healed","weaken"]:
+		var healed: bool = d.effect == "healed"
+		var centre := hero if healed else foe
+		var ink := Color("cbffdb",opacity) if healed else Color("e74d67",opacity)
+		for i in 5:
+			var height := 24+i%2*19+roundi(38*(elapsed if healed else 1.0-elapsed))
+			var pos := centre+Vector2(26*(i-2),-height)
+			p.draw_rect(Rect2(pos-Vector2(7,2),Vector2(14,4)),ink)
+			if healed:
+				p.draw_rect(Rect2(pos-Vector2(2,7),Vector2(4,14)),ink)
+	else:
+		var centre := foe-Vector2(0,46)
+		var ink := Color("ffd450",opacity) if d.effect == "hit" else Color("ffffff",opacity)
+		for i in 10:
+			var ray := Vector2.from_angle(TAU*i/10.0)
+			var tip := centre+ray*(28+37*elapsed)
+			p.draw_line(tip-ray*15,tip,ink,4)
+
+static func expedition(p, s: Dictionary) -> void:
+	if not s.has("duel"):
+		meadow(p)
+		var x := 240 if s.actors.is_empty() else 172
+		for leg in [-90,90]:
+			p.draw_rect(Rect2(x+leg-6,133,12,61),Color("704137"))
+			p.draw_rect(Rect2(x+leg-4,133,5,61),Color("c68651"))
+		p.box(Rect2(x-143,78,286,75),Color("704137"),8)
+		p.box(Rect2(x-139,82,278,65),CREAM,6)
+		for pin in [-124,124]:
+			p.draw_circle(Vector2(x+pin,114),4,Color("b68258"))
+		p.label(Vector2(x-116,121),s.heading,18,BLUE,232,HORIZONTAL_ALIGNMENT_CENTER)
+		if not s.actors.is_empty():
+			partner(p,s.actors[0],Vector2(391,199),160)
+		return
+	var d: Dictionary = s.duel
+	if d.kind == "wild":
+		meadow(p)
+	else:
+		court(p,d.kind == "flying")
+	var caught: bool = d.result == "caught"
+	var far := Vector2(356,149)
+	var near := Vector2(109,216)
+	var elapsed := effect_time(p,d)
+	var throwing: bool = caught or d.effect == "breakout"
+	var release_at := 0.50+0.25*int(d.get("shakes",0))
+	var hidden: bool = throwing and elapsed >= 0.35 and (caught or elapsed < release_at)
+	partner(p,d.foe.id,far,128,false,d.foe.hp == 0 or hidden,d.kind)
+	partner(p,d.hero.id,near,160,true,d.hero.hp == 0 or d.result == "ran",d.kind)
+	if throwing and (caught or elapsed < release_at):
+		var t := minf(1.0,elapsed/0.35)
+		var foot := (near+Vector2(40,-70)).lerp(far,t)
+		foot.y -= 225.0*t*(1.0-t)
+		if elapsed > 0.50 and elapsed < release_at:
+			foot.x += 7*sin(TAU*(elapsed-0.50)/0.25)
+		capture(p,foot.round(),elapsed >= release_at)
+	else:
+		feedback(p,d,near,far,elapsed-release_at if throwing else elapsed)
+	gauge(p,d.foe,10,48,true)
+	gauge(p,d.hero,265,165,true)
+	p.box(Rect2(370,8,100,31),BLUE,8)
+	p.label(Vector2(370,29),"Turn %d" % d.turn,14,CREAM,100,HORIZONTAL_ALIGNMENT_CENTER)
+
 static func service(p, s: Dictionary) -> void:
-	if s.stage == "market":
+	if s.stage == "expedition":
+		expedition(p,s)
+	elif s.stage == "market":
 		harbour(p,s)
 	elif s.stage == "training":
 		constellation(p,s)
@@ -269,7 +453,7 @@ static func stage(p, s: Dictionary) -> void:
 		var duel: Dictionary = s.get("duel",{})
 		if duel.is_empty():
 			duel = Rules.begin(p.view.data.party)
-		partner(p,"cleffa",Vector2(366,148),120,false,duel.foe.hp == 0)
+		partner(p,Rules.RIVAL,Vector2(366,148),120,false,duel.foe.hp == 0)
 		partner(p,s.starter,Vector2(115,235),158,true,duel.hero.hp == 0)
 		gauge(p,duel.foe,17,57)
 		gauge(p,duel.hero,258,178)

@@ -185,14 +185,20 @@ static func convert(source: String) -> String:
 		return "Field pack verification failed"
 	var partners := decode_followers(tables[210],PARTNERS)
 	var regional := decode_followers(tables[210],REGIONAL)
+	var expedition := decode_followers(tables[210],EXPEDITION)
 	if digest(partners,HashingContext.HASH_SHA256) != PARTNER_HASH:
 		return "Partner pack verification failed"
-	if digest(regional,HashingContext.HASH_SHA256) != REGIONAL_HASH or FileAccess.get_sha256(source) != SOURCE:
+	if digest(regional,HashingContext.HASH_SHA256) != REGIONAL_HASH:
 		return "Regional follower verification failed"
+	if digest(expedition,HashingContext.HASH_SHA256) != EXPEDITION_HASH or FileAccess.get_sha256(source) != SOURCE:
+		return "Expedition follower verification failed"
 	result = publish(PARTNER_PATH,PARTNER_HASH,partners)
 	if result != "ok":
 		return result
 	result = publish(REGIONAL_PATH,REGIONAL_HASH,regional)
+	if result != "ok":
+		return result
+	result = publish(EXPEDITION_PATH,EXPEDITION_HASH,expedition)
 	return publish(CACHE,GOLDEN,output) if result == "ok" else result
 
 const PARTNERS := {431:"eevee",322:"pikachu",790:"riolu",473:"cleffa"}
@@ -202,6 +208,10 @@ const REGIONAL := {303:"charizard",297:"bulbasaur",301:"charmander",304:"squirtl
 	450:"chikorita",454:"cyndaquil",457:"totodile"}
 const REGIONAL_PATH := "user://hg-regional-followers-v1.rgba"
 const REGIONAL_HASH := "9c92426b5e38254ef86263f40e231525ee50b79dbed4dc51f2e303f9a0c4357d"
+const EXPEDITION := {316:"rattata",313:"pidgey",460:"sentret",462:"hoothoot",372:"geodude",
+	393:"onix",314:"pidgeotto",367:"bellsprout",339:"zubat"}
+const EXPEDITION_PATH := "user://hg-expedition-followers-v1.rgba"
+const EXPEDITION_HASH := "1939bdcaefce279b5f70c7411e330b58f33330ad8afff1a0ed9f499ec673fe5b"
 const FOLLOWER_FRAMES := [1,10,11,12,13,14,15,16]
 const FRAME_BYTES := 32*32*4
 
@@ -236,9 +246,10 @@ static func load_followers(path: String, expected: String, species: Dictionary) 
 	return result
 
 static func partner_images() -> Dictionary:
-	# Each optional pack can be missing or damaged without invalidating the other.
+	# Each optional pack can be missing or damaged without invalidating the others.
 	var result := load_followers(PARTNER_PATH,PARTNER_HASH,PARTNERS)
 	result.merge(load_followers(REGIONAL_PATH,REGIONAL_HASH,REGIONAL))
+	result.merge(load_followers(EXPEDITION_PATH,EXPEDITION_HASH,EXPEDITION))
 	return result
 
 static func publish(path: String, expected: String, output: PackedByteArray) -> String:

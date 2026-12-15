@@ -25,10 +25,10 @@ func _initialize() -> void:
 	var buildings := town.Houses.load_pack()
 	var partners := Source.partner_images()
 	print("Building models: ",buildings.get("models",{}).size(),", partner frames: ",partners.size())
-	if buildings.get("models",{}).size() != 6 or partners.size() != 88:
+	if buildings.get("models",{}).size() != 6 or partners.size() != 160:
 		quit(1)
 		return
-	for name in Source.PARTNERS.values()+Source.REGIONAL.values():
+	for name in Source.PARTNERS.values()+Source.REGIONAL.values()+Source.EXPEDITION.values():
 		for i in 8:
 			var frame: Image = partners.get("partner_"+name+"."+str(i))
 			if not frame or frame.get_size() != Vector2i(32,32) or frame.get_used_rect().has_area() == false:
