@@ -108,9 +108,12 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
             }
             next.show()
             report("Tap the target on the other screen")
-        } catch (_: RuntimeException) {
+        } catch (problem: RuntimeException) {
+            if (host.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
+                android.util.Log.w("ZipanguDisplay", "Secondary surface unavailable", problem)
+            }
             dismissPanel()
-            report("Display unavailable · single screen")
+            report("Single screen · " + problem.javaClass.simpleName)
         }
     }
 
@@ -214,11 +217,12 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
         }.start()
     }
 
-    private inner class Gear(ctx: Context, screen: Display) : Presentation(ctx, screen) {
+    private inner class Gear(ctx: Context, private val screen: Display) : Presentation(ctx, screen, android.R.style.Theme_Material_NoActionBar_Fullscreen) {
         var calibrated = false
         private lateinit var content: LinearLayout
         private lateinit var detail: TextView
-        private val actions = listOf("Party","Bag","Map","Weather","Dex","Academy","Contacts","Quests","Trainer","Settings")
+        private lateinit var footer: TextView
+        private val actions = listOf("Party","Bag","Map","Weather","Dex","Academy","Contacts","Quests","Trainer","Settings","flight","training")
         private val controls = mutableListOf<Button>()
         private var shown: JSONObject? = null
 
@@ -227,23 +231,31 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
             window?.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
             val metrics = DisplayMetrics()
             @Suppress("DEPRECATION")
-            display.getRealMetrics(metrics)
+            screen.getRealMetrics(metrics)
             content = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(24,24,24,24)
                 setBackgroundColor(Color.rgb(25,40,64))
             }
-            setContentView(ScrollView(context).apply { addView(content) })
+            setContentView(ScrollView(context).apply {
+                isFillViewport = true
+                setBackgroundColor(Color.rgb(25,40,64))
+                addView(content)
+            })
             detail = TextView(context).apply {
                 setTextColor(Color.WHITE)
-                textSize = 19f
-                text = "Zipangu · touch check\n" + display.name + "  " +
-                    metrics.widthPixels + " × " + metrics.heightPixels + "  " +
-                    metrics.densityDpi + " dpi  " + display.refreshRate.toInt() + " Hz  flags " + display.flags
+                textSize = 17f
+                minLines = 3
+                text = "ZIPANGU   /   POKÉGEAR\n" + screen.name + "    ·    " +
+                    metrics.widthPixels + " × " + metrics.heightPixels + "\nKeep the game above and use this screen for menus."
             }
             content.addView(detail)
             content.addView(Button(context).apply {
-                text = "Tap to use this display"
+                isAllCaps = false
+                textSize = 18f
+                setTextColor(Color.rgb(25,40,64))
+                backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(255,203,97))
+                text = "Activate Pokégear"
                 setOnClickListener {
                     if (panel !== this@Gear) return@setOnClickListener
                     calibrated = true
@@ -256,10 +268,14 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
         }
 
         private fun addControls() {
-            val grid = GridLayout(context).apply { columnCount = 2 }
+            val grid = GridLayout(context).apply { columnCount = 3 }
             content.addView(grid)
             for ((slot, action) in (actions + listOf("confirm","back","detach")).withIndex()) {
                 val btn = Button(context).apply {
+                    isAllCaps = false
+                    textSize = 15f
+                    setTextColor(Color.WHITE)
+                    backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(50,77,110))
                     text = if (action == "detach") "Single screen" else action
                     layoutParams = GridLayout.LayoutParams().apply {
                         width = 0
@@ -291,6 +307,12 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                 controls.add(btn)
                 grid.addView(btn)
             }
+            footer = TextView(context).apply {
+                textSize = 15f
+                setTextColor(Color.rgb(130,231,198))
+                setPadding(16,24,16,20)
+            }
+            content.addView(footer)
         }
 
         fun render() {
@@ -304,11 +326,18 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
             val options = practice?.optJSONArray("options")
             val party = d.optJSONObject("party")
             val body = when (title) {
-                "Party" -> party?.let {
+                "Contacts" -> if (d.has("journey")) "Atlas   ·   Confirm for a free flight" else "Sora   ·   Survey Garden"
+                "Party" -> if (d.has("journey")) s.optString("team") + "\nConfirm to manage team and PC" else party?.let {
                     it.getString("starter").replaceFirstChar { c -> c.uppercase() } +
                         "  ·  Lv. 5  ·  HP " + it.getInt("hp") + "\nPractical   " + it.getString("practical")
                 } ?: "Enrol at Academy and visit Founders’ Hall"
-                "Dex" -> party?.let { "Owned   " + it.getString("starter") } ?: "Visit Founders’ Hall"
+                "Dex" -> party?.let {
+                    val owned = mutableListOf(it.getString("starter"))
+                    val claims = d.optJSONObject("journey")?.optJSONObject("roster")?.optJSONObject("claims")
+                    claims?.keys()?.forEach { key -> owned.add(claims.getString(key)) }
+                    "Owned   " + owned.joinToString(", ") +
+                        if (it.getString("practical") == "pending") "" else "\nSeen   Eclipse Cleffa"
+                } ?: "Visit Founders’ Hall"
                 "Weather" -> listOf("Clear","Breeze","Rain","Cloud")[(d.getInt("steps") / 24) % 4]
                 "Map" -> when {
                     field == "study" -> "New Bark study  ·  Back to return"
@@ -318,7 +347,7 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                 }
                 "Trainer" -> d.optJSONObject("profile")?.let {
                     it.getString("name") + "  ·  ₽" + it.getInt("funds") + "\n" +
-                        it.getString("outfit").replace('_',' ') + "  ·  Confirm to change"
+                        it.getString("outfit").replace('_',' ') + "  ·  " + s.optString("headwear") + "\nConfirm to change\n" + s.optString("training")
                 } ?: "Steps   " + d.getInt("steps")
                 "Academy" -> when {
                     field == "admission" || field == "journal" -> "Continue on the main screen"
@@ -326,13 +355,15 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                     else -> s.optString("academy")
                 }
                 "Bag" -> (if (d.getBoolean("reward")) "Sky pin   ·   " else "") +
-                    "Potions   " + (party?.optInt("potions") ?: 0)
+                    "Potions   " + (party?.optInt("potions") ?: 0) +
+                    "   ·   Poké Balls   " + (d.optJSONObject("journey")?.optJSONObject("market")?.optInt("balls") ?: 0) +
+                    (if (d.optString("district") == "kanto") "\nConfirm for Harbour Market" else "")
                 else -> s.getString("task")
             }
             detail.text = "Pokégear   /   " + title + "\n" + (s.optString("message").ifEmpty { body })
             if (options != null) {
                 val round = practice.optJSONObject("duel")?.optInt("turn")
-                detail.text = when (field) {
+                detail.text = if (practice.has("service")) practice.optString("heading") + "\n" + practice.optString("hint") else when (field) {
                     "starter" -> "Choose your first partner"
                     "pledge" -> "Confirm your permanent choice"
                     "challenge" -> "Dyanari   /   Practical"
@@ -340,13 +371,25 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                     else -> "Match complete"
                 }
             }
+            footer.text = when {
+                options != null -> "Touch a choice or use the D-pad and A."
+                field == "study" -> "New Bark    ·    Walk on the main screen."
+                field == "menu" -> "Back to resume walking    ·    " + s.optString("location")
+                else -> s.optString("location") + "    ·    " + s.optString("route").ifEmpty { s.optString("task") }
+            }
             val defaults = actions + listOf("Confirm","Back","Single screen")
             controls.forEachIndexed { i, button ->
                 if (button.isPressed) button.cancelPendingInputEvents()
                 val choice = options?.optJSONObject(i)
-                button.visibility = if (options != null && choice == null && i != controls.lastIndex)
+                button.visibility = if ((options == null && defaults[i] in listOf("flight","training") && !d.has("journey")) || (options != null && choice == null && i != controls.lastIndex))
                     android.view.View.GONE else android.view.View.VISIBLE
-                button.text = if (choice == null) defaults[i] else listOf(
+                button.text = if (choice == null) when (defaults[i]) {
+                    "training" -> "Progress"
+                    "flight" -> "Flight"
+                    "Confirm" -> if (field == "field") "Check" else "Confirm"
+                    "Back" -> if (field == "field") "Pause" else "Back"
+                    else -> defaults[i]
+                } else listOf(
                     choice.getString("name"), choice.optString("detail")
                 ).filter { it.isNotEmpty() }.joinToString("\n")
                 button.isEnabled = if (options != null) {
@@ -356,7 +399,11 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                     "field", "menu" -> true
                     else -> i >= actions.size
                 }
-                button.alpha = if (i == (practice?.optInt("cursor",index) ?: index)) 1f else 0.8f
+                val chosen = i == (practice?.optInt("cursor",index) ?: index)
+                button.alpha = if (button.isEnabled) 1f else 0.5f
+                button.setTextColor(if (chosen) Color.rgb(25,40,64) else Color.WHITE)
+                button.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    if (chosen) Color.rgb(255,203,97) else Color.rgb(50,77,110))
             }
             shown = s
         }
