@@ -26,6 +26,7 @@
       "linux_x64": "compiled",
       "android_arm64": "compiled",
       "thor_physical": "BLOCKED",
+      "thor_field_and_presentation_adb_taps": "client_verified",
       "android_saf_device": "BLOCKED",
       "android_touch_controller": "BLOCKED",
       "evidence": "worklog/M0A.md"
@@ -75,6 +76,12 @@
       "academy_starter": "client_verified",
       "first_practical": "client_verified",
       "field_4_save": "client_verified",
+      "outfit_headwear": "client_verified",
+      "two_lab_flights": "client_verified",
+      "two_regional_starters_and_pc": "client_verified",
+      "field_5_save": "client_verified",
+      "pallet_market_and_invoice": "client_verified",
+      "lab_landmark_xp_and_friendship": "client_verified",
       "district_gameplay": "planned",
       "evidence": "worklog/M1.md"
     },

@@ -17,3 +17,8 @@
 
 - Added local New Bark building and door models and 32 partner and rival frames. Re-run the private import on older installations.
 - Added a permanent academy starter, field-4 saves, Dyanari’s practical, rematches, Party and Pokédex summaries, Potions and free Pokémon Centre recovery.
+
+- Matched the Academy cap, Survey hat and Storm hood to each outfit on the two imported player presets, original pixel fallback and 3D garden.
+- Added regional follower frames, Atlas trips from Celestial Park, two outdoor laboratories, the first regional claims, party storage, free returns and field-5 saves.
+- Added Pallet Harbour Market, the disputed invoice, trainer level 2, a milestone preview, five friendship paths and a partner picnic.
+- Fixed lower-screen activation on AYN Thor. Verified separate game and menu windows and ADB taps on the handheld.

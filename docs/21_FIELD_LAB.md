@@ -1,6 +1,6 @@
 # Field Lab · installation and controls
 
-This private debug build starts in the Aetheris garden. Complete the professor’s registration, talk to Sora by the path and use Check beside the three gold gauges. Return to Sora to collect a pin and jacket. A Storm coat costs 2,400 of the 3,000 starting funds at the striped awning north of the path. Use the Trainer card to cycle owned outfits. Progress saves automatically. Identity is final after confirmation for this single-slot prototype.
+This private debug build starts in the Aetheris garden. Complete the professor’s registration, talk to Sora by the path and use Check beside the three gold gauges. Return to Sora to collect a pin and jacket. A Storm coat costs 2,400 of the 3,000 starting funds at the striped awning north of the path. Use the Trainer card to cycle owned outfits. The navy Academy cap, teal Survey hat and yellow Storm hood change with the uniform, jacket and coat. They have no gameplay effects. Progress saves automatically. Identity is final after confirmation for this single-slot prototype.
 
 ## Academy enrolment
 
@@ -24,7 +24,7 @@ Walk south from the garden starting square. At the bottom of the centre path, co
 | South | Visit South Airport. Its east and west paths lead to the arcade and Pokémon Centre. |
 | North-west | Return to the survey garden for Sora and the New Bark study. |
 
-The two residence courtyards connect to the academy and their respective side streets. All public routes are free, including for trainers who deferred enrolment. Check the district for a short introduction. These are compact early courtyards with one public hall. South Airport is open for exploration. Regional travel and public flights are still in development.
+The two residence courtyards connect to the academy and their respective side streets. All public routes are free, including for trainers who deferred enrolment. Check the district for a short introduction. These are compact early courtyards with one public hall. South Airport is open for exploration. The professor’s free flights leave from the park. Scheduled public flights remain in development.
 
 ## Your first partner and practical
 
@@ -34,6 +34,25 @@ The two residence courtyards connect to the academy and their respective side st
 4. Go south from the stadium to the Pokémon Centre. Step off the arrow and press Check to restore all HP and move points for free. This also revives a fainted partner. Potions stay spent.
 
 **Back up both checkpoint files before confirming a partner if you plan to use older builds.** Confirmation upgrades the save to field-4. The older generation rotates out on the next successful write. Closing the game mid-match returns you to the pre-match checkpoint. Completed rematches save HP, move points and Potion use.
+
+## Flying with Atlas
+
+After Dyanari’s practical, walk east from the stadium into Celestial Park, step away from the exit arrow and press Check. Professor Aster offers two destinations in this build. Check the destination before confirming. Back cancels. The first completed flight adds Atlas to Contacts and unlocks **Flight**. Atlas stays with the professor. No fare, badge or owned flying Pokémon is required.
+
+**Back up both checkpoint files before the first flight if you need an older build.** A confirmed flight writes a safe departure checkpoint and then the arrival. The first arrival upgrades the save to field-5. A failed or interrupted flight restores the last completed checkpoint. Cancelling a preview does not start a flight.
+
+- **Pallet Town** in Kanto has Professor Oak’s lab. Choose Bulbasaur, Charmander or Squirtle.
+- **New Bark Town** in Johto has Professor Elm’s lab. Choose Chikorita, Cyndaquil or Totodile.
+
+These are two small outdoor areas. Press Check in the grounds to enrol or leave without choosing. Arriving never awards a starter. **Enrolling is permanent for that region.** It transfers your current team to the PC and puts your new partner first. Choose Party → Manage team and PC to withdraw or deposit partners immediately. You must keep one active. The leader follows you with the local graphics pack installed. Withdraw your academy partner for rematches.
+
+Use Flight or Contacts → Call Atlas to return to Celestial Park, visit the other lab or resume a previous stop. The outdoor tile and facing are saved separately for each region. A stale waypoint falls back to the lab. Leave Founders’ Hall before calling. The garden map’s separate New Bark study still grants no rewards.
+
+## Markets and training
+
+- In Pallet Town open Bag → Visit Harbour Market. Choose buy or sell and review the total for 1, 5 or 10 Poké Balls. Each unit moves the price. The optional disputed invoice offers a permanent choice between the Police and Rocket. Review the reputation changes before confirming. This choice cannot lock travel or lab enrolment. Balls can be held and sold. Wild capture is pending.
+- Open Trainer → Progress or confirm Quests with the controller. First visits earn 70 trainer XP each. Visiting both labs reaches level 2. Preview the level 5 milestone. Choose a free origin on one of five friendship paths under Constellation. Spend a point on its gateway and a second on the friendship benefit. Resetting these points is free in this build.
+- Bring the healthy academy partner in your team for the one-time picnic. Only benefits active at the picnic count. A reset preserves that gain. Other XP sources and careers remain in development.
 
 ## Import local graphics
 
@@ -49,7 +68,7 @@ The import command accepts `-Rom` followed by an explicit local path. Windows us
 
 ## Local New Bark study
 
-Run the import again on machines with only the first field cache. The same command verifies a separate private grid and terrain pack, six static building and door models, and 32 orientation frames. Repeat the import for the new terrain if you see Preview tiles. Choose **Map → New Bark · Collision study** or press M then Enter. Walk with the usual controls and use Back to return. Android uses the same conversion through Import HG. A missing or damaged grid leaves the garden map available.
+Run the import again on machines with only the first field cache. The same command verifies a separate private grid and terrain pack, six static building and door models, 32 orientation frames and 56 additional frames for Atlas and the six regional starters. Repeat the import for the new terrain if you see Preview tiles. Choose **Map → New Bark · Collision study** or press M then Enter. Walk with the usual controls and use Back to return. Android uses the same conversion through Import HG. A missing or damaged grid leaves the garden map available.
 
 This diagnostic view combines the real outdoor movement grid and local 3D terrain with four static building exteriors and doors. Installations without the building cache retain the preview façades. If the terrain cache fails verification, the study uses the older field tiles. Doorways, water and special tiles are closed. No campaign trip, story event, step counter, reward, starter claim or save write occurs. The location resets when you leave.
 
@@ -96,7 +115,7 @@ $adb = ".\work\sdk\platform-tools\adb.exe"
 ```
 
 1. Record build hash, device variant, stock firmware, display count, flags, dimensions, rotation, density and refresh rate locally. Verify offline cold launch, introduction and the shared save after reopening.
-2. Finish the introduction. If there is a presentation display, tap its calibration target. Confirm independent content, touch all four corners and navigate with the controller. Compare command counts on both screens. If unavailable, confirm a reason and a playable single screen. To access the full Godot Settings page use Single screen on the native panel. Try Dual display again in Settings.
+2. Finish the introduction. If there is a presentation display, tap **Activate Pokégear** on that display. After returning from another app you may need to activate it again. Confirm independent content, touch all four corners and navigate with the controller. Compare command counts on both screens. If unavailable, confirm a reason and a playable single screen. To access the full Godot Settings page use Single screen on the native panel. Try Dual display again in Settings.
 3. On the single screen choose Pokégear → Settings → Import HG, then pick the supported local dump through Android’s document picker. Keep at least 130 MiB free. Confirm the field changes and persists offline. Verify cancellation, wrong file, insufficient room, permission revocation and relaunch. The process stages a bounded temporary input in the app cache. The app never writes to the original URI.
 4. Test 20 disconnect, fold, sleep, rotation and resume cycles during interaction. Test Home, recents, process recreation, controller disconnect, blocked input and no repeated purchase. Record 30-minute thermal and memory evidence. Check doc 16 D01–D10 before closing the gate. Test the partner confirmation and move buttons during a display disconnect. Confirm that restarting mid-match restores the pre-match checkpoint. Cross-save, physical role reversal and full native UI parity remain open.
 

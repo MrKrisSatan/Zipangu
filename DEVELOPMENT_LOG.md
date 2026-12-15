@@ -80,3 +80,18 @@ Next verify one New Bark building placement and model. Continue the party and ba
 | Zipangu.exe | 51F660EF033D3BE26DD710C148AE69BB5A3F42D09CA8FCFCE6718D1733B57DC6 |
 | Zipangu.x86_64 | 47915AAD4430D49EA6B7B59C030BD613E071FB315CAA31A913A0F96C92ACC44C |
 | zipangu-debug.apk | 986E896A40BA7B7F5B7590E1478DC2A3984E2CC9C7E556D8FB880E1BA9D6AD14 |
+
+## 15 December 2026 · Atlas trips, headwear, training and Thor
+
+Fetched all advertised refs and fast-forwarded to 578d974, preserving work in progress. The 47 incoming commits added docs 25–29, six data files, the talent reference, tests and updated instructions. Reviewed the repository tree and the GitHub lists for releases, issues, pull requests and workflows. The three delegated areas were maps, partner and trainer systems, and local graphics with service screens and market rules. Shared command handling, travel, save transactions, device work, new panels, tests and integration stayed in the main checkout.
+
+- ffca0ea adds 56 private local frames. 6821058 adds three headwear variants, the roster model and native checks. See [import notes](worklog/M0B.md).
+- 665fcf2 integrates [field studies](worklog/M1.md). Ran `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1 -Android` on Windows. Validation and 77 Python tests passed. Godot passed 516 main checks, 321 roster, 232 headwear, 160 training and 261 market checks. Synthetic editor and Windows export runs passed. `build/Zipangu.console.exe --quit-after 230 -- --smoke --field-smoke --town-smoke` passed with the local caches. The 60-frame garden sample measured 16.668 ms median and 16.741 ms p95. See local work/v8-flights-build.log and work/v8-flights-export.log.
+- c1c6392 fixes [Thor presentation](worklog/M0A.md). Re-staged Kotlin via `python tools/stage_android.py <pinned-templates>` and ran the pinned console with `--headless --path client --export-debug "Android Debug" ../build/zipangu-debug.apk`. Final APK passed apksigner v2, aapt ABI, permission, plugin and `python tools/audit_apk.py build/zipangu-debug.apk` checks. The existing Godot shutdown_adb_on_exit diagnostic remains after a successful export. See work/thor-build.log. Rechecked the lower panel after the final in-place installation.
+- Verified the local delivery copies by SHA-256. Windows and Linux were built before the Android-only changes. No binaries, captures, private caches or checkpoints included in source. Linux execution, real controller and finger input, sustained profiling, other Android devices and remaining gameplay milestones stay open.
+
+| Local debug build | SHA-256 |
+| --- | --- |
+| Zipangu.exe | 36A9FCF6213744DFA1A16E4BF8F60B41399C6011F16F8912C153F377C23DEB2C |
+| Zipangu.x86_64 | 8A51D194EF92FE922333EE65DD85CA434089A250973DDF4C44AEC333C0C8D8B7 |
+| zipangu-debug.apk | 662BB611CC0EAED1D421ADCCE34E63185385D9F39F1D6FF8995C8A2B4C5C4F39 |
