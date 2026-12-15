@@ -1,0 +1,892 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/28_TRAINER_PROGRESSION.md",
+  "level_cap": 100,
+  "xp_curve": {
+    "formula": "xp_to_next(L) = 100 + 12*(L-1) + floor((L-1)^2/4), for L=1..99",
+    "thresholds": [
+      {
+        "level": 1,
+        "total_xp": 0
+      },
+      {
+        "level": 2,
+        "total_xp": 100
+      },
+      {
+        "level": 3,
+        "total_xp": 212
+      },
+      {
+        "level": 4,
+        "total_xp": 337
+      },
+      {
+        "level": 5,
+        "total_xp": 475
+      },
+      {
+        "level": 6,
+        "total_xp": 627
+      },
+      {
+        "level": 7,
+        "total_xp": 793
+      },
+      {
+        "level": 8,
+        "total_xp": 974
+      },
+      {
+        "level": 9,
+        "total_xp": 1170
+      },
+      {
+        "level": 10,
+        "total_xp": 1382
+      },
+      {
+        "level": 11,
+        "total_xp": 1610
+      },
+      {
+        "level": 12,
+        "total_xp": 1855
+      },
+      {
+        "level": 13,
+        "total_xp": 2117
+      },
+      {
+        "level": 14,
+        "total_xp": 2397
+      },
+      {
+        "level": 15,
+        "total_xp": 2695
+      },
+      {
+        "level": 16,
+        "total_xp": 3012
+      },
+      {
+        "level": 17,
+        "total_xp": 3348
+      },
+      {
+        "level": 18,
+        "total_xp": 3704
+      },
+      {
+        "level": 19,
+        "total_xp": 4080
+      },
+      {
+        "level": 20,
+        "total_xp": 4477
+      },
+      {
+        "level": 21,
+        "total_xp": 4895
+      },
+      {
+        "level": 22,
+        "total_xp": 5335
+      },
+      {
+        "level": 23,
+        "total_xp": 5797
+      },
+      {
+        "level": 24,
+        "total_xp": 6282
+      },
+      {
+        "level": 25,
+        "total_xp": 6790
+      },
+      {
+        "level": 26,
+        "total_xp": 7322
+      },
+      {
+        "level": 27,
+        "total_xp": 7878
+      },
+      {
+        "level": 28,
+        "total_xp": 8459
+      },
+      {
+        "level": 29,
+        "total_xp": 9065
+      },
+      {
+        "level": 30,
+        "total_xp": 9697
+      },
+      {
+        "level": 31,
+        "total_xp": 10355
+      },
+      {
+        "level": 32,
+        "total_xp": 11040
+      },
+      {
+        "level": 33,
+        "total_xp": 11752
+      },
+      {
+        "level": 34,
+        "total_xp": 12492
+      },
+      {
+        "level": 35,
+        "total_xp": 13260
+      },
+      {
+        "level": 36,
+        "total_xp": 14057
+      },
+      {
+        "level": 37,
+        "total_xp": 14883
+      },
+      {
+        "level": 38,
+        "total_xp": 15739
+      },
+      {
+        "level": 39,
+        "total_xp": 16625
+      },
+      {
+        "level": 40,
+        "total_xp": 17542
+      },
+      {
+        "level": 41,
+        "total_xp": 18490
+      },
+      {
+        "level": 42,
+        "total_xp": 19470
+      },
+      {
+        "level": 43,
+        "total_xp": 20482
+      },
+      {
+        "level": 44,
+        "total_xp": 21527
+      },
+      {
+        "level": 45,
+        "total_xp": 22605
+      },
+      {
+        "level": 46,
+        "total_xp": 23717
+      },
+      {
+        "level": 47,
+        "total_xp": 24863
+      },
+      {
+        "level": 48,
+        "total_xp": 26044
+      },
+      {
+        "level": 49,
+        "total_xp": 27260
+      },
+      {
+        "level": 50,
+        "total_xp": 28512
+      },
+      {
+        "level": 51,
+        "total_xp": 29800
+      },
+      {
+        "level": 52,
+        "total_xp": 31125
+      },
+      {
+        "level": 53,
+        "total_xp": 32487
+      },
+      {
+        "level": 54,
+        "total_xp": 33887
+      },
+      {
+        "level": 55,
+        "total_xp": 35325
+      },
+      {
+        "level": 56,
+        "total_xp": 36802
+      },
+      {
+        "level": 57,
+        "total_xp": 38318
+      },
+      {
+        "level": 58,
+        "total_xp": 39874
+      },
+      {
+        "level": 59,
+        "total_xp": 41470
+      },
+      {
+        "level": 60,
+        "total_xp": 43107
+      },
+      {
+        "level": 61,
+        "total_xp": 44785
+      },
+      {
+        "level": 62,
+        "total_xp": 46505
+      },
+      {
+        "level": 63,
+        "total_xp": 48267
+      },
+      {
+        "level": 64,
+        "total_xp": 50072
+      },
+      {
+        "level": 65,
+        "total_xp": 51920
+      },
+      {
+        "level": 66,
+        "total_xp": 53812
+      },
+      {
+        "level": 67,
+        "total_xp": 55748
+      },
+      {
+        "level": 68,
+        "total_xp": 57729
+      },
+      {
+        "level": 69,
+        "total_xp": 59755
+      },
+      {
+        "level": 70,
+        "total_xp": 61827
+      },
+      {
+        "level": 71,
+        "total_xp": 63945
+      },
+      {
+        "level": 72,
+        "total_xp": 66110
+      },
+      {
+        "level": 73,
+        "total_xp": 68322
+      },
+      {
+        "level": 74,
+        "total_xp": 70582
+      },
+      {
+        "level": 75,
+        "total_xp": 72890
+      },
+      {
+        "level": 76,
+        "total_xp": 75247
+      },
+      {
+        "level": 77,
+        "total_xp": 77653
+      },
+      {
+        "level": 78,
+        "total_xp": 80109
+      },
+      {
+        "level": 79,
+        "total_xp": 82615
+      },
+      {
+        "level": 80,
+        "total_xp": 85172
+      },
+      {
+        "level": 81,
+        "total_xp": 87780
+      },
+      {
+        "level": 82,
+        "total_xp": 90440
+      },
+      {
+        "level": 83,
+        "total_xp": 93152
+      },
+      {
+        "level": 84,
+        "total_xp": 95917
+      },
+      {
+        "level": 85,
+        "total_xp": 98735
+      },
+      {
+        "level": 86,
+        "total_xp": 101607
+      },
+      {
+        "level": 87,
+        "total_xp": 104533
+      },
+      {
+        "level": 88,
+        "total_xp": 107514
+      },
+      {
+        "level": 89,
+        "total_xp": 110550
+      },
+      {
+        "level": 90,
+        "total_xp": 113642
+      },
+      {
+        "level": 91,
+        "total_xp": 116790
+      },
+      {
+        "level": 92,
+        "total_xp": 119995
+      },
+      {
+        "level": 93,
+        "total_xp": 123257
+      },
+      {
+        "level": 94,
+        "total_xp": 126577
+      },
+      {
+        "level": 95,
+        "total_xp": 129955
+      },
+      {
+        "level": 96,
+        "total_xp": 133392
+      },
+      {
+        "level": 97,
+        "total_xp": 136888
+      },
+      {
+        "level": 98,
+        "total_xp": 140444
+      },
+      {
+        "level": 99,
+        "total_xp": 144060
+      },
+      {
+        "level": 100,
+        "total_xp": 147737
+      }
+    ],
+    "max_xp": 147737
+  },
+  "talent_points": {
+    "orientation": 1,
+    "per_level_after_first": 1,
+    "per_unique_lesson": 1,
+    "per_unique_seal": 1,
+    "max": 190
+  },
+  "milestones": [
+    {
+      "id": "trainer_level_1",
+      "level": 1,
+      "title": "Academy Novice",
+      "reward": "Trainer licence, standard Pokégear and Constellation origin after orientation; all existing starter and travel entitlements unchanged.",
+      "kind": "orientation"
+    },
+    {
+      "id": "trainer_level_5",
+      "level": 5,
+      "title": "Field Student",
+      "reward": "Field kit choice: basic balls, berries or medicine; field notebook theme.",
+      "kind": "supply_choice"
+    },
+    {
+      "id": "trainer_level_10",
+      "level": 10,
+      "title": "Apprentice Trainer",
+      "reward": "Optional practical assessment and beginner contract board; extra uniform style and title.",
+      "kind": "assessment"
+    },
+    {
+      "id": "trainer_level_15",
+      "level": 15,
+      "title": "Field Apprentice",
+      "reward": "Extra saved team blueprint (not additional party slots); optional short expedition contracts.",
+      "kind": "team_blueprint"
+    },
+    {
+      "id": "trainer_level_20",
+      "level": 20,
+      "title": "Certified Trainer",
+      "reward": "Certificate ceremony, cosmetic badge case, three refund credits; free respec remains available through level 20.",
+      "kind": "certificate"
+    },
+    {
+      "id": "trainer_level_25",
+      "level": 25,
+      "title": "Travelling Specialist",
+      "reward": "Intermediate optional professional assessments; extra expedition loadout preset.",
+      "kind": "assessment"
+    },
+    {
+      "id": "trainer_level_30",
+      "level": 30,
+      "title": "Experienced Trainer",
+      "reward": "Advanced field journal challenges, training session planner and trainer card design.",
+      "kind": "journal_challenges"
+    },
+    {
+      "id": "trainer_level_35",
+      "level": 35,
+      "title": "Senior Apprentice",
+      "reward": "Choose an ordinary crafting, care or exploration supply bundle; additional saved outfit preset.",
+      "kind": "supply_choice"
+    },
+    {
+      "id": "trainer_level_40",
+      "level": 40,
+      "title": "Veteran Trainer",
+      "reward": "Optional veteran contract board and special exhibition matches; title and portrait frame.",
+      "kind": "contract_board"
+    },
+    {
+      "id": "trainer_level_45",
+      "level": 45,
+      "title": "Field Mentor",
+      "reward": "Optional mentoring assignments with junior NPCs; extra team blueprint.",
+      "kind": "mentoring"
+    },
+    {
+      "id": "trainer_level_50",
+      "level": 50,
+      "title": "Expert Trainer",
+      "reward": "Expert assessment invitations, commemorative outfit, five refund credits and career portfolio showcase.",
+      "kind": "assessment"
+    },
+    {
+      "id": "trainer_level_55",
+      "level": 55,
+      "title": "Expedition Mentor",
+      "reward": "Optional multi-stage expedition contracts and another loadout preset.",
+      "kind": "expedition_contracts"
+    },
+    {
+      "id": "trainer_level_60",
+      "level": 60,
+      "title": "Master Candidate",
+      "reward": "Advanced vocational project invitations; optional specialist mentor visits and title.",
+      "kind": "vocational_projects"
+    },
+    {
+      "id": "trainer_level_65",
+      "level": 65,
+      "title": "Distinguished Trainer",
+      "reward": "Choose a nonexclusive specialist supply bundle; trainer card background.",
+      "kind": "supply_choice"
+    },
+    {
+      "id": "trainer_level_70",
+      "level": 70,
+      "title": "Renowned Trainer",
+      "reward": "Optional cross-regional professional contracts and exhibition invitations.",
+      "kind": "contract_board"
+    },
+    {
+      "id": "trainer_level_75",
+      "level": 75,
+      "title": "Senior Mentor",
+      "reward": "Optional supervise NPC field team assignments; additional saved build preset.",
+      "kind": "mentoring"
+    },
+    {
+      "id": "trainer_level_80",
+      "level": 80,
+      "title": "Elite Trainer",
+      "reward": "Elite exhibition and career showcase invitations, title and outfit; not League Champion status.",
+      "kind": "exhibition"
+    },
+    {
+      "id": "trainer_level_85",
+      "level": 85,
+      "title": "Distinguished Mentor",
+      "reward": "Optional authored legacy project, help establish independent research/care/trade programmes.",
+      "kind": "legacy_project"
+    },
+    {
+      "id": "trainer_level_90",
+      "level": 90,
+      "title": "Grandmaster Candidate",
+      "reward": "Advanced career capstone invitations where separately qualified; trophy and portrait frame.",
+      "kind": "assessment"
+    },
+    {
+      "id": "trainer_level_95",
+      "level": 95,
+      "title": "Grandmaster Mentor",
+      "reward": "Optional multi-faction humanitarian or neutral vocational projects; title and extra cosmetic preset.",
+      "kind": "legacy_project"
+    },
+    {
+      "id": "trainer_level_100",
+      "level": 100,
+      "title": "Grandmaster Trainer",
+      "reward": "Commemorative ceremony, unique trainer title/outfit/trophy, ten refund credits, optional non-power legacy progression. Not automatic graduation, Champion or faction promotion.",
+      "kind": "grandmaster"
+    }
+  ],
+  "experience_events": [
+    {
+      "id": "first_trainer_battle",
+      "base_xp": 80,
+      "family": "battle",
+      "unique": true
+    },
+    {
+      "id": "repeat_trainer_battle",
+      "base_xp": 35,
+      "family": "battle",
+      "unique": false
+    },
+    {
+      "id": "wild_battle",
+      "base_xp": 12,
+      "family": "battle",
+      "unique": false
+    },
+    {
+      "id": "first_species_capture",
+      "base_xp": 65,
+      "family": "research",
+      "unique": true
+    },
+    {
+      "id": "repeat_capture",
+      "base_xp": 15,
+      "family": "research",
+      "unique": false
+    },
+    {
+      "id": "first_research_report",
+      "base_xp": 120,
+      "family": "research",
+      "unique": true
+    },
+    {
+      "id": "first_hatch_species",
+      "base_xp": 100,
+      "family": "breeding",
+      "unique": true
+    },
+    {
+      "id": "repeat_hatch",
+      "base_xp": 25,
+      "family": "breeding",
+      "unique": false
+    },
+    {
+      "id": "care_milestone",
+      "base_xp": 50,
+      "family": "care",
+      "unique": true
+    },
+    {
+      "id": "first_rescue",
+      "base_xp": 180,
+      "family": "rescue",
+      "unique": true
+    },
+    {
+      "id": "repeat_rescue",
+      "base_xp": 90,
+      "family": "rescue",
+      "unique": false
+    },
+    {
+      "id": "contest_completion",
+      "base_xp": 100,
+      "family": "contest",
+      "unique": false
+    },
+    {
+      "id": "first_contest_rank",
+      "base_xp": 200,
+      "family": "contest",
+      "unique": true
+    },
+    {
+      "id": "first_recipe",
+      "base_xp": 65,
+      "family": "craft",
+      "unique": true
+    },
+    {
+      "id": "repeat_craft_batch",
+      "base_xp": 20,
+      "family": "craft",
+      "unique": false
+    },
+    {
+      "id": "trade_contract",
+      "base_xp": 120,
+      "family": "trade",
+      "unique": false
+    },
+    {
+      "id": "new_trade_route_delivery",
+      "base_xp": 150,
+      "family": "trade",
+      "unique": true
+    },
+    {
+      "id": "first_landmark",
+      "base_xp": 70,
+      "family": "expedition",
+      "unique": true
+    },
+    {
+      "id": "expedition_completion",
+      "base_xp": 180,
+      "family": "expedition",
+      "unique": false
+    },
+    {
+      "id": "quest_stage",
+      "base_xp": 100,
+      "family": "quest",
+      "unique": true
+    },
+    {
+      "id": "questline_completion",
+      "base_xp": 300,
+      "family": "quest",
+      "unique": true
+    },
+    {
+      "id": "repeat_faction_assignment",
+      "base_xp": 100,
+      "family": "faction",
+      "unique": false
+    },
+    {
+      "id": "gym_badge",
+      "base_xp": 350,
+      "family": "campaign",
+      "unique": true
+    },
+    {
+      "id": "academy_lesson",
+      "base_xp": 250,
+      "family": "campaign",
+      "unique": true
+    },
+    {
+      "id": "regional_seal",
+      "base_xp": 750,
+      "family": "campaign",
+      "unique": true
+    },
+    {
+      "id": "orientation",
+      "base_xp": 0,
+      "family": "campaign",
+      "unique": true
+    },
+    {
+      "id": "career_assessment",
+      "base_xp": 150,
+      "family": "career",
+      "unique": true
+    }
+  ],
+  "difficulty_factors_bp": {
+    "introductory": 7500,
+    "standard": 10000,
+    "advanced": 12500,
+    "expert": 15000
+  },
+  "repeat_rules": {
+    "per_family_per_game_day_full_events": 8,
+    "next_events": 8,
+    "next_factor_bp": 5000,
+    "subsequent_factor_bp": 2500,
+    "exact_duplicate_event_xp": 0,
+    "unique_events_exempt": true,
+    "game_clock_only": true,
+    "repeatable_xp_remains_available": true
+  },
+  "career_mastery": {
+    "tracks": [
+      {
+        "id": "pokemon_master",
+        "activities": "battle achievement and diverse team training",
+        "capstone": "Championship exhibition and mentoring"
+      },
+      {
+        "id": "ranger",
+        "activities": "rescues, habitat surveys and conservation",
+        "capstone": "Lead a regional rescue expedition"
+      },
+      {
+        "id": "professor",
+        "activities": "research reports, observations and evolution studies",
+        "capstone": "Publish a major research project"
+      },
+      {
+        "id": "breeder",
+        "activities": "egg care, successful hatches and welfare milestones",
+        "capstone": "Run an ethical breeding and care programme"
+      },
+      {
+        "id": "coordinator",
+        "activities": "contest performances, training and events",
+        "capstone": "Host a regional showcase"
+      },
+      {
+        "id": "archaeologist",
+        "activities": "excavation, restoration and ruin research",
+        "capstone": "Lead a major archaeological expedition"
+      },
+      {
+        "id": "medic",
+        "activities": "treatment, rehabilitation and emergency response",
+        "capstone": "Coordinate a mobile treatment programme"
+      },
+      {
+        "id": "detective",
+        "activities": "cases, evidence and witness protection",
+        "capstone": "Resolve a multi-region case"
+      },
+      {
+        "id": "ace_trainer",
+        "activities": "legal training, battles and tournaments",
+        "capstone": "Complete a master exhibition series"
+      },
+      {
+        "id": "naturalist",
+        "activities": "habitat observations, migration and field surveys",
+        "capstone": "Complete a cross-regional ecosystem survey"
+      },
+      {
+        "id": "merchant",
+        "activities": "fulfilled contracts, delivered goods and diverse profitable trade routes",
+        "capstone": "Build an independent trading network"
+      },
+      {
+        "id": "mystic",
+        "activities": "shrine research, spiritual investigations and care",
+        "capstone": "Resolve a major folklore mystery"
+      },
+      {
+        "id": "engineer",
+        "activities": "useful crafting, repair and validated designs",
+        "capstone": "Complete a public infrastructure project"
+      },
+      {
+        "id": "historian",
+        "activities": "archives, oral histories and historical expeditions",
+        "capstone": "Curate a cross-regional historical exhibition"
+      },
+      {
+        "id": "adventurer",
+        "activities": "landmarks, expeditions and rescue checkpoints",
+        "capstone": "Complete a grand expedition"
+      },
+      {
+        "id": "strategist",
+        "activities": "scouting reports, team analysis and varied tactical challenges",
+        "capstone": "Coach an exhibition team"
+      }
+    ],
+    "rank_min": 0,
+    "rank_max": 10,
+    "rank_thresholds": [
+      0,
+      100,
+      250,
+      450,
+      700,
+      1000,
+      1350,
+      1750,
+      2200,
+      2750,
+      3400
+    ],
+    "rank_names": [
+      "Untrained",
+      "Initiate",
+      "Student",
+      "Apprentice",
+      "Practitioner",
+      "Qualified",
+      "Specialist",
+      "Expert",
+      "Master Candidate",
+      "Master",
+      "Grandmaster"
+    ],
+    "qualification_assessment_rank": 5,
+    "master_assessment_rank": 9,
+    "capstone_rank": 10,
+    "all_tracks_learnable": true,
+    "one_active_profession": true,
+    "no_extra_talent_points": true
+  },
+  "trainer_record": {
+    "separate_from_faction_rank": true,
+    "separate_from_badges": true,
+    "separate_from_pokemon_level": true,
+    "separate_from_academy_graduation": true,
+    "separate_from_regional_renown": true
+  },
+  "legacy": {
+    "enabled_after_level_100": true,
+    "cycle_xp": 3500,
+    "cosmetic_only": true,
+    "no_extra_talent_points": true,
+    "no_level_reset": true
+  },
+  "migration": {
+    "derive_from_verified_unique_events_only": true,
+    "do_not_reaward_items_or_points": true,
+    "unknown_history_no_invented_xp": true
+  },
+  "protections": {
+    "no_main_story_level_gate": true,
+    "no_pokemon_obedience_change": true,
+    "no_direct_combat_stats": true,
+    "no_essential_unlocks_level_gated": true,
+    "offline": true
+  }
+}
