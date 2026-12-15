@@ -386,3 +386,6 @@ Use `docs/24_THEMED_GYMS.md` and `data/themed_gyms.json` as authoritative for or
 
 ## Latest v8 campaign and economy direction
 Use docs 25–26 and their manifests as authoritative expansion of the existing story, faction and economy systems. Implement opposing faction careers, reputation-gated optional quests, open-order regional acts, town-specific dynamic bid/ask prices and conserved NPC trade. Preserve all prior content and existing working code; follow updated backlog, not a fresh kickoff. No new main-story reputation gates, no private resource publication.
+
+## Latest v8 talent direction
+Implement the Trainer Constellation according to doc 27, `data/trainer_talent_tree.json` and the deterministic graph generator. 16 interconnected sectors, 64 clusters, 689 total nodes, 190 possible points, classless hybrid builds, safe respec and explicit effect caps. Preserve prior identity trade-offs and all campaign/faction/market/competitive rules; separate friendship, affection and NPC bonds. Continue current milestones rather than reinitialising the client.
