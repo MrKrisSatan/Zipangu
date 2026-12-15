@@ -30,7 +30,10 @@
     "keystone_cost": 1,
     "cluster_node_cost": 1,
     "expected_nodes": 689,
-    "expected_allocatable": 688
+    "expected_allocatable": 688,
+    "root_connection": "only_selected_origin_gateway; other gateways reachable through paths",
+    "ring_bridge": "sector cluster4 mastery -> bridge -> next sector cluster1 mastery",
+    "perks_on_masteries": true
   },
   "progression": {
     "trainer_level_cap": 100,
@@ -40,7 +43,21 @@
     "points_per_unique_seal": 1,
     "maximum_points": 190,
     "all_branches_accessible": true,
-    "active_profession_not_required_for_passives": true
+    "active_profession_not_required_for_passives": true,
+    "initial_origin": "choose any sector at enrolment, recommended by career goal; independent of house and active profession",
+    "trainer_xp_sources": [
+      "first-time quests",
+      "battle participation",
+      "research",
+      "breeding milestones",
+      "rescue",
+      "contests",
+      "crafting",
+      "trade contracts",
+      "expeditions",
+      "faction assignments"
+    ],
+    "maximum_points_excludes_root": true
   },
   "metric_caps_bp": {
     "battle_xp": 5000,
@@ -1055,5 +1072,46 @@
     "free_full_reset_after_graduation_once": true,
     "afterward": "bounded in-game currency or earned refund credits; free fallback for invalid/migrated nodes",
     "requires_connected_graph": true
+  },
+  "affection": {
+    "separate_from_friendship": true,
+    "range": [
+      0,
+      100
+    ],
+    "gain_metric": "affection_gain",
+    "proc_metric": "affection_proc_pp",
+    "allowed_contexts": [
+      "ordinary_story_pve",
+      "wild_battles",
+      "casual_pve"
+    ],
+    "disabled_contexts": [
+      "ranked",
+      "link",
+      "competitive_ruleset",
+      "rental_challenge",
+      "nuzlocke_default"
+    ],
+    "additional_perk_unlocks": [
+      {
+        "node": "pokemon_master_c2_mastery",
+        "perk": "second_wind",
+        "description": "At high affection, once per battle eligible status recovery check if not already unlocked by ruleset; not an extra roll when baseline has it."
+      },
+      {
+        "node": "breeder_c3_mastery",
+        "perk": "steadfast_partner",
+        "description": "At high affection, enables a once-per-battle survival check against an otherwise fainting hit, never repeated or stacked with Focus Sash/Sturdy/Endure."
+      },
+      {
+        "node": "coordinator_c2_mastery",
+        "perk": "inspired_partner",
+        "description": "At high affection, enables one eligible critical-hit affection check per battle, respecting immunity and critical-hit rules."
+      }
+    ],
+    "max_extra_probability_points": 10,
+    "one_affection_proc_per_turn": true,
+    "seeded": true
   }
 }
