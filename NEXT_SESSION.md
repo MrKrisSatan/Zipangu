@@ -7,3 +7,6 @@
 
 ## V8 design update
 Read `docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md` and the new v8 acceptance fields in `data/backlog.json`. Keep the existing next importer/device tasks above; then fold house/background/profession selection, city graph, centre/park/academy/airport and representative facilities into the M1 slice. Do not build the full city first or reset existing Field Lab work. New scope is planned only. Record independent physical-device blockers and proceed on unrelated tasks. Repo main is authoritative; do not overwrite it with a ZIP.
+
+## Charizard transport amendment
+Read doc 23 and `data/charizard_transport.json` before onboarding/travel work. M1 now includes professor-led lab departure for two regions, free Pokégear return and resume after the first required lesson. Preserve existing gym routes and starter claims. Run `python -m unittest discover -s tests` including `test_charizard_transport_design.py`. No reset of existing importer, Field Lab or device tasks.
