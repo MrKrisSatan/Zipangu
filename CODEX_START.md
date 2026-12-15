@@ -380,3 +380,6 @@ Use the current main checkout, not the archived v7 ZIP. Read AGENTS.md, STATUS.m
 
 ## Latest v8 transport direction
 Apply doc 23 and `data/charizard_transport.json` to onboarding, travel and Pokégear. Professor Charizard, free academy return, per-region safe resume and traditional lab starts supersede airport-first onboarding. Keep the ten public airport routes, regional starter claims, gym order and all earlier evidence. Follow updated backlog, not a new kickoff.
+
+## Latest v8 gym direction
+Use `docs/24_THEMED_GYMS.md` and `data/themed_gyms.json` as authoritative for original-region gym challenges. Implement diverse themes, fair free rental rules, Kitchen Stadium, safe party restoration and optional rematches with one shared battle engine. Preserve all 80 badge identities/lessons, existing progress and the 48 traditional gyms. Follow the themed gym acceptance fields in the existing backlog.
