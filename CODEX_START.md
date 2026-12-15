@@ -392,3 +392,6 @@ Implement the Trainer Constellation according to doc 27, `data/trainer_talent_tr
 
 ## Latest v8 trainer progression direction
 Apply doc 28 and `data/trainer_progression.json` to the Constellation implementation. Trainer XP thresholds, level rewards, 16 career mastery tracks, assessments and optional cosmetic legacy are separate from Pokémon, faction, badge and academy progress. Preserve 689 nodes and 190 points; follow updated backlog. No restart.
+
+## Latest v8 persistent trainer direction
+Implement doc 29 with the same player progression and ownership rules, 16 goal archetypes, independent academy/regional journeys, fair battles, trading, contacts and bounded offline simulation. Preserve Dyanari, the 2,000-student target, current milestones, all campaign and market invariants. No restart.
