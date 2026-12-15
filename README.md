@@ -66,3 +66,6 @@ See [doc 23](docs/23_CHARIZARD_TRANSPORT.md): lab-first departure to any region,
 
 ### Trainer progression and mastery (planned)
 [Doc 28](docs/28_TRAINER_PROGRESSION.md) expands the Constellation with separate trainer levels, milestone rewards, vocational mastery, assessments, and cosmetic legacy. The existing 190-point budget and all campaign requirements remain.
+
+### Persistent AI trainers (planned)
+[Doc 29](docs/29_PERSISTENT_AI_TRAINERS.md) defines 2,000 persistent academy students with independent journeys, trainer XP, talents, careers, actual Pokémon collections, trading and academy returns. Offline bounded simulation and player narrative protections remain mandatory.
