@@ -2,6 +2,8 @@ extends Node2D
 ## Aetheris uses the same collision, quest and state as the synthetic garden.
 ## Draw a small orthographic pixel field at native texel scale, nearest-filtered.
 const State = preload("res://core/state.gd")
+const Roster = preload("res://core/roster.gd")
+const FABRIC := {"academy_uniform":"293965","survey_jacket":"216c68","raincoat":"f8ad36"}
 const STUDY_CELL := Vector2(16,12)
 const CELL := Vector2(16,15)
 var art := {}
@@ -105,6 +107,8 @@ func facing(delta: Vector2) -> int:
 func show_state(d: Dictionary) -> void:
 	var dest := Vector2(d.x,d.y)
 	if model.is_empty() or d.has("study") != model.has("study"):
+		if model.is_empty() and d.has("journey") and d.get("district") in ["kanto","johto"]:
+			face = {"left":9,"right":13,"up":1,"down":5}[d.journey.facing]
 		world = dest
 		from = dest
 		progress = 1.0
@@ -259,13 +263,90 @@ func partner_sprite(p: Vector2) -> void:
 	if not model.has("party"):
 		actor(p,"pikachu",tail_face,true)
 		return
-	if model.party.hp == 0:
+	var id: String = model.party.starter
+	var leader := "academy"
+	if model.has("journey"):
+		var roster: Dictionary = model.journey.roster
+		leader = roster.team[0]
+		id = Roster.species(roster,leader,id)
+	if leader == "academy" and model.party.hp == 0:
 		return
 	var frame := ((tail_face-1)>>1)+int(progress > 0.06 and progress < 0.85)
-	var key: String = "partner_"+model.party.starter+"."+str(frame)
+	var key: String = "partner_"+id+"."+str(frame)
 	if art.has(key):
 		draw_ellipse_shadow(p+Vector2(8,11),8)
 		stamp(key,p+Vector2(-8,-16))
+
+## Pixel layers relative to the crown. The brim follows the trainer's facing.
+func draw_headwear(p: Vector2, heading: int, coat: String) -> void:
+	var side := -1 if heading == 9 else (1 if heading == 13 else 0)
+	var rear := heading == 1
+	var hood := coat == "raincoat"
+	var field := coat == "survey_jacket"
+	var edge := "27334c"
+	var shade: String = FABRIC[coat]
+	var cloth := "ffc547" if hood else ("379d90" if field else "425993")
+	var light := "fff09a" if hood else ("88dbb5" if field else "8099cf")
+	var crown := p+Vector2(0,int(rear))
+	rect(crown+Vector2(-4,0),9,1,edge)
+	rect(crown+Vector2(-6,1),13,1,edge)
+	rect(crown+Vector2(-7,2),15,2,edge)
+	rect(crown+Vector2(-8,4),17,7,edge)
+	rect(crown+Vector2(-4,1),9,1,cloth)
+	rect(crown+Vector2(-6,2),13,7,cloth)
+	rect(crown+Vector2(-7,4),15,6,shade)
+	rect(crown+Vector2(-6,3),11,4,cloth)
+	rect(crown+Vector2(-4,2),5,1,light)
+	rect(crown+Vector2(-5,3),2,1,light)
+	if hood:
+		# Raised storm hood with a dark seal and reflective seam.
+		rect(crown+Vector2(-5,7),11,1,light)
+		rect(crown+Vector2(-6,9),13,3,edge)
+		for x in [-8,6]:
+			if signi(x) == side:
+				continue
+			rect(crown+Vector2(x,7),3,6,edge)
+			rect(crown+Vector2(x+1,7),1,5,cloth)
+		if rear:
+			rect(crown+Vector2(-5,10),11,2,shade)
+		elif side != 0:
+			rect(crown+Vector2(-8 if side < 0 else 2,9),7,2,shade)
+	else:
+		rect(crown+Vector2(-7,7),15,1,"f6cb6b" if field else "a6b7db")
+		if field:
+			rect(crown+Vector2(-10,9),21,2,edge)
+			rect(crown+Vector2(-8,8),17,2,shade)
+			rect(crown+Vector2(-9,9),19,1,"4bb69a")
+			rect(crown+Vector2(-7,11),15,1,edge)
+		elif side != 0:
+			rect(crown+Vector2(-7,10),15,2,edge)
+			var brim := crown+Vector2(4 if side > 0 else -10,8)
+			rect(brim,7,3,edge)
+			rect(brim+Vector2(1,1),5,1,"637bb2")
+		elif not rear:
+			rect(crown+Vector2(-6,9),13,3,edge)
+			rect(crown+Vector2(-5,9),11,2,shade)
+			rect(crown+Vector2(-4,10),9,1,"637bb2")
+		if not rear:
+			var pin := crown+Vector2(side*5,5)
+			rect(pin+Vector2(-2,-1),5,4,edge)
+			rect(pin+Vector2(-1,-1),3,3,"f7bb49")
+			rect(pin+Vector2(0,-2),1,5,"fff5b2")
+
+func fallback_player(p: Vector2) -> void:
+	var coat: String = profile.get("outfit","academy_uniform")
+	draw_ellipse_shadow(p+Vector2(8,13),8)
+	rect(p+Vector2(3,1),10,12,"233457")
+	rect(p+Vector2(3,4),10,6,FABRIC[coat])
+	rect(p+Vector2(1,-7),14,11,"48304a")
+	if face != 1:
+		var shift := -2 if face == 9 else (2 if face == 13 else 0)
+		rect(p+Vector2(2+shift,-6),12,9,"f4bb8f")
+		for x in [4,10]:
+			if (x == 4 and face != 13) or (x == 10 and face != 9):
+				rect(p+Vector2(x+shift,-2),2,2,"342e43")
+		rect(p+Vector2(7+shift,4),2,5,"ffbd54")
+	draw_headwear(p+Vector2(8,-14),face,coat)
 
 func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
 	var frame := heading
@@ -273,15 +354,25 @@ func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
 		frame += 1 if turn%2 else 3
 	var a := p.round()+Vector2(-8,-16)
 	draw_ellipse_shadow(a+Vector2(16,28),9)
-	stamp(key+"."+str(frame),a)
+	var source := key+"."+str(frame)
+	if key != bank:
+		stamp(source,a)
 	if key == "mount":
 		rect(a+Vector2(13,21),6,4,"305b9f")
 		rect(a+Vector2(16,21),2,4,"659adc")
 	if key == bank:
-		# Small outfit layer on the locally sourced trainer frame.
+		# Replace only the original cap, preserving the lower face and hair.
+		# Both trainer banks bob up by one pixel on alternate walking frames.
+		var lift := int(frame != heading)
+		var cut := (18 if heading == 1 else 16)-lift
+		blit(source,a+Vector2(0,cut),Rect2(0,cut,32,32-cut),Vector2(32,32-cut))
 		var coat: String = profile.get("outfit","academy_uniform")
-		var fabric: String = {"academy_uniform":"293965","survey_jacket":"216c68","raincoat":"f8ad36"}[coat]
-		var body := a+Vector2(12,21 if frame==heading else 20)
+		var fabric: String = FABRIC[coat]
+		draw_headwear(a+Vector2(16 if heading == 13 else 15,6-lift),heading,coat)
+		if heading == 1 and bank == "heroine":
+			rect(a+Vector2(11,18-lift),9,2,"263148")
+			rect(a+Vector2(13,19-lift),5,2,"334669")
+		var body := a+Vector2(12,22-lift)
 		if heading == 5:
 			rect(body,8,5,fabric)
 			rect(body+Vector2(1,0),6,1,"fffce7")
@@ -291,7 +382,9 @@ func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
 			rect(body+Vector2(-1,1),2,4,fabric)
 			rect(body+Vector2(7,1),2,4,fabric)
 		else:
-			rect(body+Vector2(2,0),4,5,fabric)
+			var sleeve := body+Vector2(1 if heading == 9 else 3,0)
+			rect(sleeve,4,5,fabric)
+			rect(sleeve+Vector2(0,3),4,1,"ffd27b" if coat != "raincoat" else "34405d")
 
 func study_block(spot: Vector2i, p: Vector2) -> void:
 	# Fallback for older installations with only the movement grid.

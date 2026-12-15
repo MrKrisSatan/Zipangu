@@ -4,7 +4,7 @@ var camera := Camera3D.new()
 var player := Node3D.new()
 var lights: Array[MeshInstance3D] = []
 var jacket: MeshInstance3D
-var hat: MeshInstance3D
+var headwear := {}
 var tie: MeshInstance3D
 var hood: MeshInstance3D
 var materials := {}
@@ -48,16 +48,42 @@ func actor(root: Node3D, coat: String, cap: String) -> void:
 		[0,0.91,0,0.68,0.53,0.58,"48304a",0],
 		[0,0.92,0.25,0.57,0.40,0.23,"ffcd99",0],
 		[-0.14,0.92,0.40,0.09,0.18,0.04,"23334e",0],
-		[0.14,0.92,0.40,0.09,0.18,0.04,"23334e",0],
-		[0,1.26,0,0.83,0.28,0.78,cap,2],
-		[0,1.18,0.24,0.74,0.09,0.42,coat,0],
-		[0,1.3,0.38,0.16,0.14,0.04,"fff4c9",0]]:
+		[0.14,0.92,0.40,0.09,0.18,0.04,"23334e",0]]:
 		var obj := piece(Vector3(part[0],part[1],part[2]),Vector3(part[3],part[4],part[5]),part[6],part[7])
 		obj.reparent(root,false)
 		if root == player and part[1] == 0.47:
 			jacket = obj
-		if root == player and part[1] == 1.26:
-			hat = obj
+	if root == player:
+		headwear.academy_uniform = make_hat(root,cap,"293965","ffc744")
+		headwear.survey_jacket = make_hat(root,"379d90","216c68","f6cb6b",true)
+		headwear.raincoat = make_hat(root,"ffc547","f8ad36","27334c",false,true)
+		headwear.survey_jacket.visible = false
+		headwear.raincoat.visible = false
+	else:
+		piece(Vector3(0,1.26,0),Vector3(0.83,0.28,0.78),cap,2).reparent(root,false)
+		piece(Vector3(0,1.18,0.24),Vector3(0.74,0.09,0.42),coat).reparent(root,false)
+		piece(Vector3(0,1.3,0.38),Vector3(0.16,0.14,0.04),"fff4c9").reparent(root,false)
+
+func make_hat(root: Node3D, cloth: String, trim: String, band: String, wide := false, rain := false) -> Node3D:
+	var layer := Node3D.new()
+	root.add_child(layer)
+	piece(Vector3(0,1.28,0),Vector3(0.86,0.32,0.79),cloth,2).reparent(layer,false)
+	piece(Vector3(0,1.21,0),Vector3(0.89,0.09,0.82),band,2).reparent(layer,false)
+	if rain:
+		# Hood drapes behind the neck and along both sides of the face.
+		piece(Vector3(0,0.94,-0.24),Vector3(0.78,0.56,0.29),trim).reparent(layer,false)
+		for x in [-0.353,0.353]:
+			piece(Vector3(x,0.99,0.05),Vector3(0.145,0.41,0.47),cloth).reparent(layer,false)
+		piece(Vector3(0,1.35,0.35),Vector3(0.46,0.04,0.07),"fff09a").reparent(layer,false)
+	else:
+		if wide:
+			piece(Vector3(0,1.15,0),Vector3(1.12,0.08,1.0),trim,2).reparent(layer,false)
+		else:
+			piece(Vector3(0,1.15,0.29),Vector3(0.74,0.08,0.44),trim).reparent(layer,false)
+		var pin := piece(Vector3(0,1.32,0.395),Vector3(0.136,0.136,0.048),band)
+		pin.rotation.z = PI/4
+		pin.reparent(layer,false)
+	return layer
 
 func _ready() -> void:
 	var sun := DirectionalLight3D.new()
@@ -113,7 +139,7 @@ func _ready() -> void:
 		piece(p+Vector3(0,0.77,0),Vector3(0.11,1.17,0.11),"fff3c4")
 		lights.append(piece(p+Vector3(0.21,1.25,0),Vector3(0.85,0.37,0.41),"ffae28",1))
 		lights.back().rotation.z = -PI/2
-	actor(player,"243958","c85046")
+	actor(player,"243958","425993")
 	tie = piece(Vector3(0,0.50,0.232),Vector3(0.105,0.28,0.06),"ffc342")
 	tie.reparent(player,false)
 	hood = piece(Vector3(0,0.55,-0.23),Vector3(0.76,0.52,0.29),"e8a52b")
@@ -134,7 +160,8 @@ func _ready() -> void:
 func show_state(d: Dictionary) -> void:
 	var outfit: String = d.get("profile",{}).get("outfit","academy_uniform")
 	jacket.material_override = material({"academy_uniform":"243958","survey_jacket":"16877c","raincoat":"f6ab29"}[outfit])
-	hat.material_override = material({"academy_uniform":"c85046","survey_jacket":"277276","raincoat":"f6ab29"}[outfit])
+	for style in headwear:
+		headwear[style].visible = style == outfit
 	tie.visible = outfit == "academy_uniform"
 	hood.visible = outfit == "raincoat"
 	for i in lights.size():

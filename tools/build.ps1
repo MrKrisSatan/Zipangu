@@ -18,6 +18,12 @@ Invoke-LabGodot 'import' @('--headless','--path','client','--editor','--import',
 Invoke-LabGodot 'native' @('--headless','--path','client','--script','res://tests/run_all.gd')
 if(!(Select-String -Path work/native.log -Pattern 'Native checks: \d+, failures: 0')){throw 'Missing native result'}
 Get-Content work/native.log
+Invoke-LabGodot 'roster' @('--headless','--path','client','--script','res://tests/test_roster.gd')
+if(!(Select-String -Path work/roster.log -Pattern 'Roster checks: \d+, failures: 0')){throw 'Missing roster result'}
+Get-Content work/roster.log
+Invoke-LabGodot 'headwear' @('--headless','--path','client','--script','res://tests/test_headwear.gd')
+if(!(Select-String -Path work/headwear.log -Pattern 'Headwear checks: \d+, failures: 0')){throw 'Missing headwear result'}
+Get-Content work/headwear.log
 if($TestsOnly){return}
 Invoke-LabGodot 'smoke' @('--path','client','--quit-after','180','--','--smoke')
 if(!(Select-String -Path work/smoke.log -SimpleMatch 'WINDOW SMOKE true desktop=true')){throw 'Desktop smoke failed'}
