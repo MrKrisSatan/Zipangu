@@ -9,6 +9,7 @@ const MINT := Color("82e7c6")
 signal chosen(action: String, source: String, revision: int)
 var gear := false
 var imported := false
+var land := false
 var show_controls := OS.get_name() == "Android"
 var last_pointer := 0
 
@@ -87,7 +88,7 @@ func draw_field() -> void:
 	if view.context == "study":
 		box(Rect2(10,10,260,48),INK)
 		label(Vector2(24,31),"NEW BARK   /   COLLISION STUDY",14,GOLD)
-		label(Vector2(24,49),"Preview tiles    ·    %d, %d" % [view.study_x,view.study_y],13)
+		label(Vector2(24,49),"%s    ·    %d, %d" % ["Local terrain" if land else "Preview tiles",view.study_x,view.study_y],13)
 		button("back","Return",w-118,10,108,true)
 		if not show_controls:
 			return
@@ -210,7 +211,7 @@ func draw_gear() -> void:
 	var y := maxf(0,(canvas.y-(362 if wide else 562))/2)
 	if view.context == "study":
 		label(Vector2(24,y+50),"New Bark Town",24,GOLD)
-		label(Vector2(24,y+86),"Collision study   /   Preview tiles",16,MINT)
+		label(Vector2(24,y+86),"Local terrain   /   Preview buildings" if land else "Collision study   /   Preview tiles",16,MINT)
 		label(Vector2(24,y+124),"Walk with the field controls.",16)
 		label(Vector2(24,y+152),"Your academy save stays in place.",16)
 		button("back","Return to Aetheris",24,y+185,290,true)

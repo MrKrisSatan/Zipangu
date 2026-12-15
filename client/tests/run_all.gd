@@ -13,6 +13,7 @@ func check(ok: bool, label: String) -> void:
 func _initialize() -> void:
 	test_admission()
 	test_study()
+	test_mesh()
 	test_town_reader()
 	test_texture_reader()
 	test_inputs()
@@ -344,3 +345,40 @@ func test_admission() -> void:
 	check(fallback.has("identity") and fallback.identity.entry == "" and recovery.warning != "", "recover prior enrolled generation")
 	for suffix in [".0",".1"]:
 		DirAccess.remove_absolute(path+suffix)
+
+func test_mesh() -> void:
+	var reader = preload("res://platform/land_model.gd")
+	var packet := PackedByteArray([64,34,35,36,0,0,0,0,16,0,240,255,1,0,2,0,3,0,0,0,
+		255,3,0,0,40,65,0,0,1,0,0,0])
+	var points: PackedByteArray = reader.vertices(packet)
+	check(points.size() == 48 and points.decode_s32(16) == -64 and points.decode_s32(32) == -63,"signed vertex and delta")
+	check(points.size() == 48 and points.decode_s16(46) == -16,"texture coordinate retained")
+	for i in [0,8,15,24,27]:
+		check(reader.vertices(packet.slice(0,i)).is_empty(),"truncated geometry")
+	for change in [[0,254],[2,64],[4,4],[4,1],[25,0],[26,65]]:
+		var bad := packet.duplicate()
+		bad[change[0]] = change[1]
+		check(reader.vertices(bad).is_empty(),"malformed primitive")
+	for kind in 4:
+		var p := PackedByteArray([64,36,36,36,kind,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0])
+		p.append_array(PackedByteArray([65,0,0,0]) if kind == 0 else PackedByteArray([36,65,0,0,3,0,0,0]))
+		var out: PackedByteArray = reader.vertices(p)
+		check(out.size() == (48 if kind == 0 else 96),"triangulate mode %d" % kind)
+	check(reader.bindings(PackedByteArray([4,0,5,0,1]),1,1) == [0],"material binding")
+	for raw in [[4,0],[4,0,5,0,5,0,1],[4,1,5,0,1],[4,0,5,1,1],[5,0,1],[4,0,5,0,1,5]]:
+		check(reader.bindings(PackedByteArray(raw),1,1).is_empty(),"bad binding")
+	check(reader.convert_model(PackedByteArray(),{}).is_empty(),"missing model")
+	check(reader.unpack(PackedByteArray([64,64,3,0])).is_empty(),"incomplete cache")
+	var block := PackedByteArray()
+	block.resize(16)
+	block.encode_u16(2,(6<<10)|(1<<7))
+	var colours := PackedByteArray()
+	colours.resize(16)
+	colours.encode_u16(2,31)
+	var pixels := PackedByteArray()
+	pixels.resize(128)
+	pixels[0] = 249
+	var bank := {"textures":{"x":0},"palettes":{"p":8},"block":block,"pixels":pixels,"colours":colours}
+	var rgba: PackedByteArray = reader.HG.decode(bank,"x","p",8,16)
+	check(rgba.size() == 512 and rgba[0] == 255 and rgba[3] == 255 and rgba[7] == 0,"rectangular A5I3")
+	check(reader.HG.decode(bank,"x","p",8,8).is_empty(),"texture size mismatch")

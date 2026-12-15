@@ -1,7 +1,10 @@
 extends RefCounted
 ## One US revision. Read the outdoor matrix and one uncompressed land member.
 const HG = preload("res://platform/heartgold.gd")
+const Model = preload("res://platform/land_model.gd")
 const TABLES := {
+	171:"3693dbec3678c13c79aeda468c8a6c09fdcc359a",
+	173:HG.ARCHIVES[173],
 	170:"e0ed3ae85dcf40a1b588072d2f761e98ed9d5b64",
 	194:"e98a8d144035f8b8f4373d203aab62c04d7c05f7"
 }
@@ -54,7 +57,7 @@ static func land_data(data: PackedByteArray) -> Dictionary:
 	if size != terrain:
 		return {}
 	return {"tiles":data.slice(grid,grid+2048),"buildings":int(objects/48.0),
-		"model_size":model,"terrain_size":terrain}
+		"model":data.slice(m+20,t),"model_size":model,"terrain_size":terrain}
 
 static func convert(source: String) -> String:
 	var tables := {}
@@ -69,7 +72,17 @@ static func convert(source: String) -> String:
 		return "New Bark land mismatch"
 	if HG.digest(surface.tiles,HashingContext.HASH_SHA256) != GOLDEN or FileAccess.get_sha256(source) != HG.SOURCE:
 		return "New Bark verification failed"
-	return HG.publish(CACHE,GOLDEN,surface.tiles)
+	var area := HG.member(tables[171],2)
+	if area.size() != 8 or area.decode_u16(2) != 2:
+		return "Unexpected town texture bank"
+	var bank := HG.open_set(HG.member(tables[173],area.decode_u16(2)))
+	var pack := Model.convert_model(surface.model,bank)
+	if pack.size() != Model.LENGTH or HG.digest(pack,HashingContext.HASH_SHA256) != Model.GOLDEN:
+		return "Town model verification failed"
+	if FileAccess.get_sha256(source) != HG.SOURCE:
+		return "Source changed"
+	result = HG.publish(Model.CACHE,Model.GOLDEN,pack)
+	return HG.publish(CACHE,GOLDEN,surface.tiles) if result == "ok" else result
 
 static func load_grid() -> PackedByteArray:
 	if not FileAccess.file_exists(CACHE):

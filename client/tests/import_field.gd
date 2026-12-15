@@ -17,6 +17,11 @@ func _initialize() -> void:
 	if result != "ok" or town.load_grid().size() != 2048:
 		quit(1)
 		return
+	var shapes := town.Model.load_shapes()
+	print("Verified town shapes: ",shapes.size())
+	if shapes.size() != 18:
+		quit(1)
+		return
 	var images := Source.load_images()
 	print("Verified local field textures: ",images.size())
 	quit(0 if images.size() == Source.plan().size() else 1)

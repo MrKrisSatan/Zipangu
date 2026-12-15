@@ -19,14 +19,59 @@ var elapsed := 0.0
 
 
 var grid := PackedByteArray()
+var terrain: Node3D
+var camera: Camera3D
+var has_mesh := false
+
+func setup_land() -> void:
+	var shapes := State.Town.Model.load_shapes()
+	if shapes.is_empty() or grid.is_empty():
+		return
+	terrain = Node3D.new()
+	camera = Camera3D.new()
+	has_mesh = true
+	add_child(terrain)
+	terrain.visible = false
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.rotation.x = -asin(CELL.y/CELL.x)
+	terrain.add_child(camera)
+	var mesh := ArrayMesh.new()
+	for shape in shapes:
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = shape.points
+		arrays[Mesh.ARRAY_TEX_UV] = shape.uv
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		mat.albedo_texture = ImageTexture.create_from_image(shape.image)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat.alpha_scissor_threshold = 0.3
+		mesh.surface_set_material(mesh.get_surface_count()-1,mat)
+	var ground_mesh := MeshInstance3D.new()
+	ground_mesh.mesh = mesh
+	terrain.add_child(ground_mesh)
+	print("New Bark terrain ready: ",mesh.get_surface_count()," surfaces")
+
+func follow_land() -> void:
+	if not has_mesh or not terrain.visible:
+		return
+	var pos := (from.lerp(world,progress)*CELL).round()/CELL
+	var target := Vector3(pos.x-15.5,1,pos.y-15.5-8.0/CELL.y)
+	camera.size = maxf(1,get_viewport_rect().size.y/CELL.x)
+	camera.position = target+camera.basis.z*48.0
 
 func setup(images: Dictionary, town_grid: PackedByteArray) -> void:
 	grid = town_grid
+	setup_land()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for key in images:
 		art[key] = ImageTexture.create_from_image(images[key])
 
 func fit(_area: Vector2) -> void:
+	follow_land()
 	queue_redraw()
 
 func facing(delta: Vector2) -> int:
@@ -55,6 +100,9 @@ func show_state(d: Dictionary) -> void:
 		turn += 1
 		progress = 0.0
 	model = d
+	if has_mesh:
+		terrain.visible = model.has("study")
+		follow_land()
 	profile = d.get("profile",{})
 	bank = "heroine" if profile.get("gender") == "Girl" else "hero"
 	queue_redraw()
@@ -64,6 +112,7 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	if progress < 1.0 or tick != int(elapsed*6.0) or State.weather(model.get("steps",0))=="Rain":
 		progress = minf(1,progress+delta/0.15)
+		follow_land()
 		queue_redraw()
 
 func blit(key: String, p: Vector2, src: Rect2, target: Vector2, tint := Color.WHITE) -> void:
@@ -259,9 +308,11 @@ func _draw() -> void:
 	var origin := (size/2-player-Vector2(8,0)).round()
 	var low := Vector2i((-origin/CELL).floor())-Vector2i(2,2)
 	var high := Vector2i(((size-origin)/CELL).ceil())+Vector2i(2,3)
-	for y in range(low.y,high.y):
-		for x in range(low.x,high.x):
-			ground(x,y,origin+Vector2(x,y)*CELL)
+	var use_land := has_mesh and model.has("study")
+	if not use_land:
+		for y in range(low.y,high.y):
+			for x in range(low.x,high.x):
+				ground(x,y,origin+Vector2(x,y)*CELL)
 	var row := roundi(player.y/CELL.y)
 	for y in range(low.y,high.y):
 		for x in range(low.x,high.x):
@@ -269,7 +320,7 @@ func _draw() -> void:
 			var p := origin+Vector2(spot)*CELL
 			var kind := tile(x,y)
 			if model.has("study"):
-				if kind == "T" or (kind==" " and (x+y)%2==0):
+				if (kind == "T" and not use_land) or (kind==" " and (x+y)%2==0):
 					tree(p,tile(x,y-1)==".")
 				elif kind == "H":
 					study_block(spot,p)

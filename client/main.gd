@@ -60,6 +60,8 @@ func _ready() -> void:
 		state.grid = State.Town.load_grid()
 		island.setup(images,state.grid)
 		field.imported = true
+		field.land = island.has_mesh
+		gear.land = island.has_mesh
 		arrival.imported = true
 		print("Verified field cache loaded: ",images.size())
 	else:
@@ -295,6 +297,8 @@ func complete_import(result: String) -> void:
 			island = LocalGarden.new()
 			state.grid = State.Town.load_grid()
 			island.setup(images,state.grid)
+			field.land = island.has_mesh
+			gear.land = island.has_mesh
 			viewport.add_child(island)
 			info = "HeartGold graphics ready."
 		else:
@@ -420,7 +424,9 @@ func smoke() -> void:
 		var original := state.data.duplicate(true)
 		dispatch("confirm","controller",state.revision)
 		dispatch("left","keyboard",state.revision)
-		await RenderingServer.frame_post_draw
+		for tick in 12:
+			await RenderingServer.frame_post_draw
+		passed = verify_smoke(313, field.land and island.terrain.visible and island.camera.is_current()) and passed
 		passed = verify_smoke(311, state.context == "study" and state.study == Vector2i(15,16) and field.visible) and passed
 		if "--private-preview" in OS.get_cmdline_user_args():
 			get_window().get_texture().get_image().save_png("user://local-study.png")

@@ -101,34 +101,43 @@ static func open_set(file: PackedByteArray) -> Dictionary:
 		"palettes":dictionary(block,block.decode_u32(52),4),"block":block,
 		"pixels":block.slice(pixels,pixels+pixel_bytes),"colours":block.slice(colours,colours+colour_bytes)}
 
-static func decode(bank: Dictionary, key: String, palette: String, size: int) -> PackedByteArray:
+static func decode(bank: Dictionary, key: String, palette: String, size: int, height := 0) -> PackedByteArray:
+	if height == 0:
+		height = size
+	if height not in [8,16,32,64]:
+		return []
 	if bank.is_empty() or not bank.textures.has(key) or not bank.palettes.has(palette) or size not in [8,16,32,64]:
 		return []
 	var block: PackedByteArray = bank.block
 	var record: int = bank.textures[key]
 	var meta := block.decode_u16(record+2)
 	var kind := (meta>>10)&7
-	if kind not in [2,3] or 8<<((meta>>4)&7) != size or 8<<((meta>>7)&7) != size:
+	if kind not in [2,3,6] or 8<<((meta>>4)&7) != size or 8<<((meta>>7)&7) != height:
 		return []
-	var bits := 2 if kind == 2 else 4
+	var bits := 8 if kind == 6 else (2 if kind == 2 else 4)
+	var count := 8 if kind == 6 else 1<<bits
 	var off := block.decode_u16(record)*8
 	var pal := block.decode_u16(bank.palettes[palette])*8
-	if not fits(bank.pixels,off,size*size*bits/8) or not fits(bank.colours,pal,2<<bits):
+	if not fits(bank.pixels,off,size*height*bits/8) or not fits(bank.colours,pal,count*2):
 		return []
 	var lookup := PackedInt64Array()
-	for entry in (1<<bits):
+	for entry in count:
 		var rgb: int = bank.colours.decode_u16(pal+entry*2)
-		var rgba := 0 if entry == 0 and meta&0x2000 else 0xff000000
+		var rgba := 0 if kind != 6 and entry == 0 and meta&0x2000 else 0xff000000
 		for c in 3:
 			var v := (rgb>>(5*c))&31
 			rgba |= ((v<<3)|(v>>2))<<(8*c)
 		lookup.append(rgba)
 	var result := PackedByteArray()
-	result.resize(size*size*4)
+	result.resize(size*height*4)
 	var pixels: PackedByteArray = bank.pixels
-	for i in size*size:
+	for i in size*height:
 		var idx := (pixels[off+((i*bits)>>3)]>>((i*bits)&7))&((1<<bits)-1)
-		result.encode_u32(i*4,lookup[idx])
+		var pixel: int = lookup[idx%count]
+		if kind == 6:
+			var alpha := idx>>3
+			pixel = (pixel&0xffffff)|(((alpha<<3)|(alpha>>2))<<24)
+		result.encode_u32(i*4,pixel)
 	return result
 
 static func read_tables(source: String, pins: Dictionary, tables: Dictionary) -> String:
