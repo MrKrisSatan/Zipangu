@@ -31,3 +31,6 @@ Doc 27, compact talent manifest, deterministic graph generator and host design t
 
 ## V8 trainer progression amendment
 Doc 28 and trainer progression manifest define a level 1–100 curve, 21 milestones including orientation, 16 vocational mastery tracks and cosmetic post-cap legacy. Design/reference test source added. New runtime XP, awards, assessment, mastery and UI remain planned; no new native/device verification claimed.
+
+## V8 persistent AI trainers amendment
+Doc 29, persistent trainer manifest and design test source add independent trainer progression, 16 goal archetypes, periodic academy return, real roster battles and atomic trade. Full runtime scheduler, ownership, population and device stress tests remain planned; existing evidence unchanged.
