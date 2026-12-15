@@ -48,3 +48,20 @@ Fast-forwarded 28 commits to 75112d4. Reviewed v8 entry points, backlog, docs 22
 | zipangu-debug.apk | 3A9D41085B8EF6D08D0921CDFC4050E13802B41E6613450D8F95CFE44CEC93E1 |
 
 Next independent tasks are the single New Bark model and material reader, the first walkable Aetheris district links and device testing when connected. No full town, campaign or physical verification claimed.
+
+## 15 December 2026 · Native terrain and Aetheris walking routes
+
+Resumed clean main at 7bf4a74. Reviewed staged files and ran `python tools/audit_index.py` before each commit, then `python tools/audit_index.py --push` on the outgoing trees. Pushed terrain e278d77 and courtyards 4649a2c normally. Confirmed origin/main and HEAD matched 4649a2c before this evidence update. No private caches, original assets, keys or builds were included.
+
+- [M0B](worklog/M0B.md) covers client/platform/land_model.gd, heartgold.gd, town.gd, the local cache, camera and garden. Ran the pinned Godot 4.8 console with `--headless --path client --script res://tests/import_field.gd -- <local-source>` twice. Both runs verified the grid, 18 model surfaces and 101 field images. Independently checked the mesh and texture digest. The analysis helper initially used a stale file handle and table size. Corrected that before comparing the outputs.
+- [M1](worklog/M1.md) covers client/core/city.gd, state, slot, client/game/promenade.gd, panel, main, Kotlin summaries, tests and checkpoint upgrades. Initial host contract failed until city.gd was added. Local visual checks caught runway trees and cropped exits. Revised the apron, terminal, aircraft and camera framing.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Android` passed manifest validation, 60 host tests, 321 native checks, synthetic Windows client and export smokes, all three builds, APK v2 signature, ABI, permissions, plugin and asset checks. The existing Godot EditorSettings shutdown diagnostic remains. `build/Zipangu.console.exe --quit-after 200 -- --smoke --field-smoke --town-smoke` passed against the private caches. The short 60-frame garden sample was 16.666 ms median and 16.722 ms p95. No sustained profiling. See local work/v8-city-build.log and work/v8-city-field.log.
+- ADB listed no device. Linux execution, Bazzite, physical controllers, Android and Thor verification remain blocked. All top-level milestones remain planned. Local copies matched these SHA-256 values.
+
+| Debug build at 4649a2c | SHA-256 |
+| --- | --- |
+| Zipangu.exe | 70FF80704A83205ED73903C7120108ABBAA51B0E69E7E8DF5C817B7537493E59 |
+| Zipangu.x86_64 | 9F0673F17AD1193893B131E7DA57D7D9AE7FB78D679AA7F8B3C5C4B1EA729740 |
+| zipangu-debug.apk | DA35782218EBAA0AA0F2762D8B08E876A2F71204B330D587B7EC732CBBE703A1 |
+
+Next verify one New Bark building placement and model. Continue the party and battle foundation before enabling hospital, stadium or regional travel services.
