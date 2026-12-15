@@ -40,3 +40,6 @@ Dyanari is an authored unique NPC with persistent state, integrated into the bou
 
 ## V6 Academy authority
 Read `docs/14_ACADEMY_AND_BONDS.md`, `data/academy.json`, `data/social.json`. These supersede conflicting earlier starting location, first rival meeting, field traversal and badge progression rules. Aetheris is the sole initial map and a non-gym hub; any of ten first destinations, plus academy starter and all ten regional starters. Each new badge queues a mandatory lesson before the next badge; no deadline, no travel lock. Keep all ten seals, endings, Eclipse captures, Mew, customisation, weather and prior systems. Implement the native client prototype and measure save integrity, UI and performance; host reference tests are not client or device evidence.
+
+## Persistent AI trainer amendment (doc 29)
+Read `docs/29_PERSISTENT_AI_TRAINERS.md` and `data/persistent_trainers.json`. Replace disposable trainer templates for persistent individuals with actual owned rosters, individual goals, independent levels/talents/badges/classes and schedules, voluntary atomic trades and real roster battles. No recycling persistent identities or scaling ordinary NPCs to player level; authored gym/story rules unchanged. Keep one offline clock and bounded simulation tiers.
