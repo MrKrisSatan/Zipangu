@@ -22,3 +22,6 @@ Read doc 27 and the talent manifest/graph generator. Follow additive talent acce
 
 ## Trainer progression amendment
 Read doc 28 and the trainer progression manifest before implementing trainer XP or career mastery. Add small level-up/milestone preview to the existing talent slice; do not displace capture, storage, lab departure or importer work. Run existing host tests including `test_trainer_progression_design.py`. Full reward content, mastery and legacy remain planned until runtime acceptance.
+
+## Persistent AI trainers amendment
+Read doc 29 and persistent trainer manifest; follow additive backlog. Begin with two persistent trainer fixtures after existing capture/storage/transport dependencies, then shared scheduler, actual-roster battles/trades and population. Run existing tests including `test_persistent_trainers_design.py`. No reset of existing progress or evidence; host design checks are not native acceptance.
