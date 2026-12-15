@@ -57,3 +57,6 @@ See [doc 23](docs/23_CHARIZARD_TRANSPORT.md): lab-first departure to any region,
 
 ### Themed original-region gyms (planned)
 [Doc 24](docs/24_THEMED_GYMS.md) defines 32 cross-type themed gym challenges including Kitchen Stadium, with a shared rental/rules system and optional rematches. All 80 badges and mandatory classes remain; the other 48 gyms retain their established identities.
+
+### Regional stories, faction careers and dynamic markets (planned)
+[Doc 25](docs/25_CAMPAIGN_AND_FACTIONS.md) expands the ten campaigns and academy, with opposed faction allegiance, reputation and optional quest branches. [Doc 26](docs/26_DYNAMIC_TOWN_ECONOMY.md) specifies dynamic town-by-town buy/sell prices, NPC demand, shipments and trading opportunities. Existing seals, endings, badges and lessons remain.
