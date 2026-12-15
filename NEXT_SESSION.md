@@ -10,3 +10,6 @@ Read `docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md` and the new v8 acceptance fields
 
 ## Charizard transport amendment
 Read doc 23 and `data/charizard_transport.json` before onboarding/travel work. M1 now includes professor-led lab departure for two regions, free Pokégear return and resume after the first required lesson. Preserve existing gym routes and starter claims. Run `python -m unittest discover -s tests` including `test_charizard_transport_design.py`. No reset of existing importer, Field Lab or device tasks.
+
+## Themed gym amendment
+Read doc 24 and `data/themed_gyms.json` before gym/battle authoring. Preserve existing two-region slice and device/import tasks; implement shared challenge contracts in the appropriate milestones, then all 32 original-region venues in M7. Run `python -m unittest discover -s tests` including `test_themed_gyms_design.py`. No restart or scope change to the other 48 gyms.
