@@ -389,3 +389,6 @@ Use docs 25–26 and their manifests as authoritative expansion of the existing 
 
 ## Latest v8 talent direction
 Implement the Trainer Constellation according to doc 27, `data/trainer_talent_tree.json` and the deterministic graph generator. 16 interconnected sectors, 64 clusters, 689 total nodes, 190 possible points, classless hybrid builds, safe respec and explicit effect caps. Preserve prior identity trade-offs and all campaign/faction/market/competitive rules; separate friendship, affection and NPC bonds. Continue current milestones rather than reinitialising the client.
+
+## Latest v8 trainer progression direction
+Apply doc 28 and `data/trainer_progression.json` to the Constellation implementation. Trainer XP thresholds, level rewards, 16 career mastery tracks, assessments and optional cosmetic legacy are separate from Pokémon, faction, badge and academy progress. Preserve 689 nodes and 190 points; follow updated backlog. No restart.
