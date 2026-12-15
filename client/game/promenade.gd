@@ -16,7 +16,7 @@ func show_state(d: Dictionary) -> void:
 		place = d.district
 		exits = City.gates(place)
 		model = {}
-		face = 5
+		face = State.Journey.FACES[d.journey.facing] if City.LABS.has(place) and d.has("journey") else 5
 	super.show_state(d)
 	if not City.walkable(place,Vector2i(follower)):
 		for dir in [Vector2.RIGHT,Vector2.LEFT,Vector2.DOWN,Vector2.UP]:
@@ -242,23 +242,27 @@ func _draw() -> void:
 	if size.x >= 280:
 		origin.x = (size.x-272)/2
 	origin = origin.round()
-	sky(size)
-	rect(origin,272,176,"695772")
-	rect(origin,272,171,"aa876e")
-	for y in 11:
-		for x in 17:
-			var spot := Vector2i(x,y)
-			var p := origin+Vector2(spot)*CELL
-			paving(p,x,y)
-			if x in [0,16] or y in [0,10]:
-				if exits.has(spot):
-					for i in 3:
-						rect(p+Vector2(0,i*5),16,4,"f6e6ba")
-				else:
-					rect(p,16,15,"397365" if place != "hall" else "603c51")
-					rect(p,16,10,"579568" if place != "hall" else "9f6957")
-					rect(p,16,2,"afd774" if place != "hall" else "e8b671")
-					rect(p+Vector2(2,3),4,2,"86be70" if place != "hall" else "bd8267")
+	var regional := City.LABS.has(place)
+	if regional:
+		lab_ground(origin,size)
+	else:
+		sky(size)
+		rect(origin,272,176,"695772")
+		rect(origin,272,171,"aa876e")
+		for y in 11:
+			for x in 17:
+				var spot := Vector2i(x,y)
+				var p := origin+Vector2(spot)*CELL
+				paving(p,x,y)
+				if x in [0,16] or y in [0,10]:
+					if exits.has(spot):
+						for i in 3:
+							rect(p+Vector2(0,i*5),16,4,"f6e6ba")
+					else:
+						rect(p,16,15,"397365" if place != "hall" else "603c51")
+						rect(p,16,10,"579568" if place != "hall" else "9f6957")
+						rect(p,16,2,"afd774" if place != "hall" else "e8b671")
+						rect(p+Vector2(2,3),4,2,"86be70" if place != "hall" else "bd8267")
 	if place == "park":
 		for x in [76,188]:
 			for y in [9,151]:
@@ -282,14 +286,18 @@ func _draw() -> void:
 	for spot in exits:
 		marker(origin+Vector2(spot)*CELL,exits[spot].port)
 	for row in 11:
-		if row == 3:
+		if regional:
+			lab_row(origin,row)
+		elif row == 3:
 			landmark(origin+Vector2(12,3)*CELL)
 		if row == 4 and place == "airport":
 			shuttle(origin+Vector2(32,28))
 		if row == 4 and place == "park":
 			fountain(origin+Vector2(136,70))
+			professor(origin+Vector2(7,4)*CELL)
+			atlas(origin+Vector2(9,4)*CELL)
 		for spot in [Vector2i(2,3),Vector2i(3,8),Vector2i(14,8)]:
-			if row == spot.y:
+			if not regional and row == spot.y:
 				var p := origin+Vector2(spot)*CELL
 				if place == "airport":
 					if row == 8:
@@ -307,11 +315,261 @@ func _draw() -> void:
 			if not art.is_empty():
 				actor(origin+player,bank,face,true)
 			else:
-				var a := origin+player
-				draw_ellipse_shadow(a+Vector2(8,13),8)
-				rect(a+Vector2(3,1),10,12,"233457")
-				rect(a+Vector2(2,-7),12,10,"f4bb8f")
-				rect(a+Vector2(1,-10),14,6,"c94151")
-				rect(a+Vector2(4,-2),2,2,"342e43")
-				rect(a+Vector2(10,-2),2,2,"342e43")
-				rect(a+Vector2(7,4),2,5,"ffbd54")
+				fallback_player(origin+player)
+
+# Extend the shore or woodland past the navigable perimeter.
+func lab_ground(origin: Vector2, size: Vector2) -> void:
+	var coast := place == "kanto"
+	rect(Vector2.ZERO,ceili(size.x),ceili(size.y),"319fc3" if coast else "306d64")
+	for y in range(floori(-origin.y/15),ceili((size.y-origin.y)/15)+1):
+		for x in range(floori(-origin.x/16),ceili((size.x-origin.x)/16)):
+			var p := origin+Vector2(x,y)*CELL
+			var kind := City.lab_tile(place,x,y)
+			if kind != "":
+				lab_cell(p,x,y,kind)
+			elif not coast and x in [5,6] and y >= 11:
+				lab_cell(p,x,y,"~")
+			elif coast and y >= (7 if x < 0 else 10):
+				lab_cell(p,x,y,"~")
+			else:
+				woodland(p)
+
+func woodland(p: Vector2) -> void:
+	if art.has("tree01gs"):
+		tree(p,false)
+		return
+	rect(p+Vector2(5,2),6,11,"684541")
+	draw_ellipse_shadow(p+Vector2(8,11),9)
+	for i in 3:
+		var r := 11-i*2
+		var mid := p+Vector2(8,-i*6)
+		draw_circle(mid,r,Color("26514e"))
+		draw_circle(mid-Vector2(0,1),r-1,Color(["408557","4d9d5a","79be68"][i]))
+		rect(mid-Vector2(4,4),5,2,"bce57a")
+		rect(mid-Vector2(6,2),3,2,"bce57a")
+
+func lab_cell(p: Vector2, x: int, y: int, kind: String) -> void:
+	var coastal := place == "kanto"
+	var src := Rect2((x&1)*16,(y&1)*16,16,16)
+	if kind == "~":
+		if art.has("pond_on"):
+			blit("pond_on",p,src,CELL)
+		else:
+			rect(p,16,15,"48bdce" if coastal else "3899c5")
+		var motion := roundf(3*sin(elapsed*2+x+y))
+		if posmod(x*5+y*7,3) == 0:
+			rect(p+Vector2(5+motion,6+posmod(x*3+y*5,7)),6,1,"adf5f5")
+		var shore := City.lab_tile(place,x,y-1) not in ["~","|",""]
+		if shore or (x < 0 and y == 7) or (x > 16 and y == 10):
+			rect(p,16,5,"966645")
+			rect(p,16,2,"559450")
+			rect(p+Vector2(3,2),2,2,"dba968")
+			rect(p+Vector2(0,5),16,1,"d9ffed")
+		if not coastal:
+			rect(p+Vector2(0 if x==5 else 14,0),2,15,"2e7071")
+		return
+	if kind == "|":
+		rect(p,16,15,"714444")
+		for i in (5 if coastal else 4):
+			var pos := p+Vector2(1,i*3) if coastal else p+Vector2(i*4,1)
+			rect(pos,14 if coastal else 3,2 if coastal else 13,"ebb172" if i%2 else "d89862")
+		for i in [0,12]:
+			var post := p+Vector2(i,5) if coastal else p+Vector2(6,i-3)
+			rect(post,4,6,"683f3b")
+			rect(post+Vector2(0,-1),4,3,"ffe28b")
+		return
+	if art.has("grass02"):
+		blit("grass02",p,Rect2(0,0,16,16),CELL,Color("faffdf") if coastal else Color.WHITE)
+		if kind == "=":
+			blit("road01",p,src,CELL)
+			for dir in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+				if City.lab_tile(place,x+dir.x,y+dir.y) in ["=","|","#"]:
+					continue
+				draw_set_transform(p+Vector2(8,8),Vector2.LEFT.angle_to(Vector2(dir)))
+				blit("road01_r",Vector2(-8,-8),Rect2(2,0,11,16),Vector2(5,16))
+				draw_set_transform(Vector2.ZERO,0)
+		elif kind == "f":
+			stamp("flower01" if coastal else "flower02",p)
+		elif (x*7+y*3)%4 == 2:
+			stamp("grass01_a",p)
+	else:
+		var path := kind == "="
+		rect(p,16,15,"f3d292" if path else ("99d572" if coastal else "71c794"))
+		for i in 3:
+			var a := p+Vector2((x*3+y*11+i*5)%13,(y*7+x+i*4)%12)
+			rect(a,2,1,"daa97e" if path else "55af78")
+			if kind == "f":
+				rect(a-Vector2(1,2),4,3,"fffbd6")
+				rect(a-Vector2(0,1),2,2,"f77d47")
+
+func lab_row(origin: Vector2, row: int) -> void:
+	for x in 17:
+		var p := origin+Vector2(x,row)*CELL
+		match City.lab_tile(place,x,row):
+			"T":
+				woodland(p)
+			"s":
+				draw_ellipse_shadow(p+Vector2(8,12),7)
+				rect(p+Vector2(6,4),4,9,"694344")
+				rect(p-Vector2(0,3),16,12,"784239")
+				rect(p+Vector2(1,-2),14,9,"fff2c2")
+				for i in 2:
+					rect(p+Vector2(3,1+i*3),10-i*3,1,"8c5a3a")
+			"P":
+				professor(p)
+			"v":
+				if art.has("girl1.5"):
+					actor(p,"girl1",5,false)
+				else:
+					researcher(p,"b85945","ec7868")
+	if row == 3:
+		laboratory(origin+Vector2(10,1)*CELL)
+
+func researcher(p: Vector2, hair: String, coat: String) -> void:
+	var a := p-Vector2(0,11)
+	var ink := "393653"
+	draw_ellipse_shadow(p+Vector2(8,11),8)
+	rect(a+Vector2(2,12),12,9,ink)
+	rect(a+Vector2(3,13),10,7,coat)
+	rect(a+Vector2(6,13),4,8,"4c627c")
+	rect(a+Vector2(7,14),2,3,"ef7054")
+	for x in [1,11]:
+		rect(a+Vector2(x,14),4,5,ink)
+		rect(a+Vector2(x+1,14),2,4,coat)
+		rect(a+Vector2(x+1,18),2,2,"fac384")
+	for x in [3,9]:
+		rect(a+Vector2(x,21),4,3,ink)
+		rect(a+Vector2(x,21),3,1,"975c4a")
+	rect(a+Vector2(2,1),12,12,ink)
+	rect(a+Vector2(1,3),14,8,ink)
+	rect(a+Vector2(3,5),10,7,"ffca88")
+	rect(a+Vector2(2,7),12,3,"ffda9a")
+	rect(a+Vector2(3,0),10,5,ink)
+	rect(a+Vector2(2,2),12,4,hair)
+	rect(a+Vector2(4,1),7,2,hair)
+	rect(a+Vector2(5,5),2,2,hair)
+	rect(a+Vector2(7,11),2,1,"b7664d")
+	for x in [4,10]:
+		rect(a+Vector2(x,7),2,3,ink)
+
+func professor(p: Vector2) -> void:
+	var hair: String = {"park":"6a4350","johto":"5c423c","kanto":"dad6ba"}[place]
+	researcher(p,hair,"f8ffff")
+	if place != "kanto":
+		rect(p+Vector2(3,-4),10,1,"483552")
+		for x in [3,9]:
+			rect(p+Vector2(x,-4),4,4,"4d4652")
+			rect(p+Vector2(x+1,-3),2,2,"aff3ef")
+			rect(p+Vector2(x+2,-3),1,2,"333452")
+	else:
+		for x in [2,11]:
+			rect(p+Vector2(x,-10),3,3,hair)
+		for x in [4,9]:
+			rect(p+Vector2(x,-5),3,1,"725653")
+			rect(p+Vector2(x,-4),2,3,"323349")
+		rect(p+Vector2(7,0),3,1,"9f5648")
+	var q := p+Vector2(8,-17+roundf(sin(elapsed*3)))
+	for i in 5:
+		rect(q+Vector2(i-4,i),9-i*2,1,"643c44")
+	for i in 3:
+		rect(q+Vector2(i-2,i+1),5-i*2,1,"ffdb54")
+
+func atlas(p: Vector2) -> void:
+	var frame := "partner_charizard."+str(2+int(elapsed*3)%2)
+	draw_ellipse_shadow(p+Vector2(8,11),12)
+	if art.has(frame):
+		stamp(frame,p-Vector2(8,16))
+		return
+	# Flight marker for installations without the matching local graphics.
+	for side in [-1,1]:
+		for i in 4:
+			rect(p+Vector2(6+side*(6+i*2),-i*3),5,7,"684640")
+			rect(p+Vector2(7+side*(6+i*2),1-i*3),3,5,"ffcd59")
+	draw_circle(p+Vector2(8,1),9,Color("553748"))
+	draw_circle(p+Vector2(8,1),8,Color("ee7049"))
+	for i in 4:
+		rect(p+Vector2(7-i,i-4),3+2*i,2,"fff3c1")
+	rect(p+Vector2(7,0),3,7,"fff3c1")
+
+func laboratory(a: Vector2) -> void:
+	var coast := place == "kanto"
+	var ink := "4a4054"
+	var trim := "ac4c45" if coast else "335580"
+	var tile_base := "e3714d" if coast else "4281ad"
+	var shine := "ffb267" if coast else "6dc1d9"
+	rect(a+Vector2(0,35),80,10,"497861")
+	rect(a+Vector2(1,13),78,31,ink)
+	rect(a+Vector2(2,14),76,28,"fff0cb")
+	rect(a+Vector2(2,37),76,5,"c38f77")
+	rect(a+Vector2(2,22),76,3,"e0ad7d")
+	for x in [5,17,52,64]:
+		var b := a+Vector2(x,26)
+		rect(b,11,11,ink)
+		rect(b+Vector2(1,1),9,9,"6ab7d3")
+		rect(b+Vector2(1,1),9,3,"3b718e")
+		rect(b+Vector2(1,5),9,1,"f5feda")
+		rect(b+Vector2(5,1),1,9,"f5feda")
+		rect(b+Vector2(-1,11),13,2,trim)
+		rect(b+Vector2(1,12),10,1,shine)
+	if art.has("wk_door1"):
+		blit("wk_door1",a+Vector2(32,24),Rect2(0,0,16,31),Vector2(16,20))
+	else:
+		rect(a+Vector2(32,24),16,20,ink)
+		rect(a+Vector2(34,27),12,17,"995a4b")
+		rect(a+Vector2(35,28),10,6,"74cadd")
+		rect(a+Vector2(42,36),2,2,"ffecae")
+	rect(a+Vector2(30,43),20,2,"ebe5dd")
+	for i in 6:
+		var inset := 7-2*i
+		var b := a+Vector2(inset,i*4-1)
+		var length := 80-inset*2
+		rect(b,length,5,ink)
+		rect(b+Vector2(1,0),length-2,4,trim)
+		rect(b+Vector2(1,0),length-2,3,tile_base)
+		rect(b+Vector2(2,0),length-4,1,shine)
+		for j in range(6,length-4,7):
+			rect(b+Vector2(j,1),1,2,trim)
+	rect(a+Vector2(6,-3),68,3,ink)
+	rect(a+Vector2(7,-2),66,2,tile_base)
+	if coast:
+		# Glazed roof panels and a weather mast.
+		for x in [8,54]:
+			var b := a+Vector2(x,4)
+			rect(b,18,11,ink)
+			for i in 3:
+				rect(b+Vector2(1+5*i,1),5,9,"316893")
+				rect(b+Vector2(1+5*i,2),4,7,"76cddc")
+				rect(b+Vector2(1+5*i,3+i),4,2,"e7fff2")
+		rect(a+Vector2(62,-17),2,16,ink)
+		for i in 3:
+			rect(a+Vector2(59-i*2,-14+i*4),8+i*4,1,ink)
+		rect(a+Vector2(61,-18),4,3,"ffb844" if int(elapsed*2)%2 else "e55541")
+	else:
+		# Twin vents and a rooftop wind turbine.
+		for x in [6,11]:
+			rect(a+Vector2(x,-9),5,13,ink)
+			rect(a+Vector2(x+1,-8),3,11,"efe6ca")
+			rect(a+Vector2(x,-8),4,2,"b7835c")
+		var hub := a+Vector2(65,-6)
+		rect(hub+Vector2(-2,0),5,17,ink)
+		rect(hub+Vector2(-1,0),2,16,"fcecca")
+		for i in 3:
+			var axis := Vector2.UP.rotated(elapsed*1.4+TAU*i/3)
+			draw_line(hub,hub+axis*14,Color(ink),4)
+			draw_line(hub,hub+axis*13,Color("fff7d7"),2)
+		draw_circle(hub,3,Color("f27f4e"))
+	for i in 13:
+		var b := a+Vector2(39-i,3+i)
+		rect(b,3+i*2,2,ink)
+		rect(b+Vector2(1,0),1+i*2,1,"fff7db")
+	rect(a+Vector2(26,17),29,9,ink)
+	rect(a+Vector2(27,18),27,6,"fff1cc")
+	for i in 3:
+		rect(a+Vector2(30+i*8,19),5,4,"48718a")
+	var centre := a+Vector2(40,13)
+	draw_circle(centre,7,Color(ink))
+	draw_circle(centre,6,Color("fff7db"))
+	rect(centre-Vector2(5,4),11,4,"dd5352")
+	rect(centre-Vector2(6,0),13,1,ink)
+	draw_circle(centre,3,Color(ink))
+	draw_circle(centre,2,Color("fffdfa"))

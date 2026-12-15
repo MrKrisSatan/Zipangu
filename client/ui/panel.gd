@@ -231,12 +231,16 @@ func draw_gear() -> void:
 		button("back","Return to Aetheris",24,y+185,290,true)
 		return
 	label(Vector2(pad,y+36),"Pokégear",26)
-	label(Vector2(pad,y+57),"AETHERIS    /    SURVEY  01",13,MINT)
+	label(Vector2(pad,y+57),view.location.to_upper()+"    /    FIELD LAB",13,MINT)
 	button("back","Back",w-100,y+12,84,true)
 	var bw := (w-44)/3
 	for i in 9:
 		button(State.TABS[i],State.TABS[i],pad+(i%3)*(bw+6),y+74+int(i/3.0)*54,bw,view.tab==i)
-	button("Settings","Settings",pad,y+236,w-32,view.tab==9)
+	if d.has("journey"):
+		button("Settings","Settings",pad,y+236,(w-38)/2,view.tab==9)
+		button("flight","Flight",w/2+3,y+236,(w-38)/2)
+	else:
+		button("Settings","Settings",pad,y+236,w-32,view.tab==9)
 	if wide:
 		column = w
 		draw_set_transform(offset+Vector2(column*scale_ui,0),0,Vector2.ONE*scale_ui)
@@ -249,6 +253,30 @@ func draw_gear() -> void:
 		button("physical" if native and mode == "Single" else "swap","Dual display" if native and mode == "Single" else "Swap",w/2+3,y+342,(w-66)/2)
 		button("rebind","Controls",30,y+403,(w-66)/2)
 		button("picker" if native else "pause","Import HG" if native else "Close gear",w/2+3,y+403,(w-66)/2)
+	elif title == "Bag" and d.has("journey"):
+		label(Vector2(32,y+354),"Potions  ×%d     ·     Poké Balls  ×%d" % [d.party.potions,d.journey.market.balls],16,MINT)
+		label(Vector2(32,y+382),"Sky pin  ×%d     ·     ₽%d" % [int(d.reward),d.profile.funds],16)
+		if d.district == "kanto":
+			button("market","Visit Harbour Market",30,y+406,w-60,true)
+		else:
+			label(Vector2(32,y+436),"Visit the market in Pallet Town.",15)
+	elif title == "Quests" and d.has("journey"):
+		label(Vector2(32,y+354),view.training,16,MINT)
+		label(Vector2(32,y+381),"Regional labs   ·   %d / 2" % d.journey.visits.size(),15)
+		button("training","Trainer progress",30,y+406,w-60,true)
+	elif title == "Contacts" and d.has("journey"):
+		label(Vector2(32,y+354),"Professor Aster   ·   Atlas",17,MINT)
+		label(Vector2(32,y+381),"Sora   ·   Survey Garden",15)
+		button("flight","Call Atlas   ·   Free flight",30,y+406,w-60,true)
+	elif title == "Party" and d.has("journey"):
+		var partner: Dictionary = d.party
+		label(Vector2(104,y+325),"Licensed   ·   Practical "+partner.practical,14,MINT)
+		label(Vector2(32,y+351),view.team,15,MILK,w-66)
+		var origin := "PC" if "academy" in d.journey.roster.pc else "Team"
+		var moves: Array = State.Trial.SETS[partner.starter]
+		label(Vector2(32,y+373),"%s    ·    %s    ·    %d HP" % [origin,partner.starter.capitalize(),partner.hp],14,GOLD)
+		label(Vector2(32,y+395),"%s %d PP    ·    %s %d PP" % [State.Trial.MOVES[moves[0]][0],partner.pp[0],State.Trial.MOVES[moves[1]][0],partner.pp[1]],14)
+		button("storage","Manage team and PC",30,y+408,w-60,true)
 	elif title == "Party" and d.has("party"):
 		var partner: Dictionary = d.party
 		label(Vector2(32,y+354),"%s    Lv. 5    HP %d / %d" % [partner.starter.capitalize(),partner.hp,State.Trial.STATS[partner.starter][0]],16,MINT)
@@ -260,8 +288,14 @@ func draw_gear() -> void:
 	elif title == "Trainer" and d.has("profile"):
 		var person: Dictionary = d.profile
 		label(Vector2(32,y+355),"%s   ·   %s" % [person.name, person.gender],16,MILK,w-68)
-		label(Vector2(32,y+383),"%s   /   ₽%d" % [State.OUTFITS[person.outfit],person.funds],17,MINT)
-		button("change","Change outfit   ·   %d owned" % State.clothes(d).size(),30,y+404,w-60)
+		label(Vector2(32,y+383),"%s   ·   %s" % [State.OUTFITS[person.outfit],view.headwear],16,MILK,w-68)
+		label(Vector2(w-129,y+326),"₽%d" % person.funds,16,MINT,95,HORIZONTAL_ALIGNMENT_RIGHT)
+		if d.has("journey"):
+			label(Vector2(32,y+406),view.training,14,GOLD)
+			button("change","Change outfit",28,y+419,(w-62)/2)
+			button("training","Progress",w/2+3,y+419,(w-62)/2)
+		else:
+			button("change","Change outfit   ·   %d owned" % State.clothes(d).size(),30,y+404,w-60)
 	elif title == "Academy" and d.has("profile"):
 		if not d.has("identity"):
 			label(Vector2(32,y+363),"House and background unassigned",16)
@@ -301,11 +335,19 @@ func draw_gear() -> void:
 					draw_rect(Rect2(origin+Vector2(x,z)*step,Vector2.ONE*(step-1)),colour)
 	else:
 		var found := int(d.found&1)+int((d.found>>1)&1)+int((d.found>>2)&1)
+		var dex := "Your Pokédex arrives with your partner."
+		if d.has("party"):
+			dex = "Owned   ·   "+d.party.starter.capitalize()
+			if d.has("journey"):
+				for species in d.journey.roster.claims.values():
+					dex += "\nOwned   ·   "+species.capitalize()
+			if d.party.practical != "pending":
+				dex += "\nSeen   ·   Eclipse Cleffa"
 		var details := [
 			"Enrol at Academy, then visit Founders’ Hall for your first partner.",
 			"Sky pin   ×   %d\nPotions   ×   %d" % [int(d.reward),d.get("party",{}).get("potions",0)], "",
 			"Now    %s\nIn 24 steps    %s\nIn 48 steps    %s" % [State.weather(d.steps),State.weather(d.steps+24),State.weather(d.steps+48)],
-			("Owned   ·   "+d.party.starter.capitalize()+("\nSeen   ·   Eclipse Cleffa" if d.party.practical != "pending" else "")) if d.has("party") else "Your Pokédex arrives with your partner.",
+			dex,
 			"Field practice   /   Wind survey\n%s" % view.task,
 			"Sora   /   Garden path\n%s" % ("Survey partner" if d.met else "Introduce yourself"),
 			"Wind readings    %d / 3\n%s" % [found,view.task],

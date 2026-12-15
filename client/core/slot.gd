@@ -21,12 +21,17 @@ func decode(file: String) -> Dictionary:
 	var enrolled: bool = e.get("schema_version") == 2 and e.get("content_revision") == "field-2"
 	var city: bool = e.get("schema_version") == 3 and e.get("content_revision") == "field-3"
 	var party: bool = e.get("schema_version") == 4 and e.get("content_revision") == "field-4"
-	if not (legacy or enrolled or city or party) or e.get("slot_id") != "lab" or e.get("source_fingerprints") != []:
+	var journey: bool = e.get("schema_version") == 5 and e.get("content_revision") == "field-5"
+	if not (legacy or enrolled or city or party or journey) or e.get("slot_id") != "lab" or e.get("source_fingerprints") != []:
 		locked = true
 		return {}
 	if not e.get("payload") is Dictionary or not State.valid(e.payload):
 		return {}
-	if party != e.payload.has("party") or (city or party) != e.payload.has("district"):
+	if journey != e.payload.has("journey"):
+		return {}
+	if e.has("flight") and (not (party or journey) or not intent_valid(e.payload,e.flight)):
+		return {}
+	if (party or journey) != e.payload.has("party") or (city or party or journey) != e.payload.has("district"):
 		return {}
 	if (legacy or enrolled) and enrolled != e.payload.has("identity"):
 		return {}
@@ -34,7 +39,9 @@ func decode(file: String) -> Dictionary:
 		return {}
 	if e.payload.has("profile"):
 		e.payload.profile.funds = int(e.payload.profile.funds)
-	if party:
+	if journey:
+		State.Journey.normalise(e.payload.journey)
+	if party or journey:
 		State.Trial.normalise(e.payload.party)
 	e.schema_version = int(e.schema_version)
 	e.generation = int(e.generation)
@@ -46,6 +53,7 @@ func decode(file: String) -> Dictionary:
 
 func read() -> Dictionary:
 	var best := {}
+	var interrupted := false
 	for i in 2:
 		var file := path + "." + str(i)
 		if not FileAccess.file_exists(file):
@@ -56,20 +64,49 @@ func read() -> Dictionary:
 		elif e.generation > generation:
 			generation = e.generation
 			best = e.payload
+			interrupted = e.has("flight")
+	if interrupted:
+		warning = "Flight interrupted. Restored your departure point."
 	if locked or (best.is_empty() and warning != ""):
 		locked = true
 		warning = "Save unavailable. Files preserved. Writes locked."
 	return best
 
+# The first durable write records intent at the safe origin. On interruption
+# read() returns only that origin. Only the next completed write grants arrival.
+func intent_valid(d: Dictionary, flight: Variant) -> bool:
+	if not State.Journey.licensed(d) or not flight is Dictionary or flight.size() != 4:
+		return false
+	var dest = flight.get("destination")
+	if not dest is String or not flight.get("id") is String or flight.id.is_empty() or flight.id.length() > 128:
+		return false
+	if flight.get("origin") != d.district or d.district == "hall" or dest == d.district:
+		return false
+	if not d.has("journey") and d.district != "park":
+		return false
+	if dest == "park":
+		return d.district in State.Journey.LABS and flight.get("action") == "land/park"
+	return dest in State.Journey.LABS and (flight.get("action") == "land/"+dest or (
+		flight.get("action") == "resume/"+dest and d.get("journey",{}).get("visits",{}).has(dest)))
+
+func prepare(d: Dictionary, id: String, dest: String, action: String) -> bool:
+	var intent := {"origin":d.district,"destination":dest,"id":id,"action":action}
+	return intent_valid(d,intent) and write_generation(d,intent)
+
 func save(d: Dictionary) -> bool:
+	return write_generation(d,{})
+
+func write_generation(d: Dictionary, intent: Dictionary) -> bool:
 	if locked or not State.valid(d):
 		return false
 	# The first crossing upgrades either garden schema. Keep the previous generation.
 	var version := 3 if d.has("district") else (2 if d.has("identity") else 1)
 	if d.has("party"):
-		version = 4
+		version = 5 if d.has("journey") else 4
 	var e := {"schema_version":version,"content_revision":"field-"+str(version),"slot_id":"lab",
 		"source_fingerprints":[],"generation":generation+1,"payload":d}
+	if not intent.is_empty():
+		e.flight = intent
 	e.checksum = JSON.stringify(e).sha256_text()
 	var dest := path + "." + str((generation+1)%2)
 	var temp := dest + ".tmp"

@@ -24,6 +24,11 @@ Get-Content work/roster.log
 Invoke-LabGodot 'headwear' @('--headless','--path','client','--script','res://tests/test_headwear.gd')
 if(!(Select-String -Path work/headwear.log -Pattern 'Headwear checks: \d+, failures: 0')){throw 'Missing headwear result'}
 Get-Content work/headwear.log
+foreach($suite in @('training','market')){
+    Invoke-LabGodot $suite @('--headless','--path','client','--script',"res://tests/test_$suite.gd")
+    if(!(Select-String -Path "work/$suite.log" -Pattern "$suite checks: \d+, failures: 0")){throw "Missing $suite result"}
+    Get-Content "work/$suite.log"
+}
 if($TestsOnly){return}
 Invoke-LabGodot 'smoke' @('--path','client','--quit-after','180','--','--smoke')
 if(!(Select-String -Path work/smoke.log -SimpleMatch 'WINDOW SMOKE true desktop=true')){throw 'Desktop smoke failed'}

@@ -39,6 +39,7 @@ func _ready() -> void:
 			state.data = prior
 		info = slot.warning
 		state.persist = slot.save
+		state.prepare = slot.prepare
 		mode = input.prefs.get_value("display","mode",0 if OS.get_name()=="Android" else 1)
 		swapped = input.prefs.get_value("display","swap",false)
 	else:
@@ -602,6 +603,57 @@ func smoke() -> void:
 		dispatch("down","keyboard",state.revision)
 	dispatch("confirm","controller",state.revision)
 	passed = verify_smoke(345,state.data.district == "medical" and state.data.get("party",{}).get("hp") == State.Trial.STATS.pikachu[0]) and passed
+	# Return via the stadium, equip the survey hat and board Atlas from the park.
+	for action in ["back","Trainer","change","back"]:
+		dispatch(action,"controller",state.revision)
+	passed = verify_smoke(350,state.snapshot().headwear == "Survey hat") and passed
+	for i in 20:
+		if state.data.district == "battle" and state.data.y == 6:
+			break
+		dispatch("up","keyboard",state.revision)
+	for i in 10:
+		dispatch("right","controller",state.revision)
+	passed = verify_smoke(351,state.data.district == "park" and state.data.x == 1) and passed
+	dispatch("confirm","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(352,state.context == "flights" and gear.targets.has("route/kanto")) and passed
+	if gear.targets.has("route/kanto"):
+		for phase in ["down","up"]:
+			gear.pointer(9,gear.offset+gear.targets["route/kanto"].get_center()*gear.scale_ui,phase,"touch")
+	for action in ["confirm","back"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(353,state.data.district == "kanto" and state.context == "field" and gear.targets.has("flight")) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-pallet.png")
+	for action in ["confirm","right","confirm","confirm"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(354,state.context == "computer" and gear.targets.has("withdraw/academy")) and passed
+	for action in ["withdraw/academy","back","down","Contacts","confirm","route/johto","land/johto","back"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(355,state.data.district == "johto" and state.context == "field") and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-elm.png")
+	for action in ["flight","route/park","land/park","flight","route/kanto","resume/kanto"]:
+		dispatch(action,"controller",state.revision)
+	passed = verify_smoke(356,state.data.district == "kanto" and state.data.y == 5 and state.snapshot().team == "Charmander, Pikachu") and passed
+	for action in ["Bag","confirm","buy","lot/1/0"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(357,state.context == "market" and gear.targets.has("trade/1/0")) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-market.png")
+	for action in ["confirm","back","Quests","confirm","talents","confirm","preview","confirm","preview","confirm"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(358,state.context == "training" and state.data.profile.funds == 2780 and state.data.journey.training.nodes.size() == 2) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-talents.png")
+	for action in ["back","picnic","share","back","back"]:
+		dispatch(action,"controller",state.revision)
+	passed = verify_smoke(359,state.context == "field" and state.data.journey.training.friendship_bp > 200000) and passed
 	print("WINDOW SMOKE ", passed, " desktop=",desktop != null)
 	get_tree().quit(0 if passed else 1)
 

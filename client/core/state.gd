@@ -3,6 +3,9 @@ extends RefCounted
 const TABS := ["Party","Bag","Map","Weather","Dex","Academy","Contacts","Quests","Trainer","Settings"]
 const GENDERS := ["Boy", "Girl", "Non-binary", "Prefer not to say"]
 const OUTFITS := {"academy_uniform":"School uniform", "survey_jacket":"Survey jacket", "raincoat":"Storm coat"}
+const HATS := {"academy_uniform":"Academy cap","survey_jacket":"Survey hat","raincoat":"Storm hood"}
+const Journey = preload("res://core/journey.gd")
+var prepare := Callable()
 const SHOP := Vector2i(8,3)
 const PRICE := 2400
 const Identity = preload("res://core/identity.gd")
@@ -58,7 +61,7 @@ func command(action: String, source: String) -> Command:
 	c.id = session + "-" + str(nonce)
 	c.action = action
 	if action == "confirm" and not practice.is_empty():
-		c.action = Trial.options(practice)[practice.cursor].id
+		c.action = menu_view().options[practice.cursor].id
 	c.source = source
 	c.view_revision = revision
 	c.context = context
@@ -98,7 +101,7 @@ static func valid(d: Dictionary) -> bool:
 			return false
 		if typeof(d.get("reward")) != TYPE_BOOL or profile.get("outfit") not in clothes(d):
 			return false
-		if profile.get("funds") != (3000 - PRICE if profile.coat else 3000):
+		if not Trial.bounded(profile.get("funds"),3000):
 			return false
 	if typeof(d.get("reward")) != TYPE_BOOL or typeof(d.get("met")) != TYPE_BOOL:
 		return false
@@ -108,7 +111,15 @@ static func valid(d: Dictionary) -> bool:
 		return false
 	if d.has("party") and (not d.has("identity") or not d.has("district") or not Trial.valid(d.party)):
 		return false
-	if d.size() != 6+int(d.has("profile"))+int(d.has("identity"))+int(d.has("district"))+int(d.has("party")):
+	if not Journey.valid(d):
+		return false
+	if d.has("profile"):
+		var funds := 3000 - PRICE if d.profile.coat else 3000
+		if d.has("journey"):
+			funds += Journey.Market.balance(d.journey.market)
+		if d.profile.funds != funds:
+			return false
+	if d.size() != 6+int(d.has("journey"))+int(d.has("profile"))+int(d.has("identity"))+int(d.has("district"))+int(d.has("party")):
 		return false
 	for k in ["x","y","found","steps"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or d[k] < 0 or d[k] > 2147483647 or d[k] != int(d[k]):
@@ -118,6 +129,8 @@ static func valid(d: Dictionary) -> bool:
 static func objective(d: Dictionary) -> String:
 	if d.has("party") and d.party.practical == "pending":
 		return "Meet Dyanari at Celestial Stadium."
+	if Journey.licensed(d) and not d.has("journey"):
+		return "Meet Professor Aster in Celestial Park."
 	if d.reward:
 		return "Survey complete! You earned the Sky pin."
 	if d.found == 7:
@@ -139,6 +152,9 @@ func academy_summary() -> String:
 	return "%s   ·   %s\n%s   ·   %s" % [Identity.HOUSES[id.house][0],
 		Identity.BACKGROUNDS[id.background][0],Identity.AIMS[id.aim][0],note]
 
+func menu_view() -> Dictionary:
+	return Journey.view(practice,data) if practice.has("service") else Trial.view(practice)
+
 func snapshot() -> Dictionary:
 	var place: String = data.get("district","garden")
 	var route := ""
@@ -152,11 +168,22 @@ func snapshot() -> Dictionary:
 		route = "Check   ›   Outfit counter"
 	if route == "" and place in ["hall","battle","medical"]:
 		route = {"hall":"Check   ›   Orientation","battle":"Check   ›   Practical","medical":"Check   ›   Restore HP and PP"}[place]
-	return {"practice":Trial.view(practice),"session_id":session, "revision":revision, "context":context, "tab":tab,
+	if place == "park" and route == "" and Journey.licensed(data):
+		route = "Check   ›   Professor Aster"
+	if place in Journey.LABS:
+		route = "Check   ›   "+Journey.LABS[place]
+	var task := objective(data)
+	if place in Journey.LABS:
+		task = "Pokégear   ·   Flight to return"
+	elif place != "garden" and (not data.has("party") or data.has("journey")):
+		task = "Open Map for walking routes."
+	return {"practice":menu_view(),"headwear":HATS[data.profile.outfit] if data.has("profile") else "",
+		"training":Journey.Training.summary(data.journey.training) if data.has("journey") else "",
+		"team":Journey.manifest(data) if data.has("journey") else "","session_id":session, "revision":revision, "context":context, "tab":tab,
 		"location":City.NAMES[place],"route":route,"directions":City.directions(place),
 		"academy":academy_summary(),"draft":draft.duplicate(true),"page":page,"activity":activity,
 		"grid_ready":grid.size() == 2048, "study_x":study.x,"study_y":study.y,
-		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data) if place == "garden" or (data.has("party") and data.party.practical == "pending") else "Open Map for walking routes."}
+		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":task}
 
 func apply(c: Command) -> String:
 	if c.session_id != session:
@@ -173,7 +200,14 @@ func apply(c: Command) -> String:
 	var place: String = data.get("district","garden")
 	var here := Vector2i(data.x,data.y)
 	var scene := practice.duplicate(true)
-	if not practice.is_empty():
+	var departing := false
+	if scene.has("service"):
+		if not Journey.navigate(scene,a,next):
+			return "invalid"
+		departing = next.district != place
+		if departing and next.district in Journey.LABS and not data.get("journey",{}).get("visits",{}).has(next.district):
+			line = ("Professor Oak   /   Welcome to Pallet Town. We study habitats along Route 1. Check here to choose a partner." if next.district == "kanto" else "Professor Elm   /   Welcome to New Bark Town. We study eggs along Route 29. Check here to choose a partner.")
+	elif not practice.is_empty():
 		if not Trial.navigate(scene,a,next):
 			return "invalid"
 		if context == "pledge" and scene.is_empty() and next.has("party"):
@@ -206,6 +240,19 @@ func apply(c: Command) -> String:
 			next.identity.entry = Identity.EVENTS[activity]
 		else:
 			return "invalid"
+	elif context in ["field","menu"] and not pending_sale and (a == "flight" or (context == "menu" and tab == 6 and a == "confirm")):
+		if not data.has("journey"):
+			line = "Finish Dyanari’s practical and speak to Professor Aster at Celestial Park to register Atlas."
+		elif place == "hall":
+			line = "Atlas needs an open landing spot. Leave Founders’ Hall and call again."
+		else:
+			scene = Journey.start("flights",data)
+	elif context in ["field","menu"] and not pending_sale and tab == 0 and data.has("journey") and (a == "storage" or (a == "confirm" and context == "menu")):
+		scene = Journey.start("computer",data)
+	elif context in ["field","menu"] and not pending_sale and data.has("journey") and (a == "training" or (context == "menu" and tab == 7 and a == "confirm")):
+		scene = Journey.start("training",data)
+	elif context in ["field","menu"] and place == "kanto" and (a == "market" or (context == "menu" and tab == 1 and a == "confirm")):
+		scene = Journey.start("market",data)
 	elif context == "menu" and tab == 5 and a == "confirm" and data.has("profile"):
 		if not data.has("identity"):
 			draft = Identity.start()
@@ -248,7 +295,7 @@ func apply(c: Command) -> String:
 			next.profile.coat = true
 			next.profile.outfit = "raincoat"
 			line = "Storm coat equipped. Change clothes on your Trainer card."
-	elif context == "menu" and tab == 8 and a in ["confirm","change"] and next.has("profile"):
+	elif context in ["field","menu"] and tab == 8 and (a == "change" or (a == "confirm" and context == "menu")) and next.has("profile"):
 		var owned := clothes(next)
 		next.profile.outfit = owned[(owned.find(next.profile.outfit)+1) % owned.size()]
 	elif context in ["dialogue","pause"]:
@@ -284,12 +331,23 @@ func apply(c: Command) -> String:
 		next.x = p.x
 		next.y = p.y
 		next.steps += 1
+		if place in Journey.LABS:
+			next.journey.facing = a
 	elif context == "field" and a == "confirm" and data.has("profile") and at_counter(place,here):
 		if next.profile.coat:
 			line = "Campus shop   /   You own the Storm coat. Change outfits on your Trainer card."
+		elif next.profile.funds < PRICE:
+			line = "The Storm coat costs ₽2,400. You have ₽%d." % next.profile.funds
 		else:
 			pending_sale = true
-			line = "Campus shop   /   Buy a Storm coat for ₽2,400? You have ₽3,000."
+			line = "Campus shop   /   Buy a Storm coat for ₽2,400? You have ₽%d." % next.profile.funds
+	elif context == "field" and a == "confirm" and place == "park" and Journey.licensed(data):
+		scene = Journey.start("flights",data)
+	elif context == "field" and a == "confirm" and place in Journey.LABS:
+		if data.journey.roster.claims.has(place):
+			line = "%s   /   You chose %s. Open Party to visit the PC, or use Flight to return to Aetheris." % [Journey.LABS[place],data.journey.roster.claims[place].capitalize()]
+		else:
+			scene = Journey.start("research",data)
 	elif context == "field" and a == "confirm" and place == "hall" and not data.has("party"):
 		if data.has("identity"):
 			scene = Trial.start("starter")
@@ -298,6 +356,8 @@ func apply(c: Command) -> String:
 	elif context == "field" and a == "confirm" and place == "battle":
 		if not data.has("party"):
 			line = "Dyanari   /   Your partner is waiting at Founders’ Hall. Look inside the North Academy."
+		elif data.has("journey") and "academy" not in data.journey.roster.team:
+			line = "Dyanari   /   Bring your academy partner for our rematch. Open Party to withdraw them from the PC."
 		elif data.party.hp == 0:
 			line = "Dyanari   /   Let your partner rest. The Pokémon Centre is just south of here."
 		else:
@@ -331,6 +391,8 @@ func apply(c: Command) -> String:
 	if next != data:
 		if not valid(next):
 			return "invalid"
+		if departing and prepare.is_valid() and not prepare.call(data,c.id,next.district,a):
+			return "storage"
 		if persist.is_valid() and not persist.call(next):
 			return "storage"
 		data = next

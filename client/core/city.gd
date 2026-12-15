@@ -5,8 +5,47 @@ const NAMES := {
 	"battle":"Celestial Stadium","shopping":"Market Street","medical":"Pokémon Centre",
 	"airport":"South Airport","hall":"Founders’ Hall","male_dorms":"West Residence",
 	"female_dorms":"East Residence","research":"Observatory","entertainment":"Arcade Square",
-	"administration":"Civic Terrace"
+	"administration":"Civic Terrace",
+	"kanto":"Pallet Town","johto":"New Bark Town"
 }
+# Original lab grounds for the transport prototype. No edge loads another map.
+# Every passable tile is a public outdoor pickup. The same cells drive collision and drawing.
+const LAB_LANDING := Vector2i(12,4)
+const PARK_LANDING := Vector2i(8,6)
+const LABS := {
+	"kanto":[
+		"TTTTTTTTTTTTTTTTT",
+		"Tff..TTf..#####.T",
+		"T..=...f..#####.T",
+		"T..=..f...#####fT",
+		"T..=..f..s.P=...T",
+		"T..==========..fT",
+		"T..=v...=....f..T",
+		"~..=..Tf=.T...f.T",
+		"~~~|~~~~..ff....T",
+		"~~~|~~~~~~~....fT",
+		"~~~~~~~~~~~~~~~~~"
+	],
+	"johto":[
+		"TTTTTTTTTTTTTTTTT",
+		"TT..f~~T..#####fT",
+		"T..f.~~...#####.T",
+		"T....~~.f.#####.T",
+		"TfTs.~~....P=.s.T",
+		"T....~~.....=...T",
+		"T..==||======.f.T",
+		"T.v=.~~.f...=..TT",
+		"T..f.~~T..f.=.f.T",
+		"Tf..T~~....f....T",
+		"TTTTT~~TTTTTTTTTT"
+	]
+}
+
+static func lab_tile(place: String, x: int, y: int) -> String:
+	if x < 0 or x > 16 or y < 0 or y > 10:
+		return ""
+	return LABS[place][y][x]
+
 const DESK := Vector2i(12,4)
 const PORTS := {
 	"north":Vector2i(8,0),"east":Vector2i(16,6),"south":Vector2i(8,10),
@@ -32,6 +71,8 @@ const LINKS := [
 	["entertainment","east","administration","west"]
 ]
 const SIGNS := {
+	"kanto":"Professor Oak is by the lab. Use Pokégear → Contacts for the return flight.",
+	"johto":"Professor Elm is by the lab. Use Pokégear → Contacts for the return flight.",
 	"park":"Four streams meet at the fountain. The north steps lead to the academy.",
 	"academy":"The open door leads to Founders’ Hall. Both residence courtyards are public.",
 	"hall":"Welcome to Founders’ Hall. Every house shares this room.",
@@ -60,6 +101,8 @@ static func crossing(place: String, p: Vector2i, action: String) -> bool:
 	return not gate.is_empty() and (action == "confirm" or action == OUT[gate.port])
 
 static func walkable(place: String, p: Vector2i) -> bool:
+	if LABS.has(place):
+		return lab_tile(place,p.x,p.y) in [".","f","=","|"]
 	if p.x < 1 or p.x > 15 or p.y < 1 or p.y > 9:
 		return gates(place).has(p)
 	if place == "park" and p.x in [7,8,9] and p.y in [3,4]:
@@ -80,6 +123,9 @@ static func inspect(place: String, p: Vector2i, d: Dictionary) -> String:
 	return SIGNS[place]
 
 static func directions(place: String) -> String:
+	if LABS.has(place):
+		var host := "Professor Oak" if place == "kanto" else "Professor Elm"
+		return "Check   ·   "+host+"\nPokégear → Contacts to fly back"
 	var lines := PackedStringArray()
 	var exits := gates(place)
 	for gate in exits.values():

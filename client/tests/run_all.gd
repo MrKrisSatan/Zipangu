@@ -14,6 +14,7 @@ func _initialize() -> void:
 	test_admission()
 	test_study()
 	test_city()
+	test_journey()
 	test_duel()
 	test_orientation()
 	test_buildings()
@@ -113,6 +114,8 @@ func test_survey() -> void:
 	game.apply(game.command("confirm","controller"))
 	check(before == restarted.generation, "no second reward")
 	game.apply(game.command("back","controller"))
+	play(game,["Trainer","change","back"])
+	check(game.snapshot().headwear == "Survey hat" and Slot.new(path).read() == game.data,"survey hat follows jacket and save")
 	var copy := game.data.duplicate()
 	game.persist = func(_next): return false
 	check(game.apply(game.command("left","controller")) == "storage" and game.data == copy, "rollback")
@@ -160,10 +163,11 @@ func test_profile() -> void:
 	game.persist = slot.save
 	check(game.apply(buy) == "ok" and game.data.profile.funds == 600 and game.data.profile.coat, "buy once")
 	check(game.apply(buy) == "duplicate", "purchase duplicate")
+	check(game.snapshot().headwear == "Storm hood","coat includes storm hood")
 	for action in ["back","confirm","back","Trainer","change"]:
 		check(game.apply(game.command(action,"controller")) == "ok", "wardrobe " + action)
 	check(game.data.profile.outfit == "academy_uniform" and game.data.profile.funds == 600, "switch back free")
-	check(Slot.new(path).read() == game.data, "wardrobe resume")
+	check(Slot.new(path).read() == game.data and game.snapshot().headwear == "Academy cap", "wardrobe resume")
 	for suffix in [".0",".1"]:
 		DirAccess.remove_absolute(path+suffix)
 
@@ -416,7 +420,7 @@ func test_city() -> void:
 	var traversed := 0
 	for place in city.NAMES:
 		var gates: Dictionary = city.gates(place)
-		var start: Vector2i = gates.keys()[0]
+		var start: Vector2i = gates.keys()[0] if not gates.is_empty() else city.LAB_LANDING
 		var seen := {start:true}
 		var todo := [start]
 		while not todo.is_empty():
@@ -640,3 +644,107 @@ func test_duel() -> void:
 		var altered: Dictionary = student.snapshot()
 		altered.data.party.pp[0] = 0
 		check(student.data.party.pp[0] > 0,"party snapshot isolated")
+
+func play(game, actions: Array) -> void:
+	for a in actions:
+		var result: String = game.apply(game.command(a,"controller"))
+		check(result == "ok",str(a)+" in "+game.context+" "+result)
+
+func test_journey() -> void:
+	var game = prepared_game()
+	var path: String = "user://trip-"+game.session
+	var slot := Slot.new(path)
+	game.data.district = "park"
+	game.data.party = State.Trial.claim("eevee")
+	check(game.snapshot().headwear == "Academy cap","uniform hat")
+	check(game.apply(game.command("route/kanto","touch")) == "invalid","no unlicensed flight")
+	play(game,["confirm"])
+	check(game.context == "dialogue","practical required")
+	play(game,["back"])
+	game.data.party.practical = "lost"
+	var prior: Dictionary = game.data.duplicate(true)
+	check(slot.save(prior),"field-4 prior")
+	game.persist = slot.save
+	game.prepare = slot.prepare
+	play(game,["confirm","route/kanto","back","back"])
+	check(game.context == "field" and game.data == prior and slot.generation == 1,"cancel does not register")
+	play(game,["confirm"])
+	check(game.apply(game.command("route/hoenn","touch")) == "invalid","unavailable destination")
+	play(game,["route/kanto"])
+	check(game.apply(game.command("resume/kanto","touch")) == "invalid","no unvisited resume")
+	var fly = game.command("land/kanto","touch")
+	game.prepare = func(_d,_id,_key,_action): return false
+	check(game.apply(fly) == "storage" and game.data == prior and slot.generation == 1,"intent failure")
+	game.prepare = slot.prepare
+	game.persist = func(_d): return false
+	check(game.apply(fly) == "storage" and game.data == prior and game.context == "ticket","arrival write rollback")
+	var reader := Slot.new(path)
+	check(reader.read() == prior and "interrupted" in reader.warning,"interruption leaves safe origin")
+	game.persist = slot.save
+	var stale = game.command("land/kanto","keyboard")
+	check(game.apply(fly) == "ok" and game.apply(fly) == "duplicate" and game.apply(stale) == "stale","single destination commit")
+	check(game.data.has("journey"),"registered")
+	if not game.data.has("journey"):
+		return
+	check(game.data.district == "kanto" and Vector2i(game.data.x,game.data.y) == State.City.LAB_LANDING,"Pallet landing")
+	check(game.data.journey.roster.claims.is_empty() and game.data.party == prior.party and game.data.profile == prior.profile,"no automatic gifts or fees")
+	check(slot.decode(path+".0").schema_version == 5 and Slot.new(path).read() == game.data,"field-5 reload")
+	play(game,["confirm","confirm","select/squirtle","back","back"])
+	check(game.data.journey.roster.claims.is_empty(),"defer lab partner")
+	play(game,["confirm","select/bulbasaur"])
+	var accept = game.command("confirm","controller")
+	game.persist = func(_d): return false
+	check(game.apply(accept) == "storage" and game.data.journey.roster.team == ["academy"],"deposit rolls back")
+	game.persist = slot.save
+	check(game.apply(accept) == "ok" and game.apply(accept) == "duplicate","one local claim")
+	check(game.data.journey.roster.pc == ["academy"] and game.data.journey.roster.team == ["kanto"],"regional transfer")
+	play(game,["withdraw/academy","back","down","left","Contacts","confirm","route/johto","land/johto"])
+	var k: Dictionary = game.data.journey.visits.kanto.duplicate()
+	check([k.x,k.y,k.facing] == [11,5,"left"],"remember Pallet")
+	play(game,["confirm","confirm","select/cyndaquil","enrol/cyndaquil"])
+	check(game.data.journey.roster.pc == ["kanto","academy"],"deposit a full current team")
+	check(game.apply(game.command("deposit/johto","touch")) == "invalid","last team member protected")
+	play(game,["back","down","flight","route/park","confirm"])
+	check(game.data.district == "park" and Vector2i(game.data.x,game.data.y) == State.City.PARK_LANDING,"free home flight")
+	play(game,["right","Party","confirm","withdraw/academy","back","Contacts","confirm","route/kanto","resume/kanto"])
+	check([game.data.x,game.data.y,game.data.journey.facing] == [11,5,"left"],"resume exactly")
+	check(game.data.journey.visits.johto.y == 5 and game.data.party == prior.party and game.data.profile == prior.profile,"preserved Johto and licence")
+	play(game,["confirm"])
+	check(game.context == "dialogue","no second Pallet claim")
+	play(game,["back","flight","route/park","confirm"])
+	game.data.journey.visits.johto.revision = "removed"
+	play(game,["flight","route/johto"])
+	check("unavailable" in game.snapshot().practice.text,"explain stale location")
+	play(game,["resume/johto"])
+	check(game.data.x == 12 and game.data.y == 4 and Slot.new(path).read() == game.data,"safe lab fallback and reload")
+	check(game.data.journey.training.xp == 140 and game.data.journey.training.level == 2,"two unique lab visits only")
+	play(game,["Quests","confirm","talents","confirm","preview","confirm","preview","confirm","back","picnic","share","back","back"])
+	check(game.data.journey.training.friendship_bp > 200000 and Slot.new(path).read() == game.data,"friendship perk and persistence")
+	check(game.apply(game.command("market","touch")) == "invalid","no remote shopping")
+	play(game,["flight","route/kanto","land/kanto","Bag","confirm","buy","lot/1/0"])
+	var sale = game.command("trade/1/0","touch")
+	var wallet: int = game.data.profile.funds
+	game.persist = func(_d): return false
+	check(game.apply(sale) == "storage" and game.data.profile.funds == wallet,"market rollback")
+	game.persist = slot.save
+	check(game.apply(sale) == "ok" and game.apply(sale) == "duplicate","buy once")
+	check(game.data.profile.funds == wallet-220 and game.data.journey.market.balls == 1,"inventory and funds")
+	play(game,["sell","lot/-1/1","trade/-1/1","invoice","case/expose_smuggling","give/expose_smuggling","back","back"])
+	check(game.data.profile.funds == wallet-40 and game.data.journey.market.balls == 0,"market spread")
+	check(game.data.journey.market.branch == "expose_smuggling" and Slot.new(path).read() == game.data,"persist invoice")
+	play(game,["flight","route/park","land/park","flight","route/johto","resume/johto"])
+	check(game.data.journey.training.xp == 140 and game.data.profile.funds == wallet-40,"no XP or cash reset")
+	var bad: Dictionary = game.data.duplicate(true)
+	bad.journey.roster.pc.append("academy")
+	check(not slot.save(bad),"no duplicate slots")
+	bad = game.data.duplicate(true)
+	bad.journey.visits.erase("kanto")
+	check(not slot.save(bad),"no claim without visit")
+	bad = game.data.duplicate(true)
+	bad.journey.visits.johto.x = 1.5
+	check(not slot.save(bad),"no fractional point")
+	game.data.merge({"district":"hall","x":8,"y":5},true)
+	play(game,["flight"])
+	check(game.context == "dialogue" and game.data.district == "hall","exit hall first")
+	for suffix in [".0",".1"]:
+		DirAccess.remove_absolute(path+suffix)
