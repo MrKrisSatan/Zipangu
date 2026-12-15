@@ -28,3 +28,6 @@ Read `docs/27_TRAINER_TALENT_TREE.md`, `data/trainer_talent_tree.json` and `tool
 
 ## V8 trainer progression amendment
 Read `docs/28_TRAINER_PROGRESSION.md` and `data/trainer_progression.json` together with doc 27. Trainer Level 1–100 uses a separate XP curve, milestone rewards every five levels, 16 independent vocational mastery tracks (0–10), practical assessments and optional cosmetic legacy after level 100. Keep 190 maximum talent points; no extra mastery/prestige points, no Pokémon obedience/stat changes, no main-story level or faction bypass. XP and rewards must be atomic, deduplicated, offline and noncombat-friendly. Preserve previous implementation/evidence and follow additive backlog.
+
+## V8 persistent trainer amendment
+Read `docs/29_PERSISTENT_AI_TRAINERS.md` and `data/persistent_trainers.json`. All 2,000 academy students (including 100+ named recurring) are persistent trainers with independent progression, actual owned Pokémon, personality goals, legal trainer levels/talents/careers, regional badges and academy returns. Support voluntary atomic trades and real roster battles, no ordinary trainer scaling to player. Protect authored cast and player-only story. One shared offline clock, bounded multi-tier simulation; preserve existing progress and platform gates.
