@@ -16,3 +16,6 @@ Read `docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md` and v8 acceptance entries in `da
 
 ## V8 transport amendment
 Read `docs/23_CHARIZARD_TRANSPORT.md` and `data/charizard_transport.json`. After starter/orientation the professor offers all ten regional choices; his Charizard flies to the regional professor's lab exterior, not the airport. Permanent free Pokégear contact and safe regional resume underpin the badge/class loop. Preserve regional starter claims, gym order, all existing public transport and prior implementation. This amendment overrides older airport-first instructions only. Keep physical-device verification gates unchanged.
+
+## V8 themed gym amendment
+Read `docs/24_THEMED_GYMS.md` and `data/themed_gyms.json`. For the 32 gyms in Ōshū, Hokuriku, San'in and Shikoku resolve the themed challenge overlay before legacy `type` metadata; do not enforce monotype rosters. Preserve all 80 gym IDs, towns, badge bits, order, seals and lessons and the other 48 gym identities. Kitchen Stadium requires its seeded random food-themed rental on the registered team in every trainer and leader battle. Use free loaners, safe party restoration and atomic rewards. Keep existing progression, Charizard travel and platform gates.
