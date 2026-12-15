@@ -22,3 +22,6 @@ Professor Charizard travel and lab-first arrival design added in doc 23; manifes
 
 ## V8 themed gym amendment
 All 32 original-region gym themes recorded in doc 24 and themed gym manifest. Existing gym and academy manifests preserved. Design tests supplied; new venue, rental and battle mechanics remain planned. No new native/device verification claimed.
+
+## V8 campaign, factions and dynamic town economy amendment
+Docs 25–26 and three machine-readable manifests add 50 regional acts, five academy acts, 68 faction questline outlines, four careers, allegiance/reputation rules and dynamic buying/selling across towns. Design/reference tests supplied. Full authored scripts, faction runtime, markets, logistics and native verification remain planned; existing evidence and progress unchanged.
