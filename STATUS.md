@@ -19,3 +19,6 @@ User-approved design expansion added in [doc 22](docs/22_AETHERIS_CITY_AND_TRAIN
 
 ## V8 transport amendment
 Professor Charizard travel and lab-first arrival design added in doc 23; manifest and design checks supplied. Implementation, map authoring, save recovery and native/device tests remain planned. Existing Field Lab evidence unchanged.
+
+## V8 themed gym amendment
+All 32 original-region gym themes recorded in doc 24 and themed gym manifest. Existing gym and academy manifests preserved. Design tests supplied; new venue, rental and battle mechanics remain planned. No new native/device verification claimed.
