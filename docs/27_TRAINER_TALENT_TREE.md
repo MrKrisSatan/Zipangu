@@ -50,3 +50,6 @@ Save selected origin, trainer XP/level, earned point ledger, allocation IDs, ref
 
 ## Milestones and acceptance
 M1 small representative talent slice (one trainer level, one allocation, catch/friendship or prize effect) alongside existing playable work; no dependency reset. M2 graph validation, migration, point arithmetic, connectedness/refunds, duplicate events, cap and respec tests. M3 hatch/friendship/capture/egg handler integration; M4 affection rules, legal battle contexts, XP/EV and replay. M5 professions, markets, faction/quest/research effect handlers and app. M6/M7 authored progression and all 64 clusters; M8 full tuning, NPC builds, respec and postgame; M9 native touch/controller/dual-screen/physical Thor, all effect handlers, actual runtime tests, save migration and full campaign without any allocation. Design graph/reference tests do not imply playable talents.
+
+## Trainer progression amendment (doc 28)
+The XP curve and general level rewards left open above are now specified in `docs/28_TRAINER_PROGRESSION.md` and `data/trainer_progression.json`. Trainer Level, career mastery, milestone rewards and optional legacy progression remain distinct from node allocation. Keep the existing 689-node graph and 190-point maximum; no extra talent points for mastery or legacy.
