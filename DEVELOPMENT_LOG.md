@@ -31,3 +31,20 @@
 ## Handoff
 - 91a2810 pushed and matched origin/main. This is the field graphics code revision used by the debug builds. Final packaging compared SHA-256 on each copy. APK v2 verification, DEX plugin, source allowlist and Windows runtime checks passed. The Windows, Linux and Android files stay local, alongside engine notices generated via Godot. Public evidence is in worklog/M0A.md and M0B.md.
 - No physical device connected. See docs/21_FIELD_LAB.md and NEXT_SESSION.md for checks and independent work. The status and evidence commit follows the implementation on main. Confirm publication with git status -sb and git ls-remote origin refs/heads/main.
+
+## 15 December 2026 · v8 continuation
+
+Fast-forwarded 28 commits to 75112d4. Reviewed v8 entry points, backlog, docs 22–24, manifests and acceptance tests. The repository listed one main branch, no outstanding issues or pull requests and no releases. No ZIP restored. Desktop source 50dc6c2 adds the bounded New Bark grid and reversible study. 8d239d0 adds the Academy desk, tracked journal and save upgrade. Both pushed normally to main, with the remote tip verified at 8d239d0. File-level changes and limitations are in [M0B](worklog/M0B.md), [M1](worklog/M1.md) and [known issues](KNOWN_ISSUES.md).
+
+- Ran `powershell -NoProfile -ExecutionPolicy Bypass -File tools/import_field.ps1`. Both local caches verified. Real data remained local. The client validation checks the unchanged source hash.
+- Ran `powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Android`. Manifest validation, 59 Python tests, 181 Godot assertions, Windows editor and exported synthetic play passed. Windows and Linux x64 debug builds and Android ARM64 export succeeded. APK v2 signature, plugin, ABI, asset and permission checks passed. The known Godot Android EditorSettings shutdown diagnostic remains visible. No ADB device was available. Physical Thor, phone, controllers and Bazzite remain blocked.
+- Ran `build/Zipangu.console.exe --quit-after 200 -- --smoke --field-smoke --town-smoke`. Exported Windows client verified 101 field images, the movement study, enrolment and the wind journal. 60 garden frames measured 16.668 ms median and 16.724 ms p95. Short development sample only. Local logs include work/v8-build.log, work/export.log and work/v8-field.log.
+- Ran staged and outgoing tree audits with `python tools/audit_index.py` and `python tools/audit_index.py --push`. Local delivery copies matched the following SHA-256 values. Builds, source material, caches, player files, signing data and previews remain outside Git.
+
+| Local debug build at 8d239d0 | SHA-256 |
+| --- | --- |
+| Zipangu.exe | F39F5C3D5901C40CAA3C5B4901322A0208D68DA96037EBA084C0C59F2718CB80 |
+| Zipangu.x86_64 | 3D192883724A6B19A778FD8420E616E8E57022A9BF07C81988F098C85FAE82B7 |
+| zipangu-debug.apk | 3A9D41085B8EF6D08D0921CDFC4050E13802B41E6613450D8F95CFE44CEC93E1 |
+
+Next independent tasks are the single New Bark model and material reader, the first walkable Aetheris district links and device testing when connected. No full town, campaign or physical verification claimed.
