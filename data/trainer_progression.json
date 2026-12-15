@@ -727,6 +727,18 @@
       "base_xp": 150,
       "family": "career",
       "unique": true
+    },
+    {
+      "id": "repeat_research_report",
+      "base_xp": 60,
+      "family": "research",
+      "unique": false
+    },
+    {
+      "id": "repeat_career_practice",
+      "base_xp": 60,
+      "family": "career",
+      "unique": false
     }
   ],
   "difficulty_factors_bp": {
@@ -861,7 +873,17 @@
     "capstone_rank": 10,
     "all_tracks_learnable": true,
     "one_active_profession": true,
-    "no_extra_talent_points": true
+    "no_extra_talent_points": true,
+    "award_rule": {
+      "primary": "floor(difficulty_adjusted_base_xp / 4), then apply repeat factor once; minimum 1 for eligible positive event",
+      "secondary": "half primary, rounded down; no secondary for ineligible events",
+      "max_tracks": 2,
+      "rank_gates": [
+        5,
+        9,
+        10
+      ]
+    }
   },
   "trainer_record": {
     "separate_from_faction_rank": true,
