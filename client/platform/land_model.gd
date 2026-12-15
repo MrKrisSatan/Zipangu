@@ -58,7 +58,7 @@ static func vertices(data: PackedByteArray) -> PackedByteArray:
 						return []
 					mode = word
 					continue
-				33: # Normals are unused by the unlit preview.
+				32,33: # Colour and normals are unused by the unlit preview.
 					continue
 				34:
 					uv = Vector2i(a,b)
@@ -113,8 +113,8 @@ static func bindings(data: PackedByteArray, materials: int, shapes: int) -> Arra
 						return []
 					i += 1
 				return result if -1 not in result else []
-			38,2:
-				var count := 4 if op == 38 else 2
+			38,6,2:
+				var count := 4 if op == 38 else (3 if op == 6 else 2)
 				if not HG.fits(data,i,count) or data[i] != 0:
 					return []
 				i += count
@@ -158,7 +158,7 @@ static func names(mat: PackedByteArray, base: int, count: int) -> Dictionary:
 			linked[id] = key
 	return linked
 
-static func convert_model(block: PackedByteArray, bank: Dictionary) -> PackedByteArray:
+static func convert_model(block: PackedByteArray, bank: Dictionary, scale_bits := 262144) -> PackedByteArray:
 	if block.size() > 65536 or not HG.tag(block,0,"MDL0") or block.size() < 48 or block.decode_u32(4) != block.size():
 		return []
 	var models := entries(block,8)
@@ -175,7 +175,7 @@ static func convert_model(block: PackedByteArray, bank: Dictionary) -> PackedByt
 		return []
 	if state < 64 or state >= material or material+4 >= shapes or shapes >= obj.size():
 		return []
-	if obj[23] != 1 or obj.decode_u32(28) != 262144:
+	if obj[23] != 1 or obj.decode_u32(28) != scale_bits:
 		return []
 	var nodes := entries(obj,64)
 	if nodes.size() != 1:
@@ -205,6 +205,11 @@ static func convert_model(block: PackedByteArray, bank: Dictionary) -> PackedByt
 		var w := mat.decode_u16(rec+32)
 		var h := mat.decode_u16(rec+34)
 		var pixels := HG.decode(bank,textures[id],palettes[id],w,h)
+		if scale_bits != 262144:
+			var alpha := (mat.decode_u32(rec+12)>>16)&31
+			if alpha != 31:
+				for channel in range(3,pixels.size(),4):
+					pixels[channel] = roundi(pixels[channel]*alpha/31.0)
 		var shape := parts.decode_u32(pieces.values()[i])
 		if pixels.is_empty() or h == 0 or not HG.fits(parts,shape,16):
 			return []
@@ -222,11 +227,11 @@ static func convert_model(block: PackedByteArray, bank: Dictionary) -> PackedByt
 		pack.append_array(points)
 	return pack
 
-static func unpack(pack: PackedByteArray) -> Array:
+static func unpack(pack: PackedByteArray, expected := 18) -> Array:
 	var parts := []
 	var i := 0
 	while i < pack.size():
-		if parts.size() >= 18 or not HG.fits(pack,i,4):
+		if parts.size() >= expected or not HG.fits(pack,i,4):
 			return []
 		var w := pack[i]
 		var h := pack[i+1]
@@ -245,7 +250,7 @@ static func unpack(pack: PackedByteArray) -> Array:
 			uv.append(Vector2(pack.decode_s16(i+12)/(16.0*w),pack.decode_s16(i+14)/(16.0*h)))
 			i += 16
 		parts.append({"image":Image.create_from_data(w,h,false,Image.FORMAT_RGBA8,pixels),"points":points,"uv":uv})
-	return parts if parts.size() == 18 else []
+	return parts if parts.size() == expected else []
 
 static func load_shapes() -> Array:
 	if not FileAccess.file_exists(CACHE):

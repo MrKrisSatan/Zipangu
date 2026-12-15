@@ -183,7 +183,39 @@ static func convert(source: String) -> String:
 		output.append_array(decoded)
 	if digest(output,HashingContext.HASH_SHA256) != GOLDEN or FileAccess.get_sha256(source) != SOURCE:
 		return "Field pack verification failed"
-	return publish(CACHE,GOLDEN,output)
+	var partners := PackedByteArray()
+	for index in PARTNERS:
+		var sprites := open_set(member(tables[210],index))
+		for frame in [1,10,11,12,13,14,15,16]:
+			var pixels := decode(sprites,"tsure_poke."+str(frame),"tsure_poke0",32)
+			if pixels.size() != 4096:
+				return "Incomplete partner sprite"
+			partners.append_array(pixels)
+	if digest(partners,HashingContext.HASH_SHA256) != PARTNER_HASH or FileAccess.get_sha256(source) != SOURCE:
+		return "Partner pack verification failed"
+	result = publish(PARTNER_PATH,PARTNER_HASH,partners)
+	return publish(CACHE,GOLDEN,output) if result == "ok" else result
+
+const PARTNERS := {431:"eevee",322:"pikachu",790:"riolu",473:"cleffa"}
+const PARTNER_PATH := "user://hg-orientation-v1.rgba"
+const PARTNER_HASH := "df6bdee21ce7fcdd25bae7abcb1d2e448df7ff027b7dd7b5bbcd44a310fc60b3"
+
+static func partner_images() -> Dictionary:
+	if not FileAccess.file_exists(PARTNER_PATH):
+		return {}
+	var f := FileAccess.open(PARTNER_PATH,FileAccess.READ)
+	if not f or f.get_length() != 131072:
+		return {}
+	var data := f.get_buffer(131072)
+	if digest(data,HashingContext.HASH_SHA256) != PARTNER_HASH:
+		return {}
+	var result := {}
+	var pos := 0
+	for name in PARTNERS.values():
+		for i in 8:
+			result["partner_"+name+"."+str(i)] = Image.create_from_data(32,32,false,Image.FORMAT_RGBA8,data.slice(pos,pos+4096))
+			pos += 4096
+	return result
 
 static func publish(path: String, expected: String, output: PackedByteArray) -> String:
 	if FileAccess.get_sha256(path) == expected:

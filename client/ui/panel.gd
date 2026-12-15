@@ -216,7 +216,7 @@ func draw_gear() -> void:
 	var y := maxf(0,(canvas.y-(362 if wide else 562))/2)
 	if view.context == "study":
 		label(Vector2(24,y+50),"New Bark Town",24,GOLD)
-		label(Vector2(24,y+86),"Local terrain   /   Preview buildings" if land else "Collision study   /   Preview tiles",16,MINT)
+		label(Vector2(24,y+86),"New Bark   /   Outdoor study" if land else "Collision study   /   Preview tiles",16,MINT)
 		label(Vector2(24,y+124),"Walk with the field controls.",16)
 		label(Vector2(24,y+152),"Your academy save stays in place.",16)
 		button("back","Return to Aetheris",24,y+185,290,true)

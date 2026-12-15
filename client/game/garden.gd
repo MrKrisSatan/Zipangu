@@ -2,6 +2,7 @@ extends Node2D
 ## Aetheris uses the same collision, quest and state as the synthetic garden.
 ## Draw a small orthographic pixel field at native texel scale, nearest-filtered.
 const State = preload("res://core/state.gd")
+const STUDY_CELL := Vector2(16,12)
 const CELL := Vector2(16,15)
 var art := {}
 var world := Vector2.ZERO
@@ -22,6 +23,7 @@ var grid := PackedByteArray()
 var terrain: Node3D
 var camera: Camera3D
 var has_mesh := false
+var has_buildings := false
 
 func setup_land() -> void:
 	var shapes := State.Town.Model.load_shapes()
@@ -33,8 +35,29 @@ func setup_land() -> void:
 	add_child(terrain)
 	terrain.visible = false
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.rotation.x = -asin(CELL.y/CELL.x)
+	camera.rotation.x = -asin(STUDY_CELL.y/STUDY_CELL.x)
 	terrain.add_child(camera)
+	var ground_mesh := MeshInstance3D.new()
+	ground_mesh.mesh = make_mesh(shapes)
+	terrain.add_child(ground_mesh)
+	print("New Bark terrain ready: ",shapes.size()," surfaces")
+	var town := State.Town.Houses.load_pack()
+	if town.is_empty():
+		return
+	var meshes := {}
+	for item in town.instances:
+		var source: Dictionary = town.models[item.id]
+		if not meshes.has(item.id):
+			meshes[item.id] = make_mesh(source.shapes,true)
+		var building := MeshInstance3D.new()
+		building.mesh = meshes[item.id]
+		building.scale = Vector3.ONE*source.scale
+		building.position = item.pos
+		terrain.add_child(building)
+	has_buildings = true
+	print("New Bark building instances: ",town.instances.size())
+
+func make_mesh(shapes: Array, building := false) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for shape in shapes:
 		var arrays := []
@@ -49,17 +72,16 @@ func setup_land() -> void:
 		mat.albedo_texture = ImageTexture.create_from_image(shape.image)
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		mat.alpha_scissor_threshold = 0.3
+		if building and shape.image.detect_alpha() == Image.ALPHA_BLEND:
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mesh.surface_set_material(mesh.get_surface_count()-1,mat)
-	var ground_mesh := MeshInstance3D.new()
-	ground_mesh.mesh = mesh
-	terrain.add_child(ground_mesh)
-	print("New Bark terrain ready: ",mesh.get_surface_count()," surfaces")
+	return mesh
 
 func follow_land() -> void:
 	if not has_mesh or not terrain.visible:
 		return
-	var pos := (from.lerp(world,progress)*CELL).round()/CELL
-	var target := Vector3(pos.x-15.5,1,pos.y-15.5-8.0/CELL.y)
+	var pos := (from.lerp(world,progress)*STUDY_CELL).round()/STUDY_CELL
+	var target := Vector3(pos.x-15.5,1,pos.y-15.5-8.0/STUDY_CELL.y)
 	camera.size = maxf(1,get_viewport_rect().size.y/CELL.x)
 	camera.position = target+camera.basis.z*48.0
 
@@ -67,6 +89,7 @@ func setup(images: Dictionary, town_grid: PackedByteArray) -> void:
 	grid = town_grid
 	setup_land()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	images.merge(State.Town.HG.partner_images())
 	for key in images:
 		art[key] = ImageTexture.create_from_image(images[key])
 
@@ -259,7 +282,7 @@ func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
 			rect(body+Vector2(2,0),4,5,fabric)
 
 func study_block(spot: Vector2i, p: Vector2) -> void:
-	# Preview architecture follows contiguous obstacle edges. No model geometry yet.
+	# Fallback for older installations with only the movement grid.
 	var x := spot.x
 	var y := spot.y
 	var left := tile(x-1,y) == "H"
@@ -303,29 +326,30 @@ func _draw() -> void:
 	if model.is_empty() or art.is_empty():
 		return
 	var size := get_viewport_rect().size
-	var player := (from.lerp(world,progress)*CELL).round()
-	var partner := (trailing.lerp(follower,progress)*CELL).round()
+	var spacing := STUDY_CELL if has_mesh and model.has("study") else CELL
+	var player := (from.lerp(world,progress)*spacing).round()
+	var partner := (trailing.lerp(follower,progress)*spacing).round()
 	var origin := (size/2-player-Vector2(8,0)).round()
-	var low := Vector2i((-origin/CELL).floor())-Vector2i(2,2)
-	var high := Vector2i(((size-origin)/CELL).ceil())+Vector2i(2,3)
+	var low := Vector2i((-origin/spacing).floor())-Vector2i(2,2)
+	var high := Vector2i(((size-origin)/spacing).ceil())+Vector2i(2,3)
 	var use_land := has_mesh and model.has("study")
 	if not use_land:
 		for y in range(low.y,high.y):
 			for x in range(low.x,high.x):
-				ground(x,y,origin+Vector2(x,y)*CELL)
-	var row := roundi(player.y/CELL.y)
+				ground(x,y,origin+Vector2(x,y)*spacing)
+	var row := roundi(player.y/spacing.y)
 	for y in range(low.y,high.y):
 		for x in range(low.x,high.x):
 			var spot := Vector2i(x,y)
-			var p := origin+Vector2(spot)*CELL
+			var p := origin+Vector2(spot)*spacing
 			var kind := tile(x,y)
 			if model.has("study"):
 				if (kind == "T" and not use_land) or (kind==" " and (x+y)%2==0):
 					tree(p,tile(x,y-1)==".")
-				elif kind == "H":
+				elif kind == "H" and not has_buildings:
 					study_block(spot,p)
 				elif kind == ">":
-					blit("board_ab",p,Rect2(0,0,32,32),CELL)
+					blit("board_ab",p,Rect2(0,0,32,32),spacing)
 				continue
 			if spot in [Vector2i(1,3),Vector2i(14,4),Vector2i(7,9)]:
 				blit("rock01",p-Vector2(1,4),Rect2(0,0,32,32),Vector2(18,19))
@@ -340,13 +364,13 @@ func _draw() -> void:
 		for i in (0 if model.has("study") else State.STATIONS.size()):
 			var gauge: Vector2i = State.STATIONS[i]
 			if y == gauge.y:
-				post(origin+Vector2(gauge)*CELL,i)
-		if y == roundi(partner.y/CELL.y):
+				post(origin+Vector2(gauge)*spacing,i)
+		if y == roundi(partner.y/spacing.y):
 			actor(origin+partner,"pikachu",tail_face,true)
 		if y == row:
 			actor(origin+player,bank,face,true)
 	if not model.has("study"):
-		var gate := origin+Vector2(8,10)*CELL
+		var gate := origin+Vector2(8,10)*spacing
 		for i in 5:
 			rect(gate+Vector2(2+i,5+i),13-i*2,2,"6f4350")
 			rect(gate+Vector2(3+i,5+i),11-i*2,1,"ffe577")

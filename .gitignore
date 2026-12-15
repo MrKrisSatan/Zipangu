@@ -62,8 +62,12 @@ client/android/.build_version
 *.sav.*
 local-field.png
 local-study.png
+local-door*.png
 local-park.png
 local-airport.png
+local-partners.png
+local-duel.png
+local-starter.png
 *.landpack
 *.landpack.tmp
 *.grid

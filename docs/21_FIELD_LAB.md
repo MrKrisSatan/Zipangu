@@ -40,9 +40,9 @@ The import command accepts `-Rom` followed by an explicit local path. Windows us
 
 ## Local New Bark study
 
-Run the import again on machines with only the first field cache. The same command verifies a separate private grid and terrain pack. Repeat the import for the new terrain if you see Preview tiles. Choose **Map → New Bark · Collision study** or press M then Enter. Walk with the usual controls and use Back to return. Android uses the same conversion through Import HG. A missing or damaged grid leaves the garden map available.
+Run the import again on machines with only the first field cache. The same command verifies a separate private grid and terrain pack, six static building and door models, and 32 orientation frames. Repeat the import for the new terrain if you see Preview tiles. Choose **Map → New Bark · Collision study** or press M then Enter. Walk with the usual controls and use Back to return. Android uses the same conversion through Import HG. A missing or damaged grid leaves the garden map available.
 
-This diagnostic view combines the real outdoor movement grid and local 3D terrain with preview architecture. If the terrain cache fails verification, the study uses the older field tiles. Doorways, water and special tiles are closed. No campaign trip, story event, step counter, reward, starter claim or save write occurs. The location resets when you leave.
+This diagnostic view combines the real outdoor movement grid and local 3D terrain with four static building exteriors and doors. Installations without the building cache retain the preview façades. If the terrain cache fails verification, the study uses the older field tiles. Doorways, water and special tiles are closed. No campaign trip, story event, step counter, reward, starter claim or save write occurs. The location resets when you leave.
 
 ## Controls
 

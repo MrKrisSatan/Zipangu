@@ -22,6 +22,12 @@ func _initialize() -> void:
 	if shapes.size() != 18:
 		quit(1)
 		return
+	var buildings := town.Houses.load_pack()
+	var partners := Source.partner_images()
+	print("Building models: ",buildings.get("models",{}).size(),", partner frames: ",partners.size())
+	if buildings.get("models",{}).size() != 6 or partners.size() != 32:
+		quit(1)
+		return
 	var images := Source.load_images()
 	print("Verified local field textures: ",images.size())
 	quit(0 if images.size() == Source.plan().size() else 1)

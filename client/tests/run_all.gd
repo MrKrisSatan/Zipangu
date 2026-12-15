@@ -14,6 +14,7 @@ func _initialize() -> void:
 	test_admission()
 	test_study()
 	test_city()
+	test_buildings()
 	test_mesh()
 	test_town_reader()
 	test_texture_reader()
@@ -473,3 +474,22 @@ func test_city() -> void:
 	check(not store.pending_sale,"no duplicate coat")
 	for suffix in [".0",".1"]:
 		DirAccess.remove_absolute(path+suffix)
+
+func test_buildings() -> void:
+	var reader = State.Town.Houses
+	var fixture := PackedByteArray()
+	fixture.resize(48)
+	fixture.encode_u32(0,21)
+	fixture.encode_s32(4,-32768)
+	for i in [28,32,36]:
+		fixture.encode_s32(i,4096)
+	var one: PackedByteArray = reader.placements(fixture)
+	check(one.size() == 13 and one.decode_s32(1) == -32768,"placement fraction and sign")
+	for field in [0,7,16,28,32,36,40]:
+		var bad := fixture.duplicate()
+		bad[field] ^= 64
+		check(reader.placements(bad).is_empty(),"reject unsupported placement")
+	check(reader.placements(fixture.slice(0,-1)).is_empty(),"truncated placement")
+	check(reader.unpack(one).is_empty(),"partial model cache")
+	check(reader.block(fixture).is_empty(),"bad building container")
+	check(reader.convert(fixture,fixture,{}).is_empty(),"incomplete town")

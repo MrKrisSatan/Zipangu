@@ -2,7 +2,10 @@ extends RefCounted
 ## One US revision. Read the outdoor matrix and one uncompressed land member.
 const HG = preload("res://platform/heartgold.gd")
 const Model = preload("res://platform/land_model.gd")
+const Houses = preload("res://platform/buildings.gd")
 const TABLES := {
+	169:"66ac6045abc2d48084e1e04b624ed09e53f35168",
+	199:HG.ARCHIVES[199],
 	171:"3693dbec3678c13c79aeda468c8a6c09fdcc359a",
 	173:HG.ARCHIVES[173],
 	170:"e0ed3ae85dcf40a1b588072d2f761e98ed9d5b64",
@@ -57,7 +60,7 @@ static func land_data(data: PackedByteArray) -> Dictionary:
 	if size != terrain:
 		return {}
 	return {"tiles":data.slice(grid,grid+2048),"buildings":int(objects/48.0),
-		"model":data.slice(m+20,t),"model_size":model,"terrain_size":terrain}
+		"placements":data.slice(grid+2048,m),"model":data.slice(m+20,t),"model_size":model,"terrain_size":terrain}
 
 static func convert(source: String) -> String:
 	var tables := {}
@@ -73,14 +76,20 @@ static func convert(source: String) -> String:
 	if HG.digest(surface.tiles,HashingContext.HASH_SHA256) != GOLDEN or FileAccess.get_sha256(source) != HG.SOURCE:
 		return "New Bark verification failed"
 	var area := HG.member(tables[171],2)
-	if area.size() != 8 or area.decode_u16(2) != 2:
+	if area.size() != 8 or area.decode_u16(0) != 0 or area.decode_u16(2) != 2:
 		return "Unexpected town texture bank"
 	var bank := HG.open_set(HG.member(tables[173],area.decode_u16(2)))
 	var pack := Model.convert_model(surface.model,bank)
 	if pack.size() != Model.LENGTH or HG.digest(pack,HashingContext.HASH_SHA256) != Model.GOLDEN:
 		return "Town model verification failed"
+	var houses := Houses.convert(surface.placements,tables[169],HG.open_set(HG.member(tables[199],0)))
+	if houses.size() != Houses.LENGTH or HG.digest(houses,HashingContext.HASH_SHA256) != Houses.GOLDEN:
+		return "Building verification failed"
 	if FileAccess.get_sha256(source) != HG.SOURCE:
 		return "Source changed"
+	result = HG.publish(Houses.CACHE,Houses.GOLDEN,houses)
+	if result != "ok":
+		return result
 	result = HG.publish(Model.CACHE,Model.GOLDEN,pack)
 	return HG.publish(CACHE,GOLDEN,surface.tiles) if result == "ok" else result
 

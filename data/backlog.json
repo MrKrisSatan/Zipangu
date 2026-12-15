@@ -46,6 +46,7 @@
       "town": "planned",
       "new_bark_grid": "client_verified",
       "new_bark_ground_mesh": "client_verified",
+      "new_bark_static_buildings": "client_verified",
       "gate": "M0A physical acceptance pending",
       "evidence": "worklog/M0B.md",
       "other_sources": "planned"

@@ -455,7 +455,7 @@ func smoke() -> void:
 		dispatch("left","keyboard",state.revision)
 		for tick in 12:
 			await RenderingServer.frame_post_draw
-		passed = verify_smoke(313, field.land and island.terrain.visible and island.camera.is_current()) and passed
+		passed = verify_smoke(313, field.land and island.has_buildings and island.terrain.visible and island.camera.is_current()) and passed
 		passed = verify_smoke(311, state.context == "study" and state.study == Vector2i(15,16) and field.visible) and passed
 		if "--private-preview" in OS.get_cmdline_user_args():
 			get_window().get_texture().get_image().save_png("user://local-study.png")
