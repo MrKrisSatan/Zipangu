@@ -13,3 +13,6 @@ Read doc 23 and `data/charizard_transport.json` before onboarding/travel work. M
 
 ## Themed gym amendment
 Read doc 24 and `data/themed_gyms.json` before gym/battle authoring. Preserve existing two-region slice and device/import tasks; implement shared challenge contracts in the appropriate milestones, then all 32 original-region venues in M7. Run `python -m unittest discover -s tests` including `test_themed_gyms_design.py`. No restart or scope change to the other 48 gyms.
+
+## Campaign/faction and market amendment
+Read docs 25–26 and the three new data manifests before quest, shop and world simulation implementation. Add a small opposed-faction choice and dynamic two-way shop slice without resetting existing capture/storage/lab-departure work. Run the existing suite including `tests/test_campaign_economy_design.py`. Preserve all prior milestones, gym/lesson and transport rules; all new content remains planned until native acceptance.
