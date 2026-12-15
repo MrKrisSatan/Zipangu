@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/29_PERSISTENT_AI_TRAINERS.md",
+  "population": {
+    "academy_students": 2000,
+    "named_recurring_students_min": 100,
+    "named_included_in_students": true,
+    "academy_total_residents": 3000,
+    "additional_regional_trainers": "author and benchmark separately; persistent identities",
+    "recycle_persistent_ids": false,
+    "visible_actor_budget_provisional": 24,
+    "nearby_detailed_actor_budget_provisional": 48
+  },
+  "archetypes": [
+    {
+      "id": "team_builder",
+      "name": "Competitive Team Builder",
+      "goal": "Optimise roles, coverage, synergy, legal moves, items and EV training.",
+      "weights": {
+        "battle": 9,
+        "training": 10,
+        "capture": 5,
+        "research": 2,
+        "trade": 5,
+        "academy": 4
+      },
+      "default_profession": "ace_trainer"
+    },
+    {
+      "id": "dex_completionist",
+      "name": "Pokédex Completionist",
+      "goal": "Prioritise unregistered species/forms, evolution, regional habitats and fair trades.",
+      "weights": {
+        "capture": 10,
+        "research": 9,
+        "trade": 8,
+        "battle": 3,
+        "training": 3,
+        "academy": 4
+      },
+      "default_profession": "naturalist"
+    },
+    {
+      "id": "breeder",
+      "name": "Breeder",
+      "goal": "Hatch and care for Pokémon; seek compatible partners and trade surplus offspring.",
+      "weights": {
+        "breeding": 10,
+        "care": 9,
+        "trade": 8,
+        "research": 4,
+        "battle": 2,
+        "academy": 5
+      },
+      "default_profession": "breeder"
+    },
+    {
+      "id": "shiny_hunter",
+      "name": "Shiny Hunter",
+      "goal": "Seek eligible outbreaks and rare colour variants with patience, never guaranteed shinies.",
+      "weights": {
+        "capture": 9,
+        "research": 6,
+        "exploration": 7,
+        "trade": 4,
+        "battle": 2,
+        "academy": 3
+      },
+      "default_profession": "naturalist"
+    },
+    {
+      "id": "type_specialist",
+      "name": "Type Enthusiast",
+      "goal": "Prefer a favourite elemental type but adapt enough for gym challenges.",
+      "weights": {
+        "battle": 7,
+        "training": 8,
+        "capture": 7,
+        "trade": 5,
+        "academy": 4
+      },
+      "default_profession": "pokemon_master"
+    },
+    {
+      "id": "bond_trainer",
+      "name": "Companion Trainer",
+      "goal": "Keep favourite partners, favour friendship, affection and care over replacement.",
+      "weights": {
+        "care": 10,
+        "training": 6,
+        "battle": 5,
+        "breeding": 3,
+        "academy": 6
+      },
+      "default_profession": "mystic"
+    },
+    {
+      "id": "ranger",
+      "name": "Conservationist",
+      "goal": "Rescue, track, survey and protect habitats; avoid needless captures.",
+      "weights": {
+        "rescue": 10,
+        "research": 7,
+        "exploration": 7,
+        "care": 7,
+        "battle": 3,
+        "academy": 5
+      },
+      "default_profession": "ranger"
+    },
+    {
+      "id": "researcher",
+      "name": "Researcher",
+      "goal": "Complete field reports, catalogue forms and investigate evolution.",
+      "weights": {
+        "research": 10,
+        "capture": 6,
+        "exploration": 5,
+        "academy": 8,
+        "battle": 2
+      },
+      "default_profession": "professor"
+    },
+    {
+      "id": "merchant",
+      "name": "Merchant",
+      "goal": "Trade surplus goods, deliver contracts and compare discovered markets.",
+      "weights": {
+        "trade": 10,
+        "craft": 5,
+        "exploration": 5,
+        "battle": 2,
+        "academy": 4
+      },
+      "default_profession": "merchant"
+    },
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "goal": "Discover routes, ruins and expeditions; favour travel and field equipment.",
+      "weights": {
+        "exploration": 10,
+        "research": 6,
+        "capture": 5,
+        "rescue": 4,
+        "academy": 3
+      },
+      "default_profession": "adventurer"
+    },
+    {
+      "id": "coordinator",
+      "name": "Contest Star",
+      "goal": "Prepare appealing teams for performances, grooming and contests.",
+      "weights": {
+        "contest": 10,
+        "care": 8,
+        "training": 5,
+        "trade": 4,
+        "academy": 6
+      },
+      "default_profession": "coordinator"
+    },
+    {
+      "id": "investigator",
+      "name": "Investigator",
+      "goal": "Pursue appropriate faction assignments and clues without violating allegiance.",
+      "weights": {
+        "faction": 10,
+        "research": 6,
+        "battle": 5,
+        "exploration": 5,
+        "academy": 5
+      },
+      "default_profession": "detective"
+    },
+    {
+      "id": "casual",
+      "name": "Casual Student",
+      "goal": "Socialise, explore, attend classes and progress at a relaxed pace.",
+      "weights": {
+        "social": 10,
+        "academy": 9,
+        "care": 5,
+        "exploration": 4,
+        "battle": 2
+      },
+      "default_profession": "pokemon_master"
+    },
+    {
+      "id": "strategist",
+      "name": "Tactical Analyst",
+      "goal": "Scout public battle records and experiment with legal team combinations.",
+      "weights": {
+        "battle": 8,
+        "training": 9,
+        "research": 5,
+        "trade": 5,
+        "academy": 5
+      },
+      "default_profession": "strategist"
+    },
+    {
+      "id": "artisan",
+      "name": "Artisan",
+      "goal": "Craft useful items, repair gear, fulfil orders and trade materials.",
+      "weights": {
+        "craft": 10,
+        "trade": 7,
+        "research": 5,
+        "academy": 5,
+        "battle": 2
+      },
+      "default_profession": "engineer"
+    },
+    {
+      "id": "collector",
+      "name": "Specialist Collector",
+      "goal": "Collect a favourite family, theme or form category; retain favourites and trade duplicates.",
+      "weights": {
+        "capture": 9,
+        "trade": 9,
+        "research": 6,
+        "care": 5,
+        "academy": 4
+      },
+      "default_profession": "pokemon_master"
+    }
+  ],
+  "personality_axes": [
+    "ambition",
+    "competitiveness",
+    "curiosity",
+    "sociability",
+    "patience",
+    "generosity",
+    "risk_tolerance",
+    "loyalty",
+    "frugality",
+    "attachment_to_partners"
+  ],
+  "personality_axis_range": [
+    0,
+    100
+  ],
+  "pace_profiles": [
+    "relaxed",
+    "steady",
+    "ambitious"
+  ],
+  "progression": {
+    "trainer_level_cap": 100,
+    "talent_points_cap": 190,
+    "shared_xp_curve": "data/trainer_progression.json",
+    "shared_talent_graph": "data/trainer_talent_tree.json",
+    "shared_mastery_tracks": 16,
+    "one_active_profession": true,
+    "personal_badges_max": 80,
+    "personal_lessons_max": 80,
+    "personal_regional_qualifications_max": 10,
+    "personal_regional_qualifications_use_existing_seal_point_slots": true,
+    "academy_starter_claims_max": 1,
+    "regional_starter_claims_max": 10,
+    "can_outpace_player": true,
+    "player_story_flags_owned_only_by_player": true,
+    "earned_progress_only": true
+  },
+  "schedule": {
+    "clock": "shared_monotonic_game_clock",
+    "decision_tick_hours": 6,
+    "distant_tick_hours": 24,
+    "academy_return_after_each_new_badge": true,
+    "lesson_before_next_new_badge": true,
+    "optional_visit_interval_days": [
+      3,
+      10
+    ],
+    "schedule_weather_aware": true,
+    "offline_progress_default": false,
+    "local_actor_unique": true,
+    "simulation_fidelity": [
+      "visible",
+      "nearby",
+      "distant"
+    ],
+    "reserve_next_action_before_execution": true
+  },
+  "trade": {
+    "atomic": true,
+    "ownership_records": true,
+    "npc_to_npc": true,
+    "player_to_npc": true,
+    "trade_evolution": true,
+    "optional_tradeback_contract": true,
+    "protect_favourites": true,
+    "allow_npc_counteroffers": true,
+    "require_consent": true,
+    "market_revision_validation": true,
+    "no_generated_on_offer": true,
+    "postings_expire_in_game": true,
+    "mandatory_species_access_independent": true
+  },
+  "battle": {
+    "use_actual_owned_roster": true,
+    "level_normalisation_only_explicit": true,
+    "legal_moves_items_abilities": true,
+    "no_player_level_scaling_for_persistent_ordinary_opponents": true,
+    "preserve_authored_gym_story_rules": true,
+    "no_hidden_information": true,
+    "persistent_results": true,
+    "challenge_decline_allowed": true,
+    "competitive_affection_rules": "docs/27_TRAINER_TALENT_TREE.md"
+  },
+  "protect_authored_ids": [
+    "dyanari"
+  ],
+  "region_ids": [
+    "kanto",
+    "johto",
+    "hoenn",
+    "sinnoh",
+    "sevii",
+    "almia",
+    "oshu",
+    "hokuriku",
+    "sanin",
+    "shikoku"
+  ],
+  "social": {
+    "pokégear_contacts": true,
+    "relationship_memory": true,
+    "trade_board": true,
+    "offline_leaderboards": true,
+    "house_cup_contributions": true,
+    "optional_companions": true
+  },
+  "invariants": {
+    "offline": true,
+    "all_species_access_independent": true,
+    "academy_essential_services_protected": true,
+    "main_story_unaffected": true,
+    "one_owner_per_pokemon": true,
+    "one_location_per_trainer": true
+  }
+}
