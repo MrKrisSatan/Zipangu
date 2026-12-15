@@ -77,11 +77,16 @@ func draw_field() -> void:
 	var h := canvas.y
 	if view.context in ["admission","journal"]:
 		return
+	var city: bool = view.data.get("district","garden") != "garden"
+	if view.context == "field" and (city or view.route != ""):
+		box(Rect2(10,10,228,48),INK)
+		label(Vector2(22,31),view.location,16,GOLD)
+		label(Vector2(22,49),view.route if view.route != "" else ("Map   ·   Walking routes" if imported else "Synthetic city preview"),13)
 	if imported and view.context == "field" and not show_controls:
 		if single:
 			button("gear","Pokégear",w-118,h-58,108)
 		return
-	if not imported:
+	if not imported and not city and view.route == "":
 		box(Rect2(10,10,231,48),INK)
 		label(Vector2(24,31),"AETHERIS   /   FIELD LAB",15,GOLD)
 		label(Vector2(24,49),"Synthetic garden   ·   %s" % State.weather(view.data.steps),13)
@@ -255,7 +260,11 @@ func draw_gear() -> void:
 				label(Vector2(32,y+444),Rules.result(id),16,MILK,w-66)
 			else:
 				label(Vector2(32,y+434),"Finish Sora’s survey for the journal.",15)
+	elif title == "Map" and d.get("district","garden") != "garden":
+		label(Vector2(94,y+327),view.location,17,MINT)
+		draw_multiline_string(ThemeDB.fallback_font,Vector2(32,y+354),view.directions,HORIZONTAL_ALIGNMENT_LEFT,w-68,16,5,MILK)
 	elif title == "Map":
+		label(Vector2(94,y+326),"South   ›   Celestial Park",15,MINT)
 		var step := 8 if view.grid_ready else 12
 		var origin := Vector2(w/2-8.5*step,y+333)
 		if view.grid_ready:

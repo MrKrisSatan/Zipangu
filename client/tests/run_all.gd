@@ -13,6 +13,7 @@ func check(ok: bool, label: String) -> void:
 func _initialize() -> void:
 	test_admission()
 	test_study()
+	test_city()
 	test_mesh()
 	test_town_reader()
 	test_texture_reader()
@@ -382,3 +383,93 @@ func test_mesh() -> void:
 	var rgba: PackedByteArray = reader.HG.decode(bank,"x","p",8,16)
 	check(rgba.size() == 512 and rgba[0] == 255 and rgba[3] == 255 and rgba[7] == 0,"rectangular A5I3")
 	check(reader.HG.decode(bank,"x","p",8,8).is_empty(),"texture size mismatch")
+
+func test_city() -> void:
+	var game := State.new()
+	var path := "user://city-"+game.session
+	var slot := Slot.new(path)
+	game.persist = slot.save
+	var reg := game.command("register","touch")
+	reg.payload = {"name":"Lee","gender":"Boy"}
+	game.apply(reg)
+	for i in 4:
+		game.apply(game.command("down","controller"))
+	var garden := game.data.duplicate(true)
+	var cross := game.command("down","controller")
+	game.persist = func(_d): return false
+	check(game.apply(cross) == "storage" and game.data == garden,"city exit rollback")
+	game.persist = slot.save
+	check(game.apply(cross) == "ok" and game.apply(cross) == "duplicate","single park entry")
+	check(game.data.get("district") == "park" and game.data.steps == 5,"garden south to park")
+	check(Slot.new(path).read() == game.data and slot.decode(path+".1").payload == garden,"legacy to city")
+	var bad := game.data.duplicate(true)
+	bad.district = "johto"
+	check(not slot.save(bad),"cannot teleport to region")
+	bad.district = "park"
+	bad.x = 8
+	bad.y = 4
+	check(not slot.save(bad),"cannot spawn inside fountain")
+	var city = State.City
+	var traversed := 0
+	for place in city.NAMES:
+		var gates: Dictionary = city.gates(place)
+		var start: Vector2i = gates.keys()[0]
+		var seen := {start:true}
+		var todo := [start]
+		while not todo.is_empty():
+			var p: Vector2i = todo.pop_back()
+			for dir in State.DIR.values():
+				var step: Vector2i = p+dir
+				if not seen.has(step) and State.can_stand(place,step):
+					seen[step] = true
+					todo.append(step)
+		for gate in gates:
+			check(seen.has(gate),place+" connected gate")
+			var target: Dictionary = gates[gate]
+			var actor := State.new()
+			actor.data = garden.duplicate(true)
+			actor.data.merge({"district":place,"x":gate.x,"y":gate.y},true)
+			var status := actor.apply(actor.command("confirm","touch"))
+			if status == "ok" and actor.data.district == target.name and State.valid(actor.data):
+				traversed += 1
+			check(actor.data.profile == garden.profile and actor.data.found == garden.found,"travel preserves profile")
+			actor.apply(actor.command("confirm","touch"))
+			check(actor.data.district == place and actor.data.x == gate.x and actor.data.y == gate.y,"route returns")
+	check(traversed == 32,"all paths work both ways")
+	game.apply(game.command("confirm","keyboard"))
+	check(game.data.district == "garden" and game.data.x == 8 and game.data.y == 10,"return to garden")
+	game.apply(game.command("Academy","controller"))
+	for i in 5:
+		game.apply(game.command("confirm","controller"))
+	check(game.data.has("identity") and Slot.new(path).read() == game.data,"enrol after walking")
+	game.apply(game.command("down","controller"))
+	check(game.data.district == "park" and Slot.new(path).read() == game.data,"enrolled travel")
+	var signed_path := path+"-signed"
+	var signed_slot := Slot.new(signed_path)
+	var signed_game := State.new()
+	signed_game.data = game.data.duplicate(true)
+	signed_game.data.erase("district")
+	signed_game.data.x = 8
+	signed_game.data.y = 10
+	var signed_before := signed_game.data.duplicate(true)
+	check(signed_slot.save(signed_before) and signed_slot.decode(signed_path+".1").schema_version == 2,"field-2 fixture")
+	signed_game.persist = signed_slot.save
+	signed_game.apply(signed_game.command("down","controller"))
+	check(signed_slot.decode(signed_path+".0").schema_version == 3 and Slot.new(signed_path).read() == signed_game.data,"field-2 city migration")
+	var interrupted := FileAccess.open(signed_path+".0",FileAccess.WRITE)
+	interrupted.store_string("{")
+	interrupted.close()
+	check(Slot.new(signed_path).read() == signed_before,"damaged field-3 falls back to field-2")
+	for suffix in [".0",".1"]:
+		DirAccess.remove_absolute(signed_path+suffix)
+	var store := State.new()
+	store.data = game.data.duplicate(true)
+	store.data.merge({"district":"shopping","x":12,"y":4},true)
+	store.apply(store.command("confirm","touch"))
+	check(store.pending_sale,"same coat counter")
+	store.apply(store.command("confirm","touch"))
+	check(store.data.profile.coat and store.data.profile.funds == 600,"shared shop funds")
+	store.apply(store.command("confirm","touch"))
+	check(not store.pending_sale,"no duplicate coat")
+	for suffix in [".0",".1"]:
+		DirAccess.remove_absolute(path+suffix)

@@ -11,3 +11,6 @@
 
 - Added a bounded local New Bark movement grid and reversible Map study for the pinned US edition.
 - Added v8 Field Lab enrolment, 36 identity options, field-2 saves, an optional journal with Sora and updated native display summaries.
+
+- Imported and verified one local New Bark textured terrain mesh. The study retains its tile fallback.
+- Linked ten Aetheris district courtyards and South Airport, with Founders’ Hall, Pokégear walking directions, shared coat purchases and field-3 checkpoints.

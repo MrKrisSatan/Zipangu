@@ -69,6 +69,8 @@
       "lab_identity": "client_verified",
       "lab_sora_journal": "client_verified",
       "field_1_to_2_save": "client_verified",
+      "walking_graph": "client_verified",
+      "field_3_save": "client_verified",
       "district_gameplay": "planned",
       "evidence": "worklog/M1.md"
     },

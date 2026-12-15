@@ -345,6 +345,11 @@ func _draw() -> void:
 			actor(origin+partner,"pikachu",tail_face,true)
 		if y == row:
 			actor(origin+player,bank,face,true)
+	if not model.has("study"):
+		var gate := origin+Vector2(8,10)*CELL
+		for i in 5:
+			rect(gate+Vector2(2+i,5+i),13-i*2,2,"6f4350")
+			rect(gate+Vector2(3+i,5+i),11-i*2,1,"ffe577")
 	if State.weather(model.steps) == "Rain":
 		draw_rect(Rect2(Vector2.ZERO,size),Color(0.08,0.14,0.26,0.14))
 		for i in 46:

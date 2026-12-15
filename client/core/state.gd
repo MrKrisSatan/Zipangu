@@ -9,6 +9,7 @@ const Identity = preload("res://core/identity.gd")
 var draft := {}
 var page := 0
 var activity := 0
+const City = preload("res://core/city.gd")
 const Town = preload("res://platform/town.gd")
 var grid := PackedByteArray()
 var study := Vector2i(16,16)
@@ -62,6 +63,12 @@ func command(action: String, source: String) -> Command:
 static func walkable(p: Vector2i) -> bool:
 	return p.y >= 0 and p.y < MAP.size() and p.x >= 0 and p.x < MAP[p.y].length() and MAP[p.y][p.x] in [".","="] and p != SORA and p not in STATIONS
 
+static func can_stand(place: String, p: Vector2i) -> bool:
+	return walkable(p) if place == "garden" else City.walkable(place,p)
+
+static func at_counter(place: String, p: Vector2i) -> bool:
+	return (place == "garden" and p.distance_squared_to(SHOP) <= 1) or (place == "shopping" and p == City.DESK)
+
 static func valid_name(value: Variant) -> bool:
 	if not value is String or value.length() < 1 or value.length() > 14 or value != value.strip_edges():
 		return false
@@ -93,12 +100,14 @@ static func valid(d: Dictionary) -> bool:
 		return false
 	if d.has("identity") and (not d.has("profile") or not Identity.valid(d.identity,d.reward)):
 		return false
-	if d.size() != 6+int(d.has("profile"))+int(d.has("identity")):
+	if d.has("district") and (not d.has("profile") or not d.district is String or not City.NAMES.has(d.district)):
+		return false
+	if d.size() != 6+int(d.has("profile"))+int(d.has("identity"))+int(d.has("district")):
 		return false
 	for k in ["x","y","found","steps"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or d[k] < 0 or d[k] > 2147483647 or d[k] != int(d[k]):
 			return false
-	return walkable(Vector2i(int(d.x),int(d.y))) and d.found <= 7 and (not d.reward or (d.met and d.found == 7))
+	return can_stand(d.get("district","garden"),Vector2i(int(d.x),int(d.y))) and d.found <= 7 and (not d.reward or (d.met and d.found == 7))
 
 static func objective(d: Dictionary) -> String:
 	if d.reward:
@@ -123,10 +132,21 @@ func academy_summary() -> String:
 		Identity.BACKGROUNDS[id.background][0],Identity.AIMS[id.aim][0],note]
 
 func snapshot() -> Dictionary:
+	var place: String = data.get("district","garden")
+	var route := ""
+	var point := Vector2i(data.x,data.y)
+	var gates := City.gates(place)
+	if gates.has(point):
+		route = "Check   ›   "+City.NAMES[gates[point].name]
+	if place == "garden" and point == Vector2i(8,9):
+		route = "▼   Celestial Park"
+	if place == "shopping" and point == City.DESK:
+		route = "Check   ›   Outfit counter"
 	return {"session_id":session, "revision":revision, "context":context, "tab":tab,
+		"location":City.NAMES[place],"route":route,"directions":City.directions(place),
 		"academy":academy_summary(),"draft":draft.duplicate(true),"page":page,"activity":activity,
 		"grid_ready":grid.size() == 2048, "study_x":study.x,"study_y":study.y,
-		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data)}
+		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data) if place == "garden" else "Open Map for walking routes."}
 
 func apply(c: Command) -> String:
 	if c.session_id != session:
@@ -140,6 +160,8 @@ func apply(c: Command) -> String:
 	var a := c.action
 	var next := data.duplicate(true)
 	var line := ""
+	var place: String = data.get("district","garden")
+	var here := Vector2i(data.x,data.y)
 	if context == "admission":
 		if a == "back" and page > 0:
 			page -= 1
@@ -188,7 +210,7 @@ func apply(c: Command) -> String:
 			study = destination
 		else:
 			return "invalid"
-	elif context == "menu" and tab == 2 and a == "confirm" and grid.size() == 2048:
+	elif context == "menu" and tab == 2 and place == "garden" and a == "confirm" and grid.size() == 2048:
 		var spawn := Vector2i(16,16)
 		if not data.has("profile") or not Town.permits(grid,spawn):
 			return "invalid"
@@ -204,7 +226,7 @@ func apply(c: Command) -> String:
 		if a not in ["confirm","back"]:
 			return "invalid"
 		if a == "confirm":
-			if next.profile.coat or next.profile.funds < PRICE or Vector2i(next.x,next.y).distance_squared_to(SHOP) > 1:
+			if next.profile.coat or next.profile.funds < PRICE or not at_counter(place,here):
 				return "invalid"
 			next.profile.funds -= PRICE
 			next.profile.coat = true
@@ -233,23 +255,31 @@ func apply(c: Command) -> String:
 		context = "menu"
 	elif context == "menu" and a == "confirm":
 		context = "field"
+	elif context == "field" and data.has("profile") and City.crossing(place,here,a):
+		var gate: Dictionary = City.gates(place)[here]
+		next.district = gate.name
+		next.x = gate.arrival.x
+		next.y = gate.arrival.y
+		next.steps += 1
 	elif context == "field" and DIR.has(a):
-		var p := Vector2i(data.x, data.y) + Vector2i(DIR[a])
-		if not walkable(p):
+		var p := here + Vector2i(DIR[a])
+		if not can_stand(place,p):
 			return "blocked"
 		next.x = p.x
 		next.y = p.y
 		next.steps += 1
+	elif context == "field" and a == "confirm" and data.has("profile") and at_counter(place,here):
+		if next.profile.coat:
+			line = "Campus shop   /   You own the Storm coat. Change outfits on your Trainer card."
+		else:
+			pending_sale = true
+			line = "Campus shop   /   Buy a Storm coat for ₽2,400? You have ₽3,000."
+	elif context == "field" and a == "confirm" and place != "garden":
+		line = City.inspect(place,here,data)
 	elif context == "field" and a == "confirm":
-		var p := Vector2i(data.x, data.y)
+		var p := here
 		line = "Stand beside Sora or a gold wind gauge."
-		if p.distance_squared_to(SHOP) <= 1 and next.has("profile"):
-			if next.profile.coat:
-				line = "Campus shop   /   You own the Storm coat. Change outfits on your Trainer card."
-			else:
-				pending_sale = true
-				line = "Campus shop   /   Buy a Storm coat for ₽2,400? You have ₽3,000."
-		elif p.distance_squared_to(SORA) <= 2:
+		if p.distance_squared_to(SORA) <= 2:
 			next.met = true
 			if next.reward:
 				line = "Sora   /   The Sky pin suits you. Thanks for the readings!"

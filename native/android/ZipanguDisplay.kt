@@ -298,6 +298,7 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                 "Weather" -> listOf("Clear","Breeze","Rain","Cloud")[(d.getInt("steps") / 24) % 4]
                 "Map" -> when {
                     field == "study" -> "New Bark study  ·  Back to return"
+                    d.optString("district","garden") != "garden" -> s.optString("location") + "\n" + s.optString("directions")
                     s.optBoolean("grid_ready") -> "Confirm to start New Bark collision study"
                     else -> "Garden   " + d.getInt("x") + ", " + d.getInt("y")
                 }

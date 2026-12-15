@@ -15,6 +15,7 @@ var gear := PanelView.new()
 var viewport := SubViewport.new()
 var surface := SubViewportContainer.new()
 var island
+var promenade := preload("res://game/promenade.gd").new()
 var local_art := false
 var desktop: Window
 var mode := 1
@@ -67,6 +68,9 @@ func _ready() -> void:
 	else:
 		island = Island.new()
 	viewport.add_child(island)
+	if local_art:
+		promenade.art = island.art
+	viewport.add_child(promenade)
 	field.chosen.connect(dispatch)
 	gear.chosen.connect(dispatch)
 	get_window().size_changed.connect(layout)
@@ -175,9 +179,17 @@ func layout() -> void:
 	field.single = mode == 0 and not attached
 	gear.visible = mode != 0 or (state.context == "menu" and not attached) or state.context in ["admission","journal"]
 	field.visible = mode != 0 or not gear.visible
-	if local_art:
+	if promenade.visible:
+		# Keep both rims in view on desktop. Small screens scroll to the player.
+		surface.stretch_shrink = clampi(floori(minf(field.size.x/280,field.size.y/210)),1,12)
+	elif local_art:
 		surface.stretch_shrink = clampi(roundi(minf(field.size.x/256,field.size.y/192)),1,12)
-	island.fit(field.size)
+	else:
+		surface.stretch_shrink = 1
+	if promenade.visible:
+		promenade.fit(field.size)
+	else:
+		island.fit(field.size)
 	field.queue_redraw()
 	gear.queue_redraw()
 
@@ -192,7 +204,23 @@ func refresh() -> void:
 		pose.x = state.study.x
 		pose.y = state.study.y
 		pose.study = true
-	island.show_state(pose)
+	var in_city: bool = pose.get("district","garden") != "garden"
+	if in_city and promenade.place != pose.district:
+		held_direction = ""
+	if in_city != promenade.visible:
+		held_direction = ""
+		if local_art:
+			island.model = {}
+		else:
+			island.last = Vector2i(-1,-1)
+	promenade.visible = in_city
+	island.visible = not in_city
+	promenade.set_process(in_city)
+	island.set_process(not in_city)
+	if in_city:
+		promenade.show_state(pose)
+	else:
+		island.show_state(pose)
 	layout()
 	if bridge and not arrival.visible:
 		bridge.publish(JSON.stringify(snapshot))
@@ -300,6 +328,7 @@ func complete_import(result: String) -> void:
 			field.land = island.has_mesh
 			gear.land = island.has_mesh
 			viewport.add_child(island)
+			promenade.art = island.art
 			info = "HeartGold graphics ready."
 		else:
 			info = "Cache verification failed."
@@ -470,6 +499,56 @@ func smoke() -> void:
 	dispatch("confirm","controller",state.revision)
 	await RenderingServer.frame_post_draw
 	passed = verify_smoke(325, state.context == "menu" and state.data.reward and state.data.identity.entry == "workshop") and passed
+	dispatch("back","controller",state.revision)
+	for i in 5:
+		dispatch("down","keyboard",state.revision)
+	passed = verify_smoke(330, state.data.get("district") == "park" and promenade.visible and not island.visible) and passed
+	for i in 6:
+		dispatch("down","controller",state.revision)
+	for i in 5:
+		dispatch("right","controller",state.revision)
+	for frame in 12:
+		await RenderingServer.frame_post_draw
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-park.png")
+	dispatch("Map","keyboard",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(331, state.context == "menu" and gear.visible and not gear.targets.has("confirm")) and passed
+	dispatch("back","keyboard",state.revision)
+	for i in 5:
+		dispatch("down","controller",state.revision)
+	passed = verify_smoke(332, state.data.get("district") == "airport" and state.data.reward) and passed
+	for i in 5:
+		dispatch("down","keyboard",state.revision)
+	for frame in 12:
+		await RenderingServer.frame_post_draw
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-airport.png")
+	for i in 6:
+		dispatch("up","keyboard",state.revision)
+	passed = verify_smoke(333, state.data.get("district") == "park" and state.data.identity.entry == "workshop") and passed
+	# Visit the north entrance, enter the public hall and return through its door.
+	for i in 4:
+		dispatch("up","controller",state.revision)
+	for i in 2:
+		dispatch("left","controller",state.revision)
+	for i in 5:
+		dispatch("up","controller",state.revision)
+	for i in 2:
+		dispatch("right","controller",state.revision)
+	for i in 2:
+		dispatch("up","controller",state.revision)
+	passed = verify_smoke(334, state.data.get("district") == "academy") and passed
+	for i in 4:
+		dispatch("up","controller",state.revision)
+	for i in 4:
+		dispatch("right","controller",state.revision)
+	for i in 3:
+		dispatch("up","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(335, state.data.get("district") == "hall") and passed
+	dispatch("confirm","controller",state.revision)
+	passed = verify_smoke(336, state.data.get("district") == "academy" and Vector2i(state.data.x,state.data.y) == State.City.DESK) and passed
 	print("WINDOW SMOKE ", passed, " desktop=",desktop != null)
 	get_tree().quit(0 if passed else 1)
 

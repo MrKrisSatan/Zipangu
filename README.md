@@ -1,5 +1,5 @@
 # Pokémon Zipangu v8 | Native Client / Celestial Academy
-The first playable build is **Field Lab**, an offline prototype with optional locally imported HeartGold field graphics. Meet the professor, enter your name and gender, and start in the Aetheris garden wearing your school uniform. Choose a house, background and career goal at enrolment, or defer the decision to the Academy tab. Talk to Sora, survey the three gold wind gauges and return for a jacket. Walk north to the striped awning to buy a Storm coat. Use Trainer to change clothes. The full campaign and a complete imported town remain in development.
+The first playable build is **Field Lab**, an offline prototype with optional locally imported HeartGold field graphics. Meet the professor, enter your name and gender, and start in the Aetheris garden wearing your school uniform. Choose a house, background and career goal at enrolment, or defer the decision to the Academy tab. Talk to Sora, survey the three gold wind gauges and return for a jacket. Walk north to the striped awning to buy a Storm coat. Use Trainer to change clothes. Walk south out of the garden into Celestial Park. Follow the gold arrows or open Map to explore the linked courtyards, Founders’ Hall and airport. The full campaign and a complete imported town remain in development.
 
 ## Portable tools on Windows 11 x64
 
@@ -17,7 +17,7 @@ The repository provides the scripts. Large third-party tool archives download di
 
 ## Use your HeartGold graphics
 
-For the verified US English revision 0 only, place your own dump in `private/roms` and run the command below. Restart the client after import. This verifies 101 field images and the New Bark movement grid in separate private caches. Try Map → New Bark after importing. It never modifies the ROM. Use [the device guide](docs/21_FIELD_LAB.md) for Android and Linux. Other revisions and game families remain unsupported. With no valid cache the lab falls back to synthetic geometry.
+For the verified US English revision 0 only, place your own dump in `private/roms` and run the command below. Restart the client after import. This verifies 101 field images, the New Bark movement grid and its textured 3D terrain in separate private caches. In the garden, try Map → New Bark after importing. It never modifies the ROM. Use [the device guide](docs/21_FIELD_LAB.md) for Android and Linux. Other revisions and game families remain unsupported. With no valid cache the lab falls back to synthetic geometry.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\import_field.ps1
@@ -50,7 +50,7 @@ V7 replaces the ROM-patching implementation, not the game design. V6 academy rul
 Normal development uses the synthetic lab. The intended campaign requires a verified local source. Keep dumps under private/roms locally. Run `python -m tools.inventory` from the root to create the private scan. See [verified field graphics and grid](worklog/M0B.md). The original town, campaigns and other game formats remain open.
 
 ## V8 — Aetheris City and Trainer RPG expansion
-The approved design now includes a city-scale floating academy, four Mythical Pokémon houses with trade-offs, trainer backgrounds and specialisations, and expanded offline life, ecology, investigations and endgame systems. See [v8 design](docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md) and [backlog](data/backlog.json). The [Field Lab guide](docs/21_FIELD_LAB.md) covers the playable enrolment and Sora journal. City construction, full careers and the broader simulation remain planned.
+The approved design now includes a city-scale floating academy, four Mythical Pokémon houses with trade-offs, trainer backgrounds and specialisations, and expanded offline life, ecology, investigations and endgame systems. See [v8 design](docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md) and [backlog](data/backlog.json). The [Field Lab guide](docs/21_FIELD_LAB.md) covers the playable enrolment and Sora journal. Initial outdoor routes are walkable. Full district construction, careers and simulation remain planned.
 
 ### Professor's Charizard travel (planned)
 See [doc 23](docs/23_CHARIZARD_TRANSPORT.md): lab-first departure to any region, free Pokégear transport back to Aetheris and safe regional resume. The public airport remains separate. No new client verification claimed.

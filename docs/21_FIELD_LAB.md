@@ -10,6 +10,22 @@ After earning the Sky pin, visit Academy for Sora’s optional wind journal. Pre
 
 Signing upgrades the lab checkpoint to field-2. Keep both rotating generations together and use this build or newer once enrolled. Old clients cannot read the new schema. Closing an unsigned draft leaves your previous save intact.
 
+## Walk into Aetheris
+
+**Keep both checkpoint files together and use this build or newer once you enter the city.** The first district crossing writes field-3. Both earlier versions are accepted with their existing identity or with no identity assigned. The old generation survives the first write. Keep separate backups if you intend to go back to an earlier build.
+
+Walk south from the garden starting square. At the bottom of the centre path, continue down or press Check. You arrive at the north-west gate of Celestial Park. Move down to enter the park. Stand on a gold arrow and walk outwards or use Check to cross. Crossing again on the same square takes you back. Open Map for a list of local exits.
+
+| From Celestial Park | Route |
+| --- | --- |
+| North | Walk round the fountain to North Academy. Use the doorway on the right to enter Founders’ Hall. |
+| West | The stadium courtyard leads south to the Pokémon Centre and west from there to the observatory. |
+| East | Market Street shares the garden’s Storm coat stock. Stand below the striped awning and use Check. Continue south for the arcade and east for Civic Terrace. |
+| South | Visit South Airport. Its east and west paths lead to the arcade and Pokémon Centre. |
+| North-west | Return to the survey garden for Sora and the New Bark study. |
+
+The two residence courtyards connect to the academy and their respective side streets. All public routes are free, including for trainers who deferred enrolment. Check the district for a short introduction. These are compact early courtyards with one public hall. The stadium, Centre and terminal are landmarks. Their battles, healing and flights are pending. Regional departures with the professor remain separate from public flights.
+
 ## Import local graphics
 
 The current Windows profile already has the verified field pack if the local import command has succeeded. On a second PC clone the repository, place the supported unmodified US English HeartGold revision 0 dump in `private/roms/` and run the following from the root.
