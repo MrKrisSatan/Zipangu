@@ -13,3 +13,6 @@
 Milestone rows retain planned status until their full native acceptance criteria pass. Progress and blockers are under progress in data/backlog.json. There are no device_verified or release_verified claims. Latest evidence is in worklog/M0.md, M0A.md and M0B.md. See KNOWN_ISSUES.md for release risks and NEXT_SESSION.md for resumption.
 
 The player enters the grounds in a school uniform. Professor Aster, the survey, the companion and starting funds are development defaults. The actual game still requires the approved academy starter and story. The new field draws locally decoded artwork on a pixel grid. The original synthetic orthographic 3D renderer remains available. Imported town models, camera calibration and regional assets including airports and rail stations require separate authoring and verification.
+
+## V8 scope update (15 December 2026)
+User-approved design expansion added in [doc 22](docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md) and backlog acceptance fields. City, house/identity and all new optional systems are **planned**. No build, device test, importer or gameplay acceptance is newly claimed by this design update. Keep all evidence above and resume existing tasks.
