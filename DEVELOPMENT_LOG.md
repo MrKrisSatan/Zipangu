@@ -65,3 +65,18 @@ Resumed clean main at 7bf4a74. Reviewed staged files and ran `python tools/audit
 | zipangu-debug.apk | DA35782218EBAA0AA0F2762D8B08E876A2F71204B330D587B7EC732CBBE703A1 |
 
 Next verify one New Bark building placement and model. Continue the party and battle foundation before enabling hospital, stadium or regional travel services.
+
+## 15 December 2026 · New Bark exteriors and first practical
+
+- Reviewed and pushed f2a6a0c and 3950889. Verified origin/main at 3950889 after the outgoing source audit passed for 162 distinct UTF-8 blobs across three trees. Private assets and builds stay local.
+- [M0B](worklog/M0B.md) records source verification, the independent mesh comparison, its correction and the follower bank cross-check. Ran the pinned Godot console with `--headless --path client --script res://tests/import_field.gd -- <local-source>` twice. Re-import for older caches. The Windows export loaded 18 terrain surfaces, eight building and door instances and 133 field images. Nine other placement records remain unrendered.
+- [M1](worklog/M1.md) covers the starter, field-4 recovery, Dyanari encounter, UI, Android controls and Centre. Fixed an initial Godot type inference error on the Party panel. Reviewed private starter and battle previews locally. No exact mid-match resume or regional travel yet.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1 -Android` passed validation, 61 Python tests, 386 Godot checks, synthetic Windows smokes and three debug exports. Android emitted the existing EditorSettings diagnostic for shutdown_adb_on_exit at shutdown. The APK passed v2 signature, architecture, permission, plugin and asset checks. See local work/v8-trial-build.log.
+- `build/Zipangu.console.exe --quit-after 200 -- --smoke --field-smoke --town-smoke` passed on Windows with the private caches, including touch simulation, changing layouts, a Pikachu victory and recovery. The 60-frame garden sample measured 16.673 ms median and 16.717 ms p95. See work/v8-trial-field.log. Sustained performance remains unmeasured.
+- `adb devices` listed no device. Android single screen, stock Thor dual screen, physical controller and Bazzite/Linux runtime tests remain blocked. All top-level milestones remain planned. Verified local build copies against the hashes below.
+
+| Debug build at 3950889 | SHA-256 |
+| --- | --- |
+| Zipangu.exe | 51F660EF033D3BE26DD710C148AE69BB5A3F42D09CA8FCFCE6718D1733B57DC6 |
+| Zipangu.x86_64 | 47915AAD4430D49EA6B7B59C030BD613E071FB315CAA31A913A0F96C92ACC44C |
+| zipangu-debug.apk | 986E896A40BA7B7F5B7590E1478DC2A3984E2CC9C7E556D8FB880E1BA9D6AD14 |
