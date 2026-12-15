@@ -28,3 +28,6 @@ Docs 25–26 and three machine-readable manifests add 50 regional acts, five aca
 
 ## V8 Trainer Constellation amendment
 Doc 27, compact talent manifest, deterministic graph generator and host design test source added. Planned 689-node interconnected tree, 16 sectors, 64 clusters, 16 keystones, 190 maximum points. Runtime trainer XP, modifier handlers, battle affection and interactive app remain planned. Existing native and device evidence unchanged.
+
+## V8 trainer progression amendment
+Doc 28 and trainer progression manifest define a level 1–100 curve, 21 milestones including orientation, 16 vocational mastery tracks and cosmetic post-cap legacy. Design/reference test source added. New runtime XP, awards, assessment, mastery and UI remain planned; no new native/device verification claimed.
