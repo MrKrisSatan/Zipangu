@@ -43,3 +43,13 @@ class StoryCosmeticsTests(unittest.TestCase):
         self.assertEqual(visible_slots(current,True)['outfit'],'rocket_uniform');self.assertEqual(current['outfit'],'kimono')
         current,ok=equip(current,owned,'outfit_none');self.assertTrue(ok);self.assertEqual(visible_slots(current)['top'],'top_hoodie')
         self.assertEqual(equip(current,owned,'hair_long'),(current,False))
+
+    def test_school_uniform_and_free_separates(self):
+        self.assertEqual(DEFAULTS['outfit'], 'academy_uniform')
+        self.assertNotIn('top', visible_slots(DEFAULTS))
+        separates, ok = equip(DEFAULTS, set(), 'outfit_none')
+        self.assertTrue(ok)
+        self.assertEqual(visible_slots(separates)['top'], DEFAULTS['top'])
+        self.assertEqual(equip(separates, set(), 'academy_uniform'), (DEFAULTS, True))
+        self.assertFalse(equip(DEFAULTS, set(), 'survey_jacket')[1])
+        self.assertTrue(equip(DEFAULTS, {'survey_jacket'}, 'survey_jacket')[1])

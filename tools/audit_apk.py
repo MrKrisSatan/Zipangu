@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 asset = re.compile(r"assets/(?:_cl_|assets\.sparsepck|project\.binary|crest\.svg(?:\.import)?|"
-                   r"main\.tscn\.remap|(?:core/(?:slot|state)|game/island|platform/router|ui/panel|main)\.gd(?:c|\.remap)|"
+                   r"main\.tscn\.remap|(?:core/(?:slot|state)|game/island|platform/router|ui/(?:panel|arrival)|main)\.gd(?:c|\.remap)|"
                    r"\.godot/(?:uid_cache\.bin|global_script_class_cache\.cfg|"
                    r"imported/crest\.svg-[a-f0-9]+\.ctex|exported/\d+/export-[a-f0-9]+-main\.scn))")
 with ZipFile(sys.argv[1]) as apk:

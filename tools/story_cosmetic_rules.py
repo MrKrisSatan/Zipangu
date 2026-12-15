@@ -24,13 +24,13 @@ def purchase(money,owned,shop,item,confirm=True):
     return money-record['price'],owned|{item},True
 
 def equip(current,owned,item):
-    if item not in ITEMS or (item not in owned and item not in DEFAULTS.values()): return dict(current),False
+    if item not in ITEMS or (item not in owned and ITEMS[item]['unlock'] != 'default'): return dict(current),False
     if ITEMS[item]['unlock']=='story_disguise': return dict(current),False
     return {**current,ITEMS[item]['slot']:item},True
 
 def visible_slots(current,disguise=False):
     shown=dict(current)
     if disguise: shown['outfit']='rocket_uniform'
-    if shown.get('outfit')!=DEFAULTS['outfit']:
+    if shown.get('outfit','outfit_none') != 'outfit_none':
         for slot in WARD['outfit_masks_slots']: shown.pop(slot,None)
     return shown

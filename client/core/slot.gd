@@ -24,6 +24,8 @@ func decode(file: String) -> Dictionary:
 		return {}
 	if typeof(e.get("generation")) != TYPE_FLOAT or e.generation < 1 or e.generation > 9007199254740991 or int(e.generation) != e.generation:
 		return {}
+	if e.payload.has("profile"):
+		e.payload.profile.funds = int(e.payload.profile.funds)
 	e.schema_version = 1
 	e.generation = int(e.generation)
 	for k in ["x","y","steps","found"]:

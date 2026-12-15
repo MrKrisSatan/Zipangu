@@ -20,6 +20,7 @@ var bridge: Object
 var attached := false
 var info := ""
 var testing := false
+var arrival := preload("res://ui/arrival.gd").new()
 var held_direction := ""
 var held_source := ""
 var countdown := 0.0
@@ -68,12 +69,31 @@ func _ready() -> void:
 		bridge = Engine.get_singleton("ZipanguDisplay")
 		gear.native = true
 		bridge.connect("displayEvent",native_event,CONNECT_DEFERRED)
-		bridge.probe()
 	if mode == 3 and not desktop:
 		mode = 0
+	add_child(arrival)
+	arrival.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	arrival.enrol.connect(register)
+	arrival.visible = not state.data.has("profile")
+	arrival.notice = "Save locked. Check files." if slot.locked else ""
+	if not arrival.visible and bridge:
+		bridge.probe()
 	refresh()
 	if testing:
 		smoke()
+
+func register(name_text: String, gender: String, source: String) -> void:
+	var cmd := state.command("register",source)
+	cmd.payload = {"name":name_text,"gender":gender}
+	if state.apply(cmd) != "ok":
+		arrival.notice = "Could not save. Try again."
+		arrival.queue_redraw()
+		return
+	arrival.visible = false
+	clear_inputs()
+	if bridge:
+		bridge.probe()
+	refresh()
 
 func _process(delta: float) -> void:
 	if held_direction == "":
@@ -91,6 +111,7 @@ func clear_inputs() -> void:
 	input.clear()
 	field.captured.clear()
 	gear.captured.clear()
+	arrival.captured.clear()
 
 func fallback() -> void:
 	mode = 0
@@ -99,6 +120,10 @@ func fallback() -> void:
 
 func layout() -> void:
 	if not is_node_ready() and not island.is_inside_tree():
+		return
+	if arrival.visible:
+		field.visible = false
+		gear.visible = false
 		return
 	var full := Vector2(get_window().size)
 	var world := Rect2(Vector2.ZERO,full)
@@ -141,10 +166,13 @@ func refresh() -> void:
 		panel.render(snapshot)
 	island.show_state(snapshot.data)
 	layout()
-	if bridge:
+	if bridge and not arrival.visible:
 		bridge.publish(JSON.stringify(snapshot))
 
 func dispatch(action: String, source: String, revision: int) -> void:
+	if arrival.visible:
+		arrival.navigate(action,source)
+		return
 	if revision != state.revision:
 		return
 	if not slot.locked:
@@ -210,6 +238,11 @@ func native_event(raw: String) -> void:
 	refresh()
 
 func _input(e: InputEvent) -> void:
+	if arrival.visible and arrival.step == 1 and e is InputEventKey:
+		arrival.type_key(e)
+		if not e.pressed:
+			input.route(e)
+		return
 	var was := input.hint
 	var action := input.route(e)
 	if e is InputEventKey or e is InputEventJoypadButton:
@@ -242,6 +275,24 @@ func smoke() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var passed := true
+	await RenderingServer.frame_post_draw
+	get_window().get_texture().get_image().save_png("user://arrival.png")
+	passed = verify_smoke(301, arrival.visible and not field.visible) and passed
+	arrival.navigate("confirm","controller")
+	for ch in "Alex":
+		var event := InputEventKey.new()
+		event.unicode = ch.unicode_at(0)
+		event.pressed = true
+		get_window().push_input(event,true)
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_window().get_texture().get_image().save_png("user://name.png")
+	arrival.navigate("pause","controller")
+	arrival.navigate("down","controller")
+	arrival.navigate("confirm","controller")
+	arrival.navigate("confirm","controller")
+	passed = verify_smoke(302, not arrival.visible and state.data.profile.name == "Alex" and state.data.profile.gender == "Girl") and passed
+	var first_revision := state.revision
 	for i in (4 if desktop else 3):
 		mode = i
 		refresh()
@@ -264,12 +315,12 @@ func smoke() -> void:
 		tap.position = pos
 		tap.pressed = press
 		get_window().push_input(tap,true)
-	passed = verify_smoke(267, state.tab == 3 and state.revision == 1) and passed
+	passed = verify_smoke(267, state.tab == 3 and state.revision == first_revision + 1) and passed
 	var pad := InputEventJoypadButton.new()
 	pad.button_index = JOY_BUTTON_B
 	pad.pressed = true
 	get_window().push_input(pad,true)
-	passed = verify_smoke(272, state.context == "field" and state.revision == 2) and passed
+	passed = verify_smoke(272, state.context == "field" and state.revision == first_revision + 2) and passed
 	pad.pressed = false
 	get_window().push_input(pad,true)
 	dispatch("Quests","mouse",state.revision)

@@ -12,6 +12,7 @@ func check(ok: bool, label: String) -> void:
 
 func _initialize() -> void:
 	test_inputs()
+	test_profile()
 	test_survey()
 	var s := State.new()
 	var cmd := s.command("left", "keyboard")
@@ -87,11 +88,15 @@ func test_survey() -> void:
 	var path := "user://test-" + game.session
 	var slot := Slot.new(path)
 	game.persist = slot.save
+	var reg := game.command("register","touch")
+	reg.payload = {"name":"Rin","gender":"Non-binary"}
+	check(game.apply(reg) == "ok","survey profile")
 	for action in ["confirm","confirm","left","left","left","left","up","up","confirm","back",
 			"right","right","right","right","right","right","right","right","confirm","back",
 			"down","down","down","down","left","left","confirm","back","up","up","left","left","confirm","back"]:
 		check(game.apply(game.command(action,"touch")) == "ok", "walk " + action)
 	check(game.data.reward and game.data.found == 7, "survey reward")
+	check("survey_jacket" in State.clothes(game.data), "collect jacket")
 	var restarted := Slot.new(path)
 	check(restarted.read() == game.data and restarted.warning == "", "resume survey")
 	var before := restarted.generation
@@ -112,5 +117,43 @@ func test_survey() -> void:
 	var unknown := Slot.new(path)
 	unknown.read()
 	check(unknown.locked and not unknown.save(copy), "future protected")
+	for suffix in [".0",".1"]:
+		DirAccess.remove_absolute(path+suffix)
+
+func test_profile() -> void:
+	var game := State.new()
+	var path := "user://profile-test-"+game.session
+	var slot := Slot.new(path)
+	game.persist = slot.save
+	var cmd := game.command("register","keyboard")
+	cmd.payload = {"name":"  ","gender":"Girl"}
+	check(game.apply(cmd) == "invalid" and slot.generation == 0, "blank name")
+	cmd.payload = {"name":"Alex","gender":"unknown"}
+	check(game.apply(cmd) == "invalid", "unknown option")
+	cmd.payload = {"name":"Alex","gender":"Girl"}
+	check(game.apply(cmd) == "ok" and game.data.profile.outfit == "academy_uniform", "first uniform")
+	check(game.apply(cmd) == "duplicate", "no duplicate registration")
+	var retry := game.command("register","touch")
+	retry.payload = cmd.payload
+	check(game.apply(retry) == "invalid", "no identity overwrite")
+	var resumed := Slot.new(path).read()
+	check(resumed == game.data and resumed.profile.name == "Alex" and resumed.profile.gender == "Girl", "profile restore")
+	var display := game.snapshot()
+	display.data.profile.funds = 0
+	check(game.data.profile.funds == 3000, "snapshot isolation")
+	for action in ["up","up","up","confirm","back"]:
+		check(game.apply(game.command(action,"keyboard")) == "ok", "shop " + action)
+	check(not game.data.profile.coat and game.data.profile.funds == 3000 and not game.pending_sale,"cancel purchase")
+	game.apply(game.command("confirm","keyboard"))
+	var buy := game.command("confirm","touch")
+	game.persist = func(_d): return false
+	check(game.apply(buy) == "storage" and game.pending_sale and game.data.profile.funds == 3000, "purchase rollback")
+	game.persist = slot.save
+	check(game.apply(buy) == "ok" and game.data.profile.funds == 600 and game.data.profile.coat, "buy once")
+	check(game.apply(buy) == "duplicate", "purchase duplicate")
+	for action in ["back","confirm","back","Trainer","change"]:
+		check(game.apply(game.command(action,"controller")) == "ok", "wardrobe " + action)
+	check(game.data.profile.outfit == "academy_uniform" and game.data.profile.funds == 600, "switch back free")
+	check(Slot.new(path).read() == game.data, "wardrobe resume")
 	for suffix in [".0",".1"]:
 		DirAccess.remove_absolute(path+suffix)

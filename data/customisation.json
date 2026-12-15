@@ -40,12 +40,36 @@
     "headwear": "headwear_none",
     "top": "top_default",
     "bottom": "bottom_default",
-    "outfit": "outfit_none",
+    "outfit": "academy_uniform",
     "footwear": "footwear_default",
     "bag": "bag_default",
     "accessory": "accessory_none"
   },
   "items": [
+    {
+      "id": "academy_uniform",
+      "name": "School uniform",
+      "slot": "outfit",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "navy_gold"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "survey_jacket",
+      "name": "Survey jacket",
+      "slot": "outfit",
+      "price": 0,
+      "unlock": "quest",
+      "palette_variants": [
+        "teal"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
     {
       "id": "hair_default",
       "name": "Classic cut",

@@ -1,5 +1,5 @@
 # Pokémon Zipangu v7 | Native Client / Celestial Academy
-14 December 2026 • Codex development package, not a finished game or APK.
+The first playable build is **Field Lab**, an offline synthetic prototype. Meet the professor, enter your name and gender, and start in the Aetheris garden wearing your school uniform. Talk to Sora, survey the three gold wind gauges and return for a jacket. Walk north to the striped awning to buy a Storm coat. Use Trainer to change clothes. The actual campaign and local HeartGold import remain in development.
 
 ## Portable tools on Windows 11 x64
 
@@ -15,6 +15,18 @@ Omit `-Android` for desktop only. This opens the Godot editor. Press F6 on main.
 
 The repository provides the scripts. Large third-party tool archives download directly from their publishers. No SDK licence files, game data or signing keys transfer between computers. See [status](STATUS.md) for actual verification.
 
+## Build and play
+
+On Windows use the following after cloning. This checks the manifests, runs the Python and Godot tests and builds the three debug clients. Omit `-Android` for desktop only. Use `-TestsOnly` for the headless tests.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1 -Android
+```
+
+Run `build/Zipangu.exe` on Windows. On Linux x64 use `python3 tools/linux.py` with Python 3.10+ and curl, then `./build/Zipangu.x86_64`. For Android use the [install and Thor test guide](docs/21_FIELD_LAB.md). Builds, private assets and credentials stay off GitHub.
+
+[Controls and troubleshooting](docs/21_FIELD_LAB.md) · [Windows and Android evidence](worklog/M0A.md) · [Resume development](NEXT_SESSION.md)
+
 ## Authority
 V7 replaces the ROM-patching implementation, not the game design. V6 academy rules (doc 14) override conflicting earlier onboarding and class rules. Docs 10–13 override superseded story and capture details. Ten gym regions, Aetheris hub, 80 badges/classes, eleven starter claims, all ten seals, three endings, Dyanari and Mew, Eclipse forms, customisation, weather, living world and the entire official roster remain required. No Unova campaign is silently added: Black/White-family assets may be imported, but extra regions need approval. Historical v6 technical material stays local under `history/` and is not an instruction source.
 
@@ -25,7 +37,6 @@ V7 replaces the ROM-patching implementation, not the game design. V6 academy rul
 - data: preserved campaign manifests plus native platform, import, UI, and release gates.
 - schemas: portable source formats, new import and command contracts.
 - tools/tests: existing rules plus executable host references for source identification, layout, touch mapping, command gating and atomic save.
-- reference: original user concept map, private reference only.
+- Local reference material and historical engineering files stay outside Git.
 
-No proprietary ROMs, extracted assets, third-party code, APK, game executable or verified Godot project are supplied. The new native technical specifications and host tests are the development scaffold. Missing data and proof are explicitly tracked. All proposed defaults remain reviewable.
-
+Normal development uses the synthetic lab. The intended campaign requires a verified local source. Keep dumps under private/roms locally. Run `python -m tools.inventory` from the root to create the private scan. No extractors or campaign maps are certified yet.

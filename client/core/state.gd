@@ -1,6 +1,11 @@
 extends RefCounted
 ## One game-thread writer. All views receive copies and submit revisioned commands.
 const TABS := ["Party","Bag","Map","Weather","Dex","Academy","Contacts","Quests","Trainer","Settings"]
+const GENDERS := ["Boy", "Girl", "Non-binary", "Prefer not to say"]
+const OUTFITS := {"academy_uniform":"School uniform", "survey_jacket":"Survey jacket", "raincoat":"Storm coat"}
+const SHOP := Vector2i(8,3)
+const PRICE := 2400
+var pending_sale := false
 const DIR := {"left":Vector2i.LEFT, "right":Vector2i.RIGHT, "up":Vector2i.UP, "down":Vector2i.DOWN}
 const STATIONS := [Vector2i(3,3), Vector2i(13,4), Vector2i(10,9)]
 const SORA := Vector2i(7,5)
@@ -50,8 +55,34 @@ func command(action: String, source: String) -> Command:
 static func walkable(p: Vector2i) -> bool:
 	return p.y >= 0 and p.y < MAP.size() and p.x >= 0 and p.x < MAP[p.y].length() and MAP[p.y][p.x] in [".","="] and p != SORA and p not in STATIONS
 
+static func valid_name(value: Variant) -> bool:
+	if not value is String or value.length() < 1 or value.length() > 14 or value != value.strip_edges():
+		return false
+	for ch in value:
+		if ch.unicode_at(0) < 32 or ch.unicode_at(0) in [127,8232,8233]:
+			return false
+	return true
+
+static func clothes(d: Dictionary) -> Array:
+	var list := ["academy_uniform"]
+	if d.reward:
+		list.append("survey_jacket")
+	if d.has("profile") and d.profile.coat:
+		list.append("raincoat")
+	return list
+
 static func valid(d: Dictionary) -> bool:
-	if d.size() != 6 or typeof(d.get("reward")) != TYPE_BOOL or typeof(d.get("met")) != TYPE_BOOL:
+	if d.has("profile"):
+		var profile = d.profile
+		if not profile is Dictionary or profile.size() != 5 or not valid_name(profile.get("name")):
+			return false
+		if profile.get("gender") not in GENDERS or typeof(profile.get("coat")) != TYPE_BOOL:
+			return false
+		if typeof(d.get("reward")) != TYPE_BOOL or profile.get("outfit") not in clothes(d):
+			return false
+		if profile.get("funds") != (3000 - PRICE if profile.coat else 3000):
+			return false
+	if d.size() != (7 if d.has("profile") else 6) or typeof(d.get("reward")) != TYPE_BOOL or typeof(d.get("met")) != TYPE_BOOL:
 		return false
 	for k in ["x","y","found","steps"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or d[k] < 0 or d[k] > 2147483647 or d[k] != int(d[k]):
@@ -72,7 +103,7 @@ static func weather(steps: int) -> String:
 
 func snapshot() -> Dictionary:
 	return {"session_id":session, "revision":revision, "context":context, "tab":tab,
-		"data":data.duplicate(), "message":message, "task":objective(data)}
+		"data":data.duplicate(true), "sale":pending_sale, "message":message, "task":objective(data)}
 
 func apply(c: Command) -> String:
 	if c.session_id != session:
@@ -81,12 +112,31 @@ func apply(c: Command) -> String:
 		return "duplicate"
 	if c.view_revision != revision or c.context != context:
 		return "stale"
-	if c.id.is_empty() or c.id.length() > 128 or c.source not in ["touch","controller","keyboard","mouse"] or not c.payload.is_empty():
+	if c.id.is_empty() or c.id.length() > 128 or c.source not in ["touch","controller","keyboard","mouse"] or (not c.payload.is_empty() and c.action != "register"):
 		return "invalid"
 	var a := c.action
-	var next := data.duplicate()
+	var next := data.duplicate(true)
 	var line := ""
-	if context in ["dialogue","pause"]:
+	if a == "register":
+		if context != "field" or data.has("profile") or c.payload.size() != 2:
+			return "invalid"
+		if not valid_name(c.payload.get("name")) or c.payload.get("gender") not in GENDERS:
+			return "invalid"
+		next.profile = {"name":c.payload.name,"gender":c.payload.gender,"outfit":"academy_uniform","funds":3000,"coat":false}
+	elif pending_sale:
+		if a not in ["confirm","back"]:
+			return "invalid"
+		if a == "confirm":
+			if next.profile.coat or next.profile.funds < PRICE or Vector2i(next.x,next.y).distance_squared_to(SHOP) > 1:
+				return "invalid"
+			next.profile.funds -= PRICE
+			next.profile.coat = true
+			next.profile.outfit = "raincoat"
+			line = "Storm coat equipped. Change clothes on your Trainer card."
+	elif context == "menu" and tab == 8 and a in ["confirm","change"] and next.has("profile"):
+		var owned := clothes(next)
+		next.profile.outfit = owned[(owned.find(next.profile.outfit)+1) % owned.size()]
+	elif context in ["dialogue","pause"]:
 		if a not in ["confirm","back","pause"]:
 			return "invalid"
 		context = "field"
@@ -116,13 +166,19 @@ func apply(c: Command) -> String:
 	elif context == "field" and a == "confirm":
 		var p := Vector2i(data.x, data.y)
 		line = "Stand beside Sora or a gold wind gauge."
-		if p.distance_squared_to(SORA) <= 2:
+		if p.distance_squared_to(SHOP) <= 1 and next.has("profile"):
+			if next.profile.coat:
+				line = "Campus shop   /   You own the Storm coat. Change outfits on your Trainer card."
+			else:
+				pending_sale = true
+				line = "Campus shop   /   Buy a Storm coat for ₽2,400? You have ₽3,000."
+		elif p.distance_squared_to(SORA) <= 2:
 			next.met = true
 			if next.reward:
 				line = "Sora   /   The Sky pin suits you. Thanks for the readings!"
 			elif next.found == 7:
 				next.reward = true
-				line = "Sora   /   All three agree. Clear for take-off! This Sky pin is yours."
+				line = "Sora   /   Clear for take-off! Take this Sky pin and survey jacket. Check your Trainer card."
 			else:
 				line = "Sora   /   The winds have turned. Check all three gold gauges, then come back."
 		for i in STATIONS.size():
@@ -137,6 +193,10 @@ func apply(c: Command) -> String:
 		if persist.is_valid() and not persist.call(next):
 			return "storage"
 		data = next
+	if pending_sale and context == "dialogue":
+		pending_sale = false
+		context = "field"
+		message = ""
 	if line != "":
 		context = "dialogue"
 		message = line

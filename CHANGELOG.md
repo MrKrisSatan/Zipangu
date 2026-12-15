@@ -5,3 +5,5 @@
 - Added Windows portable setup, source-tree audit and private library inventory.
 - Added the Aetheris survey, one authoritative command handler, versioned rotating checkpoints, input routing and desktop layouts.
 - Added signed ARM64 debug export, native Presentation and document picker probes, landscape controls, performance sampling, header validation and package audit.
+- Added original professor introduction, editable name and gender, persistent school uniform, a jacket reward and campus Storm coat sales. Preserved free access to separates and documented the HeartGold-first regional art plan.
+- Added portable Linux x86-64 tool downloads with hash verification.

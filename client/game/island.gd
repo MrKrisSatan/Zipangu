@@ -3,6 +3,10 @@ const State = preload("res://core/state.gd")
 var camera := Camera3D.new()
 var player := Node3D.new()
 var lights: Array[MeshInstance3D] = []
+var jacket: MeshInstance3D
+var hat: MeshInstance3D
+var tie: MeshInstance3D
+var hood: MeshInstance3D
 var materials := {}
 var step_tween: Tween
 var last := Vector2i(-1,-1)
@@ -50,6 +54,10 @@ func actor(root: Node3D, coat: String, cap: String) -> void:
 		[0,1.3,0.38,0.16,0.14,0.04,"fff4c9",0]]:
 		var obj := piece(Vector3(part[0],part[1],part[2]),Vector3(part[3],part[4],part[5]),part[6],part[7])
 		obj.reparent(root,false)
+		if root == player and part[1] == 0.47:
+			jacket = obj
+		if root == player and part[1] == 1.26:
+			hat = obj
 
 func _ready() -> void:
 	var sun := DirectionalLight3D.new()
@@ -105,7 +113,16 @@ func _ready() -> void:
 		piece(p+Vector3(0,0.77,0),Vector3(0.11,1.17,0.11),"fff3c4")
 		lights.append(piece(p+Vector3(0.21,1.25,0),Vector3(0.85,0.37,0.41),"ffae28",1))
 		lights.back().rotation.z = -PI/2
-	actor(player,"be4050","fa694c")
+	actor(player,"243958","c85046")
+	tie = piece(Vector3(0,0.50,0.232),Vector3(0.105,0.28,0.06),"ffc342")
+	tie.reparent(player,false)
+	hood = piece(Vector3(0,0.55,-0.23),Vector3(0.76,0.52,0.29),"e8a52b")
+	hood.reparent(player,false)
+	var crest := piece(Vector3(0.19,0.53,0.211),Vector3(0.10,0.11,0.04),"f9c951")
+	crest.reparent(player,false)
+	# Campus outfitter awning and a hanging shop sign.
+	for i in 5:
+		piece(Vector3(7.60+i*0.2,1.43,2.7),Vector3(0.20,0.13,0.51),"f5e6ca" if i%2 else "be4154")
 	var sora := Node3D.new()
 	actor(sora,"3556a0","69d1ff")
 	sora.position = Vector3(State.SORA.x,0,State.SORA.y)
@@ -115,6 +132,11 @@ func _ready() -> void:
 			piece(centre+Vector3(j*0.78,0,0),Vector3(2,1,1.8+sin(j)),"edfaff",2)
 
 func show_state(d: Dictionary) -> void:
+	var outfit: String = d.get("profile",{}).get("outfit","academy_uniform")
+	jacket.material_override = material({"academy_uniform":"243958","survey_jacket":"16877c","raincoat":"f6ab29"}[outfit])
+	hat.material_override = material({"academy_uniform":"c85046","survey_jacket":"277276","raincoat":"f6ab29"}[outfit])
+	tie.visible = outfit == "academy_uniform"
+	hood.visible = outfit == "raincoat"
 	for i in lights.size():
 		lights[i].material_override = material("36e6bd" if d.found & (1<<i) else "ffae28")
 	var at := Vector2i(d.x,d.y)

@@ -80,7 +80,11 @@ func draw_field() -> void:
 	if view.context == "dialogue":
 		box(Rect2(10,h-124,w-20,114),INK)
 		draw_multiline_string(ThemeDB.fallback_font,Vector2(26,h-90),view.message,HORIZONTAL_ALIGNMENT_LEFT,w-146,18,3,MILK)
-		button("confirm","Next",w-110,h-92,84,true)
+		if view.sale:
+			button("confirm","Buy",w-110,h-116,84,true)
+			button("back","Cancel",w-110,h-62,84)
+		else:
+			button("confirm","Next",w-110,h-92,84,true)
 		return
 	if view.context == "menu":
 		button("back","Resume walk",w/2-75,h-62,150,true)
@@ -119,6 +123,11 @@ func draw_gear() -> void:
 		button("physical" if native and mode == "Single" else "swap","Dual display" if native and mode == "Single" else "Swap",w/2+3,y+342,(w-66)/2)
 		button("rebind","Controls",30,y+403,(w-66)/2)
 		button("picker" if native else "pause","Local file" if native else "Close gear",w/2+3,y+403,(w-66)/2)
+	elif title == "Trainer" and d.has("profile"):
+		var person: Dictionary = d.profile
+		label(Vector2(32,y+355),"%s   ·   %s" % [person.name, person.gender],16,MILK,w-68)
+		label(Vector2(32,y+383),"%s   /   ₽%d" % [State.OUTFITS[person.outfit],person.funds],17,MINT)
+		button("change","Change outfit   ·   %d owned" % State.clothes(d).size(),30,y+404,w-60)
 	elif title == "Map":
 		var origin := Vector2(w/2-102,y+336)
 		for z in State.MAP.size():

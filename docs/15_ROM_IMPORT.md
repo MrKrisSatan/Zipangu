@@ -13,3 +13,6 @@ Use ACTION_OPEN_DOCUMENT and ContentResolver stream with user-granted URI; persi
 
 ## Required evidence
 I01 known candidate vs unknown hash; malformed/truncated header rejection; identical digest after import. I02 invalid offset, archive traversal, huge/decompression ratio and cancellation synthetic cases. I03 real HG town, geometry/tiles/collision, NPC/follower, battle art, cry, warp. I04 second revision only when pinned and verified; missing form report. I05 cache corruption/reimport, no save loss. I06 Android SAF pick, revoked permission, insufficient storage, process death, offline relaunch. I07 audit tracked/exported files for proprietary inputs and outputs. All statuses remain planned until evidence.
+
+## Header probe · 15 December 2026
+The local scanner reads 512-byte headers for DS and GBA. It validates the [DS header](https://fileformats.org/code/firmware/nds/header/) CRC and table ranges and the [GBA header](https://fileformats.org/code/firmware/gba/header/) fixed byte and complement. The [regional catalogue](https://gameverifying.com/wiki/lists/pokemon) informs tentative English labels for IRBO and IREO. Header checks never certify resources. The registry retains candidate status until complete adapter and fixture evidence. No private hashes are required on GitHub.

@@ -13,3 +13,6 @@ References checked for this v7 package on 14 December 2026; Codex must verify ex
 - Dex data/reference: https://www.pokemon.com/pokedex/ ; https://github.com/PokeAPI/pokeapi ; https://legends.pokemon.com/en-us/mega-pokemon . Verify current cutoff, licensing and provenance.
 
 Pokémon, names, characters, original ROMs and assets remain third-party IP. User-provided ROM imports do not establish permission to distribute a derivative game. Keep private data and concept map local; assess rights before distributing any client or content. Original v6 sources remain in history, not the active runtime choice.
+
+## M0 checks · 15 December 2026
+The [official Pokédex](https://www.pokemon.com/pokedex/) lists National numbers 1–1025. The dated scope is a baseline. Complete form, move and release inventories remain outstanding. Verify against the official register again before release. Tool licences and pin evidence are in worklog/M0.md.

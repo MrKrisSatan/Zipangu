@@ -4,7 +4,14 @@
     "title": "Toolchain and synthetic baseline",
     "status": "planned",
     "depends_on": [],
-    "native_acceptance": "Pinned toolchain, existing design tests, synthetic Godot build; dependency/licence audit."
+    "native_acceptance": "Pinned toolchain, existing design tests, synthetic Godot build; dependency/licence audit.",
+    "progress": {
+      "desktop_synthetic": "client_verified",
+      "toolchain": "compiled",
+      "desktop_bootstrap": "client_verified",
+      "release_dependency_notices": "planned",
+      "evidence": "worklog/M0.md"
+    }
   },
   {
     "id": "M0A",
@@ -13,7 +20,16 @@
     "depends_on": [
       "M0"
     ],
-    "native_acceptance": "Desktop single/split/dual windows, Android arm64 APK, SAF, single touch/controller, physical Thor lower touchscreen and lifecycle; actual device evidence."
+    "native_acceptance": "Desktop single/split/dual windows, Android arm64 APK, SAF, single touch/controller, physical Thor lower touchscreen and lifecycle; actual device evidence.",
+    "progress": {
+      "windows_views": "client_verified",
+      "linux_x64": "compiled",
+      "android_arm64": "compiled",
+      "thor_physical": "BLOCKED",
+      "android_saf_device": "BLOCKED",
+      "android_touch_controller": "BLOCKED",
+      "evidence": "worklog/M0A.md"
+    }
   },
   {
     "id": "M0B",
@@ -22,7 +38,14 @@
     "depends_on": [
       "M0A"
     ],
-    "native_acceptance": "Verified HeartGold revision, safe local extraction and IR; render town, collisions, NPC, audio, warp, no source mutation."
+    "native_acceptance": "Verified HeartGold revision, safe local extraction and IR; render town, collisions, NPC, audio, warp, no source mutation.",
+    "progress": {
+      "private_inventory": "data_ready",
+      "bounded_header_tests": "data_ready",
+      "asset_extraction": "planned",
+      "town": "planned",
+      "gate": "M0A physical acceptance pending"
+    }
   },
   {
     "id": "M1",
@@ -35,7 +58,9 @@
     "v3_acceptance": "Two story slices, wardrobe/salon purchase/equip/render/save",
     "v4_acceptance": "First meeting in either prototype origin; loss/win and save/reload; one rival battle",
     "v5_acceptance": "Prototype one repeatable Eclipse wild encounter and one base encounter; verify capture/save/reload",
-    "v6_acceptance": "Academy intro, starter, Dyanari battle, two sky routes, first badge call, required lesson and field-tool use, one bond event and save/reload"
+    "v6_acceptance": "Academy intro, starter, Dyanari battle, two sky routes, first badge call, required lesson and field-tool use, one bond event and save/reload",
+    "opening_acceptance": "Professor-led name and gender confirmation, school uniform at Aetheris, optional earned and shop outfits, persist selections and entitlements.",
+    "prototype_evidence": "Synthetic lab only. No academy or campaign acceptance."
   },
   {
     "id": "M2",
@@ -81,7 +106,8 @@
     "v3_acceptance": "Story journal and wardrobe menu",
     "v4_acceptance": "Integrate travel, trainer simulation, battle scaling and no duplicate NPC instances",
     "v5_acceptance": "Integrate weather bonus without making weather mandatory; permanent post-clear base access",
-    "v6_acceptance": "All ten reciprocal sky links, safe returns, class gate and field action checks, timetable and UI"
+    "v6_acceptance": "All ten reciprocal sky links, safe returns, class gate and field action checks, timetable and UI",
+    "regional_assets": "Use locally validated HeartGold inputs as primary field source, author missing matching assets including airport and railway station kits."
   },
   {
     "id": "M6",
