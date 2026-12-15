@@ -183,38 +183,62 @@ static func convert(source: String) -> String:
 		output.append_array(decoded)
 	if digest(output,HashingContext.HASH_SHA256) != GOLDEN or FileAccess.get_sha256(source) != SOURCE:
 		return "Field pack verification failed"
-	var partners := PackedByteArray()
-	for index in PARTNERS:
-		var sprites := open_set(member(tables[210],index))
-		for frame in [1,10,11,12,13,14,15,16]:
-			var pixels := decode(sprites,"tsure_poke."+str(frame),"tsure_poke0",32)
-			if pixels.size() != 4096:
-				return "Incomplete partner sprite"
-			partners.append_array(pixels)
-	if digest(partners,HashingContext.HASH_SHA256) != PARTNER_HASH or FileAccess.get_sha256(source) != SOURCE:
+	var partners := decode_followers(tables[210],PARTNERS)
+	var regional := decode_followers(tables[210],REGIONAL)
+	if digest(partners,HashingContext.HASH_SHA256) != PARTNER_HASH:
 		return "Partner pack verification failed"
+	if digest(regional,HashingContext.HASH_SHA256) != REGIONAL_HASH or FileAccess.get_sha256(source) != SOURCE:
+		return "Regional follower verification failed"
 	result = publish(PARTNER_PATH,PARTNER_HASH,partners)
+	if result != "ok":
+		return result
+	result = publish(REGIONAL_PATH,REGIONAL_HASH,regional)
 	return publish(CACHE,GOLDEN,output) if result == "ok" else result
 
 const PARTNERS := {431:"eevee",322:"pikachu",790:"riolu",473:"cleffa"}
 const PARTNER_PATH := "user://hg-orientation-v1.rgba"
 const PARTNER_HASH := "df6bdee21ce7fcdd25bae7abcb1d2e448df7ff027b7dd7b5bbcd44a310fc60b3"
+const REGIONAL := {303:"charizard",297:"bulbasaur",301:"charmander",304:"squirtle",
+	450:"chikorita",454:"cyndaquil",457:"totodile"}
+const REGIONAL_PATH := "user://hg-regional-followers-v1.rgba"
+const REGIONAL_HASH := "9c92426b5e38254ef86263f40e231525ee50b79dbed4dc51f2e303f9a0c4357d"
+const FOLLOWER_FRAMES := [1,10,11,12,13,14,15,16]
+const FRAME_BYTES := 32*32*4
 
-static func partner_images() -> Dictionary:
-	if not FileAccess.file_exists(PARTNER_PATH):
+static func decode_followers(archive: PackedByteArray, species: Dictionary) -> PackedByteArray:
+	var output := PackedByteArray()
+	for index in species:
+		var sprites := open_set(member(archive,index))
+		for frame in FOLLOWER_FRAMES:
+			var pixels := decode(sprites,"tsure_poke."+str(frame),"tsure_poke0",32)
+			if pixels.size() != FRAME_BYTES:
+				return []
+			output.append_array(pixels)
+	return output
+
+static func load_followers(path: String, expected: String, species: Dictionary) -> Dictionary:
+	if not FileAccess.file_exists(path):
 		return {}
-	var f := FileAccess.open(PARTNER_PATH,FileAccess.READ)
-	if not f or f.get_length() != 131072:
+	var size := species.size()*FOLLOWER_FRAMES.size()*FRAME_BYTES
+	var f := FileAccess.open(path,FileAccess.READ)
+	if not f or f.get_length() != size:
 		return {}
-	var data := f.get_buffer(131072)
-	if digest(data,HashingContext.HASH_SHA256) != PARTNER_HASH:
+	var data := f.get_buffer(size)
+	if data.size() != size or digest(data,HashingContext.HASH_SHA256) != expected:
 		return {}
 	var result := {}
 	var pos := 0
-	for name in PARTNERS.values():
-		for i in 8:
-			result["partner_"+name+"."+str(i)] = Image.create_from_data(32,32,false,Image.FORMAT_RGBA8,data.slice(pos,pos+4096))
-			pos += 4096
+	for name in species.values():
+		for i in FOLLOWER_FRAMES.size():
+			var key: String = "partner_"+name+"."+str(i)
+			result[key] = Image.create_from_data(32,32,false,Image.FORMAT_RGBA8,data.slice(pos,pos+FRAME_BYTES))
+			pos += FRAME_BYTES
+	return result
+
+static func partner_images() -> Dictionary:
+	# Each optional pack can be missing or damaged without invalidating the other.
+	var result := load_followers(PARTNER_PATH,PARTNER_HASH,PARTNERS)
+	result.merge(load_followers(REGIONAL_PATH,REGIONAL_HASH,REGIONAL))
 	return result
 
 static func publish(path: String, expected: String, output: PackedByteArray) -> String:

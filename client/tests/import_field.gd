@@ -25,9 +25,15 @@ func _initialize() -> void:
 	var buildings := town.Houses.load_pack()
 	var partners := Source.partner_images()
 	print("Building models: ",buildings.get("models",{}).size(),", partner frames: ",partners.size())
-	if buildings.get("models",{}).size() != 6 or partners.size() != 32:
+	if buildings.get("models",{}).size() != 6 or partners.size() != 88:
 		quit(1)
 		return
+	for name in Source.PARTNERS.values()+Source.REGIONAL.values():
+		for i in 8:
+			var frame: Image = partners.get("partner_"+name+"."+str(i))
+			if not frame or frame.get_size() != Vector2i(32,32) or frame.get_used_rect().has_area() == false:
+				quit(1)
+				return
 	var images := Source.load_images()
 	print("Verified local field textures: ",images.size())
 	quit(0 if images.size() == Source.plan().size() else 1)
