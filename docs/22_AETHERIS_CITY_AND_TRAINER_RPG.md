@@ -99,3 +99,6 @@ Acceptance V8-A: four houses, 16 backgrounds, 16 professions, trait budget and b
 
 ## Transport amendment (doc 23 takes precedence)
 The professor's Charizard is the default first departure to each regional professor's laboratory and free academy class return/resume service, not the public airport. See `docs/23_CHARIZARD_TRANSPORT.md` and `data/charizard_transport.json`. The airport retains all ten public routes; near Celadon and Goldenrod airport locations are distinct from early gym progression. All prior city targets and campaign entitlements remain.
+
+## Trainer Constellation amendment (doc 27)
+Add a separate interconnected trainer talent tree spanning all 16 qualifications. See `docs/27_TRAINER_TALENT_TREE.md` and `data/trainer_talent_tree.json`. Existing one-active-profession rules, house/background trade-offs and +30%/-25% identity subtotal remain; doc 27 defines additional talent caps, PvE affection and cross-sector allocation. No direct competitive stat modification or mandatory talent gates.
