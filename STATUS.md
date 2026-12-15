@@ -16,3 +16,6 @@ The player enters the grounds in a school uniform. Professor Aster, the survey, 
 
 ## V8 scope update (15 December 2026)
 User-approved design expansion added in [doc 22](docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md) and backlog acceptance fields. City, house/identity and all new optional systems are **planned**. No build, device test, importer or gameplay acceptance is newly claimed by this design update. Keep all evidence above and resume existing tasks.
+
+## V8 transport amendment
+Professor Charizard travel and lab-first arrival design added in doc 23; manifest and design checks supplied. Implementation, map authoring, save recovery and native/device tests remain planned. Existing Field Lab evidence unchanged.
