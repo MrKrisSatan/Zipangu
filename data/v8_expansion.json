@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md",
+  "identity": {
+    "house_ids": ["victini", "darkrai", "celebi", "hoopa"],
+    "background_ids": ["professor_assistant", "scholarship_student", "former_rocket_recruit", "breeder_child", "ranger_cadet", "gym_leader_descendant", "travelling_performer", "ordinary_student", "wealthy_heir", "orphan", "fishing_village_native", "temple_acolyte", "former_delinquent", "rescue_volunteer", "foreign_exchange_student", "academy_legacy"],
+    "specialisation_ids": ["pokemon_master", "ranger", "professor", "breeder", "coordinator", "archaeologist", "medic", "detective", "ace_trainer", "naturalist", "merchant", "mystic", "engineer", "historian", "adventurer", "strategist"],
+    "active_specialisations_max": 1,
+    "positive_traits_max": 3,
+    "negative_traits_max": 3,
+    "provisional_modifier_bounds_percent": [-25, 30],
+    "competitive_stats_modified": false
+  },
+  "city": {
+    "districts": {"academy":"north", "park":"centre", "male_dorms":"northwest", "female_dorms":"northeast", "battle":"west", "medical":"southwest", "shopping":"east", "entertainment":"southeast", "research":"outer_southwest", "administration":"outer_southeast"},
+    "transport_subdistricts": {"airport":"south"},
+    "pedestrian_links_bidirectional": [["park","academy"],["park","battle"],["park","shopping"],["park","airport"],["academy","male_dorms"],["academy","female_dorms"],["male_dorms","battle"],["female_dorms","shopping"],["battle","medical"],["shopping","entertainment"],["medical","airport"],["entertainment","airport"],["medical","research"],["entertainment","administration"]],
+    "tram_ring": ["academy","male_dorms","battle","medical","airport","entertainment","shopping","female_dorms"],
+    "dorm_groups": ["male_dorms","female_dorms"],
+    "halls_per_group": 4,
+    "clubhouses": 4,
+    "regional_airport_destinations": ["kanto","johto","hoenn","sinnoh","sevii","almia","oshu","hokuriku","sanin","shikoku"],
+    "reciprocal_routes": true,
+    "free_academy_return": true,
+    "safe_onward_route": true,
+    "targets": {"explorable_buildings_min":100,"commercial_premises_min":40,"named_students_min":100,"underground_levels_min":5},
+    "population_targets": {"students":2000,"faculty":100,"support_admin":150,"merchants_workers":200,"security_transport":100,"other_residents":450}
+  },
+  "feature_ids": ["trainer_specialisations","academy_houses","pokemon_personalities","ecology","legendary_investigations","historical_expeditions","dynamic_rivalries","world_championship","rocket_infiltration","trainer_backgrounds","endgame_careers","repeatable_expeditions","pokemon_cosmetics","challenge_modes","native_qol"],
+  "release_invariants": {"gym_regions":10,"badges":80,"lessons":80,"seals":10,"endings":3,"starter_claims":11,"offline_required":true,"physical_thor_required":true,"single_screen_fallback":true}
+}
