@@ -81,7 +81,8 @@
     "v8_acceptance": "V8-A/B slice: identity selection (house/background/intended specialisation), positive and negative effects, north academy entrance, central park, representative hall, battle/centre, shop and south airport; retain existing starter, Dyanari, two-region, battle/capture, lesson and bond gates.",
     "charizard_acceptance": "Professor dialogue, permanent Charizard contact after starter, two lab departures and first badge/call/class/free return to saved safe location; no duplicate starter claims or altered rival gates.",
     "themed_gym_acceptance": "Keep existing two-region slice; if original-region gym is present, prove themed/rental battle and badge/class flow; otherwise synthetic contract only.",
-    "campaign_economy_acceptance": "One optional opposing faction choice and one two-way stock-sensitive shop slice; preserve current onboarding and two-region dependencies."
+    "campaign_economy_acceptance": "One optional opposing faction choice and one two-way stock-sensitive shop slice; preserve current onboarding and two-region dependencies.",
+    "talent_tree_acceptance": "Small playable trainer XP/point allocation slice, one validated capture, friendship or prize effect, retain current capture/storage and lab departure work."
   },
   {
     "id": "M2",
@@ -99,7 +100,8 @@
     "v8_acceptance": "Identity and modifier schema, stable IDs, save migration, event/reward deduplication, optional trait budget, bounded NPC tick and city graph reference tests. Benchmark streaming and memory.",
     "charizard_acceptance": "Transport command deduplication, atomic save recovery, cancellation, stale waypoint/indoor/weather fallback, story/field gate checks and migration.",
     "themed_gym_acceptance": "Validate 32 gym overlays, unchanged badge IDs, safe loaner escrow, seed persistence, retries, migration and atomic rewards.",
-    "campaign_economy_acceptance": "Quest graph/rep/cover/branch atomicity, all-order seal invariants, market price reference, depletion, bulk quote, cash/stock conservation, save migration and stale commands."
+    "campaign_economy_acceptance": "Quest graph/rep/cover/branch atomicity, all-order seal invariants, market price reference, depletion, bulk quote, cash/stock conservation, save migration and stale commands.",
+    "talent_tree_acceptance": "Validate 689-node graph from all 16 origins, 190-point ledger, atomic allocation/refund, connectivity, modifier caps, old-save migration, duplicate events."
   },
   {
     "id": "M3",
@@ -110,7 +112,8 @@
     ],
     "v4_acceptance": "Complete Eclipse Cleffa evolution line assets and acquisition; development fallback only",
     "v5_acceptance": "Full assets and direct capture routes for all Eclipse forms; normal form remains obtainable",
-    "v8_acceptance": "Add Pokémon memory/personality and accessory overlay asset contracts; preserve official species/form coverage and all original provenance rules."
+    "v8_acceptance": "Add Pokémon memory/personality and accessory overlay asset contracts; preserve official species/form coverage and all original provenance rules.",
+    "talent_tree_acceptance": "Implement incubation reduction, breeding, friendship and capture modifier handlers; preserve legal species/evolution/genetics."
   },
   {
     "id": "M4",
@@ -121,7 +124,8 @@
     ],
     "v2_acceptance": "Connect weather fronts to battle snapshots",
     "v8_acceptance": "Integrate legal battle AI tiers, replay and challenge rule profiles; ecology consumes existing weather snapshots, never changes official competitive stats.",
-    "themed_gym_acceptance": "Shared gym rule profiles, cross-type tags, legal loaners, team validation, singles/doubles, field effects and adaptive progression."
+    "themed_gym_acceptance": "Shared gym rule profiles, cross-type tags, legal loaners, team validation, singles/doubles, field effects and adaptive progression.",
+    "talent_tree_acceptance": "Battle XP, legal EV gains, prize and affection effects; seeded, capped, disclosed PvE procs and competitive/rental suppression; replay tests."
   },
   {
     "id": "M5",
@@ -138,7 +142,8 @@
     "regional_assets": "Use locally validated HeartGold inputs as primary field source, author missing matching assets including airport and railway station kits.",
     "v8_acceptance": "City streaming, tram, ten reciprocal airport routes, safe return/fast class access, NPC schedules, rivalry/house point simulation, lower-screen city and identity panels.",
     "charizard_acceptance": "All ten authored lab arrivals, free per-region return/resume, public airport separation (near Celadon/Goldenrod), accessible flight app, safe storm transfer and no gate bypass.",
-    "campaign_economy_acceptance": "Shared clock, quest/faction/Market Pokégear apps, NPC schedules, local influence, settlement stocks and conserved shipments; protected services."
+    "campaign_economy_acceptance": "Shared clock, quest/faction/Market Pokégear apps, NPC schedules, local influence, settlement stocks and conserved shipments; protected services.",
+    "talent_tree_acceptance": "Talent app, trade/market, professions, rescue, research, quest/faction effect handlers with unified resolver and market spread invariant."
   },
   {
     "id": "M6",
@@ -153,7 +158,8 @@
     "v5_acceptance": "Script Mew voluntarily joining Dyanari; any-order reveal, no relationship gate",
     "v6_acceptance": "Academy tilesets, faculty, lessons and student schedules; first investigation stages",
     "v8_acceptance": "Author city districts, eight dorm halls, four clubhouses, named students, house initiation/academic life, trade/profession quests and first legendary investigations alongside established regions.",
-    "campaign_economy_acceptance": "Six established regional five-act campaigns, optional faction chains and town market profiles; preserve existing bosses and seals."
+    "campaign_economy_acceptance": "Six established regional five-act campaigns, optional faction chains and town market profiles; preserve existing bosses and seals.",
+    "talent_tree_acceptance": "Integrate trainer progression and talent effects into six established regional campaigns without mandatory allocation."
   },
   {
     "id": "M7",
@@ -168,7 +174,8 @@
     "v6_acceptance": "All 80 lessons, campus conspiracy stages and Dyanari integration",
     "v8_acceptance": "Complete city scale targets, underground story levels, Rainbow Rocket infiltration, legendary/historical expeditions and regional ecology; preserve all seal gates and three endings.",
     "themed_gym_acceptance": "All 32 themed original-region gyms playable; Kitchen Stadium random food rental mandatory in every trainer and leader team, all trainers required; preserve towns and badge order.",
-    "campaign_economy_acceptance": "Four original regional five-act campaigns, academy acts and faction branches, all town profiles; preserve themed gyms and Charizard transport."
+    "campaign_economy_acceptance": "Four original regional five-act campaigns, academy acts and faction branches, all town profiles; preserve themed gyms and Charizard transport.",
+    "talent_tree_acceptance": "Integrate all 64 clusters across original regions, academy and themed gyms; all effects have real handlers, no dead nodes."
   },
   {
     "id": "M8",
@@ -185,7 +192,8 @@
     "v8_acceptance": "World Championship, career posts, repeatable expeditions, Pokémon cosmetics, challenge modes/NG+, portable saves, searchable PC, mod manager, themes, local soundtrack, speed/battery settings. Optional LAN only after offline foundation; separate opt-in.",
     "charizard_acceptance": "Optional mount qualification and bond events; Charizard contact remains free postgame.",
     "themed_gym_acceptance": "Optional themed rematches, leader contacts, Iron Trainer Championship and additional Frontier concepts without extra badges.",
-    "campaign_economy_acceptance": "Four faction careers, optional defection, postgame variants, legendary investigations, repeatables, merchants and reconstruction trade."
+    "campaign_economy_acceptance": "Four faction careers, optional defection, postgame variants, legendary investigations, repeatables, merchants and reconstruction trade.",
+    "talent_tree_acceptance": "Full trainer XP tuning, keystone trade-offs, NPC profiles, safe respec, cross-sector builds and postgame point budget."
   },
   {
     "id": "M9",
@@ -202,6 +210,7 @@
     "v8_acceptance": "V8-A–F: identity balance and all combinations, city connectivity/scale, NPC persistence, playable coverage of optional systems, no lost story/lesson/rare capture, real Windows/Bazzite/Android and Thor tests, performance/thermal/rights audit.",
     "charizard_acceptance": "All ten zero-badge lab departures; preserve gym progression and eleven starter claims, 80 class loops, safe travel across weather/platforms including physical Thor.",
     "themed_gym_acceptance": "All 80 badge/class loops, 32 themed completions, early/late scaling, rental recovery/overflow and touch/controller parity on supported platforms including physical Thor.",
-    "campaign_economy_acceptance": "All ten origins, 80 badges/classes, three endings, neutral and opposed faction routes, market scarcity/affordability, save/recovery and native physical Thor tests."
+    "campaign_economy_acceptance": "All ten origins, 80 badges/classes, three endings, neutral and opposed faction routes, market scarcity/affordability, save/recovery and native physical Thor tests.",
+    "talent_tree_acceptance": "Native full graph and effect coverage, no-allocation progression, all 80 lessons and 10 seals, save recovery, controller/touch/physical Thor and performance."
   }
 ]
