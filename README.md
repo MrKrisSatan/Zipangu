@@ -48,3 +48,6 @@ V7 replaces the ROM-patching implementation, not the game design. V6 academy rul
 - Local reference material and historical engineering files stay outside Git.
 
 Normal development uses the synthetic lab. The intended campaign requires a verified local source. Keep dumps under private/roms locally. Run `python -m tools.inventory` from the root to create the private scan. Only [one field graphics subset](worklog/M0B.md) has been verified. The original town, campaigns and other game formats remain open.
+
+## V8 — Aetheris City and Trainer RPG expansion
+The approved design now includes a city-scale floating academy, four Mythical Pokémon houses with trade-offs, trainer backgrounds and specialisations, and expanded offline life, ecology, investigations and endgame systems. See [v8 design](docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md) and [backlog](data/backlog.json). This is a scope update, not a new client build or claim of implementation. Existing Field Lab progress and platform gates remain.
