@@ -25,3 +25,6 @@ Read `docs/25_CAMPAIGN_AND_FACTIONS.md`, `docs/26_DYNAMIC_TOWN_ECONOMY.md`, `dat
 
 ## V8 Trainer Constellation amendment
 Read `docs/27_TRAINER_TALENT_TREE.md`, `data/trainer_talent_tree.json` and `tools/trainer_talent_graph.py`. Add one interconnected 689-node trainer talent tree covering all 16 qualifications; classless origin, 190-point maximum, meaningful keystone trade-offs, safe respec and capped modifiers. Keep active profession distinct; no direct competitive stat buffs. Affection is separate from friendship and NPC bonds; capped seeded PvE procs disabled in competitive/rental contexts. All nodes require actual effect handlers. Preserve gym/lesson/faction/market and platform invariants and existing implementation; do not restart.
+
+## V8 trainer progression amendment
+Read `docs/28_TRAINER_PROGRESSION.md` and `data/trainer_progression.json` together with doc 27. Trainer Level 1–100 uses a separate XP curve, milestone rewards every five levels, 16 independent vocational mastery tracks (0–10), practical assessments and optional cosmetic legacy after level 100. Keep 190 maximum talent points; no extra mastery/prestige points, no Pokémon obedience/stat changes, no main-story level or faction bypass. XP and rewards must be atomic, deduplicated, offline and noncombat-friendly. Preserve previous implementation/evidence and follow additive backlog.
