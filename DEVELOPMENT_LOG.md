@@ -27,3 +27,7 @@
 - 97ede55 pushed. The user supplied a visual reference and prioritised real artwork. Advanced only the requested graphics slice while retaining the physical gate. See worklog/M0B.md and docs/21_FIELD_LAB.md.
 - Added platform/heartgold.gd, game/garden.gd, tests/import_field.gd and tools/import_field.ps1. Updated registry, scanner, APK audit, Android host and view selection. Fixed alias palette handling in the independent check and tree occlusion in the client. Repeated import and inventory verified the field-only status. No proprietary file staged.
 - Headless Godot 99 checks, final 51 Python tests, design validation and exported Windows field smoke passed. Android signed APK and Linux compiled. Physical Android, stock Thor and native Linux execution remain blocked. Next validate device presentation and field importer, then one complete verified town.
+
+## Handoff
+- 91a2810 pushed and matched origin/main. This is the field graphics code revision used by the debug builds. Final packaging compared SHA-256 on each copy. APK v2 verification, DEX plugin, source allowlist and Windows runtime checks passed. The Windows, Linux and Android files stay local, alongside engine notices generated via Godot. Public evidence is in worklog/M0A.md and M0B.md.
+- No physical device connected. See docs/21_FIELD_LAB.md and NEXT_SESSION.md for checks and independent work. The status and evidence commit follows the implementation on main. Confirm publication with git status -sb and git ls-remote origin refs/heads/main.
