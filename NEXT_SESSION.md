@@ -16,3 +16,6 @@ Read doc 24 and `data/themed_gyms.json` before gym/battle authoring. Preserve ex
 
 ## Campaign/faction and market amendment
 Read docs 25–26 and the three new data manifests before quest, shop and world simulation implementation. Add a small opposed-faction choice and dynamic two-way shop slice without resetting existing capture/storage/lab-departure work. Run the existing suite including `tests/test_campaign_economy_design.py`. Preserve all prior milestones, gym/lesson and transport rules; all new content remains planned until native acceptance.
+
+## Trainer Constellation amendment
+Read doc 27 and the talent manifest/graph generator. Follow additive talent acceptance fields; implement a small point/XP/effect slice without displacing existing capture/storage and transport work. Run existing host tests including `test_trainer_talent_design.py`. Do not count graph generation as playable progression. Keep old saves, evidence and all physical-device gates.
