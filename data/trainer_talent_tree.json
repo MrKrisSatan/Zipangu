@@ -1,0 +1,1059 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/27_TRAINER_TALENT_TREE.md",
+  "layout": {
+    "root": "trainer_root",
+    "sector_order": [
+      "pokemon_master",
+      "ace_trainer",
+      "strategist",
+      "detective",
+      "historian",
+      "archaeologist",
+      "professor",
+      "engineer",
+      "merchant",
+      "adventurer",
+      "naturalist",
+      "ranger",
+      "medic",
+      "breeder",
+      "mystic",
+      "coordinator"
+    ],
+    "clusters_per_sector": 4,
+    "nodes_per_cluster": 10,
+    "root_cost": 0,
+    "gateway_cost": 1,
+    "bridge_cost": 1,
+    "keystone_cost": 1,
+    "cluster_node_cost": 1,
+    "expected_nodes": 689,
+    "expected_allocatable": 688
+  },
+  "progression": {
+    "trainer_level_cap": 100,
+    "initial_points": 1,
+    "points_per_level_after_first": 1,
+    "points_per_first_completed_lesson": 1,
+    "points_per_unique_seal": 1,
+    "maximum_points": 190,
+    "all_branches_accessible": true,
+    "active_profession_not_required_for_passives": true
+  },
+  "metric_caps_bp": {
+    "battle_xp": 5000,
+    "battle_prize": 6000,
+    "tournament_prize": 6000,
+    "friendship_gain": 7500,
+    "affection_gain": 7500,
+    "affection_proc_pp": 1000,
+    "catch_modifier": 5000,
+    "capture_research": 5000,
+    "scouting_detail": 5000,
+    "rescue_progress": 5000,
+    "field_healing": 5000,
+    "rescue_reward": 5000,
+    "tracking": 5000,
+    "habitat_clues": 5000,
+    "expedition_reward": 5000,
+    "conservation_rep": 3000,
+    "research_xp": 7500,
+    "evolution_research": 5000,
+    "research_reward": 5000,
+    "craft_efficiency": 4000,
+    "hatch_time_reduction": 4000,
+    "egg_care": 5000,
+    "breeding_research": 5000,
+    "breeding_reward": 5000,
+    "contest_score": 3000,
+    "contest_reward": 5000,
+    "cosmetic_discount": 3000,
+    "social_bond_gain": 3000,
+    "fossil_clues": 5000,
+    "excavation_progress": 5000,
+    "excavation_reward": 5000,
+    "archaeology_research": 5000,
+    "medicine_efficiency": 3000,
+    "investigation_progress": 5000,
+    "clue_quality": 5000,
+    "investigation_reward": 5000,
+    "ev_training": 5000,
+    "encounter_clues": 5000,
+    "merchant_spread_improvement": 1000,
+    "trade_contract_reward": 5000,
+    "cargo_capacity": 5000,
+    "market_clues": 5000,
+    "spiritual_research": 5000,
+    "craft_reward": 5000,
+    "repair_efficiency": 4000,
+    "history_research": 5000
+  },
+  "sectors": [
+    {
+      "id": "pokemon_master",
+      "title": "The Champion",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Victory Road",
+          "metrics": [
+            "battle_xp",
+            "battle_prize",
+            "battle_xp",
+            "battle_prize"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Bond of Champions",
+          "metrics": [
+            "friendship_gain",
+            "affection_gain",
+            "affection_proc_pp",
+            "friendship_gain"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Perfect Capture",
+          "metrics": [
+            "catch_modifier",
+            "capture_research",
+            "catch_modifier",
+            "capture_research"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Grand League",
+          "metrics": [
+            "tournament_prize",
+            "battle_xp",
+            "tournament_prize",
+            "scouting_detail"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Heart of the Champion",
+        "effects": [
+          {
+            "metric": "affection_proc_pp",
+            "bp": 400
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "ranger",
+      "title": "The Guardian",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Rescue Specialist",
+          "metrics": [
+            "rescue_progress",
+            "field_healing",
+            "rescue_reward",
+            "rescue_progress"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Trailblazer",
+          "metrics": [
+            "tracking",
+            "habitat_clues",
+            "tracking",
+            "expedition_reward"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Gentle Capture",
+          "metrics": [
+            "catch_modifier",
+            "friendship_gain",
+            "catch_modifier",
+            "affection_gain"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Wildlife Warden",
+          "metrics": [
+            "conservation_rep",
+            "rescue_progress",
+            "conservation_rep",
+            "rescue_reward"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Protector of the Wild",
+        "effects": [
+          {
+            "metric": "catch_modifier",
+            "bp": 1500
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "professor",
+      "title": "The Scholar",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Field Notes",
+          "metrics": [
+            "research_xp",
+            "capture_research",
+            "research_xp",
+            "habitat_clues"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Evolution Studies",
+          "metrics": [
+            "research_xp",
+            "friendship_gain",
+            "evolution_research",
+            "friendship_gain"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Dex Archivist",
+          "metrics": [
+            "capture_research",
+            "research_reward",
+            "capture_research",
+            "research_reward"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Laboratory Director",
+          "metrics": [
+            "research_reward",
+            "craft_efficiency",
+            "research_xp",
+            "craft_efficiency"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Peer Review",
+        "effects": [
+          {
+            "metric": "research_xp",
+            "bp": 2000
+          },
+          {
+            "metric": "tournament_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "breeder",
+      "title": "The Nurturer",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Warm Nest",
+          "metrics": [
+            "hatch_time_reduction",
+            "egg_care",
+            "hatch_time_reduction",
+            "egg_care"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Family Lines",
+          "metrics": [
+            "breeding_research",
+            "egg_care",
+            "breeding_research",
+            "breeding_reward"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Trust and Care",
+          "metrics": [
+            "friendship_gain",
+            "affection_gain",
+            "friendship_gain",
+            "affection_proc_pp"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Nursery Master",
+          "metrics": [
+            "breeding_reward",
+            "hatch_time_reduction",
+            "breeding_reward",
+            "hatch_time_reduction"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Heart of the Nursery",
+        "effects": [
+          {
+            "metric": "hatch_time_reduction",
+            "bp": 1500
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "coordinator",
+      "title": "The Performer",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Spotlight",
+          "metrics": [
+            "contest_score",
+            "contest_reward",
+            "contest_score",
+            "contest_reward"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Star Quality",
+          "metrics": [
+            "affection_gain",
+            "friendship_gain",
+            "affection_proc_pp",
+            "affection_gain"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Stylist",
+          "metrics": [
+            "cosmetic_discount",
+            "contest_score",
+            "cosmetic_discount",
+            "contest_reward"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Stage Presence",
+          "metrics": [
+            "social_bond_gain",
+            "contest_score",
+            "social_bond_gain",
+            "contest_score"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Standing Ovation",
+        "effects": [
+          {
+            "metric": "contest_score",
+            "bp": 1500
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "archaeologist",
+      "title": "The Excavator",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Fossil Hunter",
+          "metrics": [
+            "fossil_clues",
+            "excavation_progress",
+            "fossil_clues",
+            "excavation_reward"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Relic Recovery",
+          "metrics": [
+            "excavation_progress",
+            "expedition_reward",
+            "excavation_progress",
+            "expedition_reward"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Ancient Sites",
+          "metrics": [
+            "archaeology_research",
+            "habitat_clues",
+            "archaeology_research",
+            "fossil_clues"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Restoration",
+          "metrics": [
+            "craft_efficiency",
+            "excavation_reward",
+            "craft_efficiency",
+            "excavation_reward"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Keeper of Relics",
+        "effects": [
+          {
+            "metric": "excavation_reward",
+            "bp": 2000
+          },
+          {
+            "metric": "merchant_spread_improvement",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "medic",
+      "title": "The Healer",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "First Aid",
+          "metrics": [
+            "field_healing",
+            "medicine_efficiency",
+            "field_healing",
+            "medicine_efficiency"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Rehabilitation",
+          "metrics": [
+            "friendship_gain",
+            "affection_gain",
+            "friendship_gain",
+            "affection_gain"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Emergency Response",
+          "metrics": [
+            "rescue_progress",
+            "rescue_reward",
+            "rescue_progress",
+            "field_healing"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Clinical Research",
+          "metrics": [
+            "research_xp",
+            "medicine_efficiency",
+            "research_reward",
+            "medicine_efficiency"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Do No Harm",
+        "effects": [
+          {
+            "metric": "field_healing",
+            "bp": 2000
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "detective",
+      "title": "The Investigator",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Eye for Detail",
+          "metrics": [
+            "investigation_progress",
+            "clue_quality",
+            "clue_quality",
+            "investigation_progress"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Informants",
+          "metrics": [
+            "social_bond_gain",
+            "investigation_reward",
+            "social_bond_gain",
+            "investigation_reward"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Case Files",
+          "metrics": [
+            "investigation_progress",
+            "research_xp",
+            "investigation_reward",
+            "research_xp"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Witness Protection",
+          "metrics": [
+            "rescue_progress",
+            "clue_quality",
+            "rescue_reward",
+            "clue_quality"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Uncompromising Investigator",
+        "effects": [
+          {
+            "metric": "investigation_reward",
+            "bp": 2000
+          },
+          {
+            "metric": "merchant_spread_improvement",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "ace_trainer",
+      "title": "The Competitor",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Conditioning",
+          "metrics": [
+            "ev_training",
+            "battle_xp",
+            "ev_training",
+            "battle_xp"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Prize Fighter",
+          "metrics": [
+            "battle_prize",
+            "tournament_prize",
+            "battle_prize",
+            "tournament_prize"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Prepared Team",
+          "metrics": [
+            "scouting_detail",
+            "ev_training",
+            "scouting_detail",
+            "ev_training"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Battle Bond",
+          "metrics": [
+            "friendship_gain",
+            "affection_gain",
+            "affection_proc_pp",
+            "battle_xp"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Tournament Specialist",
+        "effects": [
+          {
+            "metric": "tournament_prize",
+            "bp": 2000
+          },
+          {
+            "metric": "hatch_time_reduction",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "naturalist",
+      "title": "The Observer",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Habitat Expert",
+          "metrics": [
+            "habitat_clues",
+            "tracking",
+            "habitat_clues",
+            "tracking"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Migration Watch",
+          "metrics": [
+            "capture_research",
+            "research_xp",
+            "capture_research",
+            "research_xp"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Rare Encounters",
+          "metrics": [
+            "encounter_clues",
+            "catch_modifier",
+            "encounter_clues",
+            "catch_modifier"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Conservation",
+          "metrics": [
+            "conservation_rep",
+            "friendship_gain",
+            "conservation_rep",
+            "rescue_progress"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Patient Observer",
+        "effects": [
+          {
+            "metric": "encounter_clues",
+            "bp": 2000
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "merchant",
+      "title": "The Trader",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Bargaining",
+          "metrics": [
+            "merchant_spread_improvement",
+            "trade_contract_reward",
+            "merchant_spread_improvement",
+            "trade_contract_reward"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Cargo Master",
+          "metrics": [
+            "cargo_capacity",
+            "trade_contract_reward",
+            "cargo_capacity",
+            "trade_contract_reward"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Market Intelligence",
+          "metrics": [
+            "market_clues",
+            "merchant_spread_improvement",
+            "market_clues",
+            "merchant_spread_improvement"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Supply Network",
+          "metrics": [
+            "trade_contract_reward",
+            "craft_efficiency",
+            "trade_contract_reward",
+            "cargo_capacity"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Wholesale Specialist",
+        "effects": [
+          {
+            "metric": "merchant_spread_improvement",
+            "bp": 500
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1500
+          }
+        ]
+      }
+    },
+    {
+      "id": "mystic",
+      "title": "The Medium",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Spirit Communion",
+          "metrics": [
+            "spiritual_research",
+            "friendship_gain",
+            "spiritual_research",
+            "affection_gain"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Omen Reader",
+          "metrics": [
+            "encounter_clues",
+            "habitat_clues",
+            "encounter_clues",
+            "spiritual_research"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Sacred Paths",
+          "metrics": [
+            "expedition_reward",
+            "spiritual_research",
+            "expedition_reward",
+            "spiritual_research"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Inner Harmony",
+          "metrics": [
+            "affection_gain",
+            "friendship_gain",
+            "affection_proc_pp",
+            "friendship_gain"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Soulbound",
+        "effects": [
+          {
+            "metric": "affection_proc_pp",
+            "bp": 400
+          },
+          {
+            "metric": "research_reward",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "engineer",
+      "title": "The Inventor",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Workshop",
+          "metrics": [
+            "craft_efficiency",
+            "craft_reward",
+            "craft_efficiency",
+            "craft_reward"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Field Tools",
+          "metrics": [
+            "repair_efficiency",
+            "expedition_reward",
+            "repair_efficiency",
+            "expedition_reward"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Materials Science",
+          "metrics": [
+            "craft_efficiency",
+            "research_xp",
+            "craft_efficiency",
+            "research_xp"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Logistics",
+          "metrics": [
+            "cargo_capacity",
+            "repair_efficiency",
+            "cargo_capacity",
+            "repair_efficiency"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Master Artificer",
+        "effects": [
+          {
+            "metric": "craft_efficiency",
+            "bp": 1500
+          },
+          {
+            "metric": "contest_reward",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "historian",
+      "title": "The Chronicler",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Ancient Languages",
+          "metrics": [
+            "history_research",
+            "clue_quality",
+            "history_research",
+            "clue_quality"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Archive Keeper",
+          "metrics": [
+            "research_xp",
+            "history_research",
+            "research_reward",
+            "history_research"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Time Expeditions",
+          "metrics": [
+            "expedition_reward",
+            "archaeology_research",
+            "expedition_reward",
+            "archaeology_research"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Living History",
+          "metrics": [
+            "social_bond_gain",
+            "history_research",
+            "social_bond_gain",
+            "history_research"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Living Archive",
+        "effects": [
+          {
+            "metric": "history_research",
+            "bp": 2000
+          },
+          {
+            "metric": "battle_prize",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "adventurer",
+      "title": "The Pathfinder",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Explorer's Pack",
+          "metrics": [
+            "expedition_reward",
+            "cargo_capacity",
+            "expedition_reward",
+            "cargo_capacity"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Hidden Trails",
+          "metrics": [
+            "tracking",
+            "encounter_clues",
+            "tracking",
+            "encounter_clues"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Campcraft",
+          "metrics": [
+            "field_healing",
+            "repair_efficiency",
+            "field_healing",
+            "repair_efficiency"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Discovery",
+          "metrics": [
+            "habitat_clues",
+            "expedition_reward",
+            "research_reward",
+            "expedition_reward"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Beyond the Horizon",
+        "effects": [
+          {
+            "metric": "expedition_reward",
+            "bp": 2000
+          },
+          {
+            "metric": "contest_reward",
+            "bp": -1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "strategist",
+      "title": "The Tactician",
+      "clusters": [
+        {
+          "id": "c1",
+          "title": "Scouting",
+          "metrics": [
+            "scouting_detail",
+            "battle_xp",
+            "scouting_detail",
+            "battle_xp"
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "Team Analysis",
+          "metrics": [
+            "ev_training",
+            "scouting_detail",
+            "ev_training",
+            "scouting_detail"
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "Competitive Planning",
+          "metrics": [
+            "tournament_prize",
+            "battle_prize",
+            "tournament_prize",
+            "battle_prize"
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "Partner Tactics",
+          "metrics": [
+            "friendship_gain",
+            "affection_gain",
+            "affection_proc_pp",
+            "social_bond_gain"
+          ]
+        }
+      ],
+      "keystone": {
+        "title": "Calculated Victory",
+        "effects": [
+          {
+            "metric": "scouting_detail",
+            "bp": 2000
+          },
+          {
+            "metric": "catch_modifier",
+            "bp": -1000
+          }
+        ]
+      }
+    }
+  ],
+  "node_effects": {
+    "entry_bp": 100,
+    "minor_bp": 200,
+    "notable_bp": 500,
+    "mastery_bp": 300,
+    "affection_proc_entry_bp": 25,
+    "affection_proc_minor_bp": 50,
+    "affection_proc_notable_bp": 100,
+    "affection_proc_mastery_bp": 75,
+    "merchant_spread_entry_bp": 25,
+    "merchant_spread_minor_bp": 50,
+    "merchant_spread_notable_bp": 100,
+    "merchant_spread_mastery_bp": 75
+  },
+  "respec": {
+    "free_until_trainer_level": 20,
+    "free_full_reset_after_graduation_once": true,
+    "afterward": "bounded in-game currency or earned refund credits; free fallback for invalid/migrated nodes",
+    "requires_connected_graph": true
+  }
+}
