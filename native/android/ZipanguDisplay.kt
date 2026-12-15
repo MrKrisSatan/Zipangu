@@ -325,13 +325,18 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
             val practice = s.optJSONObject("practice")
             val options = practice?.optJSONArray("options")
             val party = d.optJSONObject("party")
+            val expedition = d.optJSONObject("journey")?.optJSONObject("expedition")
             val body = when (title) {
                 "Contacts" -> if (d.has("journey")) "Atlas   ·   Confirm for a free flight" else "Sora   ·   Survey Garden"
                 "Party" -> if (d.has("journey")) s.optString("team") + "\nConfirm to manage team and PC" else party?.let {
                     it.getString("starter").replaceFirstChar { c -> c.uppercase() } +
                         "  ·  Lv. 5  ·  HP " + it.getInt("hp") + "\nPractical   " + it.getString("practical")
                 } ?: "Enrol at Academy and visit Founders’ Hall"
-                "Dex" -> party?.let {
+                "Dex" -> if (expedition != null) {
+                    val seen = expedition.getJSONArray("seen").length()
+                    val badges = expedition.getJSONArray("badges").length()
+                    "Wild species   $seen / 8    ·    Badges   $badges / 2\nConfirm for field records"
+                } else party?.let {
                     val owned = mutableListOf(it.getString("starter"))
                     val claims = d.optJSONObject("journey")?.optJSONObject("roster")?.optJSONObject("claims")
                     claims?.keys()?.forEach { key -> owned.add(claims.getString(key)) }
@@ -356,7 +361,7 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                 }
                 "Bag" -> (if (d.getBoolean("reward")) "Sky pin   ·   " else "") +
                     "Potions   " + (party?.optInt("potions") ?: 0) +
-                    "   ·   Poké Balls   " + (d.optJSONObject("journey")?.optJSONObject("market")?.optInt("balls") ?: 0) +
+                    "   ·   Poké Balls   " + ((d.optJSONObject("journey")?.optJSONObject("market")?.optInt("balls") ?: 0) + (expedition?.optInt("supply") ?: 0)) +
                     (if (d.optString("district") == "kanto") "\nConfirm for Harbour Market" else "")
                 else -> s.getString("task")
             }

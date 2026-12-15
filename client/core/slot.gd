@@ -11,7 +11,7 @@ func _init(base: String) -> void:
 
 func decode(file: String) -> Dictionary:
 	var f := FileAccess.open(file, FileAccess.READ)
-	if not f or f.get_length() > 16384:
+	if not f or f.get_length() > 524288:
 		return {}
 	var json := JSON.new()
 	if json.parse(f.get_as_text()) != OK or not json.data is Dictionary:
@@ -22,12 +22,14 @@ func decode(file: String) -> Dictionary:
 	var city: bool = e.get("schema_version") == 3 and e.get("content_revision") == "field-3"
 	var party: bool = e.get("schema_version") == 4 and e.get("content_revision") == "field-4"
 	var journey: bool = e.get("schema_version") == 5 and e.get("content_revision") == "field-5"
+	var expedition: bool = e.get("schema_version") == 6 and e.get("content_revision") == "field-6"
+	journey = journey or expedition
 	if not (legacy or enrolled or city or party or journey) or e.get("slot_id") != "lab" or e.get("source_fingerprints") != []:
 		locked = true
 		return {}
 	if not e.get("payload") is Dictionary or not State.valid(e.payload):
 		return {}
-	if journey != e.payload.has("journey"):
+	if journey != e.payload.has("journey") or expedition != e.payload.get("journey",{}).has("expedition"):
 		return {}
 	if e.has("flight") and (not (party or journey) or not intent_valid(e.payload,e.flight)):
 		return {}
@@ -85,7 +87,7 @@ func intent_valid(d: Dictionary, flight: Variant) -> bool:
 	if not d.has("journey") and d.district != "park":
 		return false
 	if dest == "park":
-		return d.district in State.Journey.LABS and flight.get("action") == "land/park"
+		return State.City.region(d.district) != "" and flight.get("action") == "land/park"
 	return dest in State.Journey.LABS and (flight.get("action") == "land/"+dest or (
 		flight.get("action") == "resume/"+dest and d.get("journey",{}).get("visits",{}).has(dest)))
 
@@ -103,6 +105,8 @@ func write_generation(d: Dictionary, intent: Dictionary) -> bool:
 	var version := 3 if d.has("district") else (2 if d.has("identity") else 1)
 	if d.has("party"):
 		version = 5 if d.has("journey") else 4
+		if d.get("journey",{}).has("expedition"):
+			version = 6
 	var e := {"schema_version":version,"content_revision":"field-"+str(version),"slot_id":"lab",
 		"source_fingerprints":[],"generation":generation+1,"payload":d}
 	if not intent.is_empty():

@@ -16,7 +16,7 @@ func show_state(d: Dictionary) -> void:
 		place = d.district
 		exits = City.gates(place)
 		model = {}
-		face = State.Journey.FACES[d.journey.facing] if City.LABS.has(place) and d.has("journey") else 5
+		face = State.Journey.FACES[d.journey.facing] if City.region(place) != "" and d.has("journey") else 5
 	super.show_state(d)
 	if not City.walkable(place,Vector2i(follower)):
 		for dir in [Vector2.RIGHT,Vector2.LEFT,Vector2.DOWN,Vector2.UP]:
@@ -242,7 +242,7 @@ func _draw() -> void:
 	if size.x >= 280:
 		origin.x = (size.x-272)/2
 	origin = origin.round()
-	var regional := City.LABS.has(place)
+	var regional := City.region(place) != ""
 	if regional:
 		lab_ground(origin,size)
 	else:
@@ -327,7 +327,13 @@ func lab_ground(origin: Vector2, size: Vector2) -> void:
 			var kind := City.lab_tile(place,x,y)
 			if kind != "":
 				lab_cell(p,x,y,kind)
-			elif not coast and x in [5,6] and y >= 11:
+			elif x == 8 and exits.has(Vector2i(8,0 if y < 0 else 10)):
+				lab_cell(p,x,y,"=")
+			elif place == "johto_route" and x in [3,4]:
+				lab_cell(p,x,y,"~")
+			elif place == "violet" and y in [6,7]:
+				lab_cell(p,x,y,"~")
+			elif place == "johto" and x in [5,6] and y >= 11:
 				lab_cell(p,x,y,"~")
 			elif coast and y >= (7 if x < 0 else 10):
 				lab_cell(p,x,y,"~")
@@ -360,30 +366,52 @@ func lab_cell(p: Vector2, x: int, y: int, kind: String) -> void:
 		if posmod(x*5+y*7,3) == 0:
 			rect(p+Vector2(5+motion,6+posmod(x*3+y*5,7)),6,1,"adf5f5")
 		var shore := City.lab_tile(place,x,y-1) not in ["~","|",""]
-		if shore or (x < 0 and y == 7) or (x > 16 and y == 10):
+		if shore or (coastal and ((x < 0 and y == 7) or (x > 16 and y == 10))) or (place == "violet" and y == 6):
 			rect(p,16,5,"966645")
 			rect(p,16,2,"559450")
 			rect(p+Vector2(3,2),2,2,"dba968")
 			rect(p+Vector2(0,5),16,1,"d9ffed")
-		if not coastal:
-			rect(p+Vector2(0 if x==5 else 14,0),2,15,"2e7071")
+		if place in ["johto","johto_route"]:
+			rect(p+Vector2(0 if x in [3,5] else 14,0),2,15,"2e7071")
 		return
 	if kind == "|":
+		var vertical := coastal or place == "violet"
 		rect(p,16,15,"714444")
-		for i in (5 if coastal else 4):
-			var pos := p+Vector2(1,i*3) if coastal else p+Vector2(i*4,1)
-			rect(pos,14 if coastal else 3,2 if coastal else 13,"ebb172" if i%2 else "d89862")
+		for i in (5 if vertical else 4):
+			var pos := p+Vector2(1,i*3) if vertical else p+Vector2(i*4,1)
+			rect(pos,14 if vertical else 3,2 if vertical else 13,"ebb172" if i%2 else "d89862")
 		for i in [0,12]:
-			var post := p+Vector2(i,5) if coastal else p+Vector2(6,i-3)
+			var post := p+Vector2(i,5) if vertical else p+Vector2(6,i-3)
 			rect(post,4,6,"683f3b")
 			rect(post+Vector2(0,-1),4,3,"ffe28b")
+		return
+	if kind == "g":
+		if art.has("egrass"):
+			blit("egrass",p,Rect2(0,0,16,16),CELL)
+			stamp("egrass_u",p-Vector2(0,6))
+		else:
+			rect(p,16,15,"27795e")
+			for i in 6:
+				var a := p+Vector2((x*3+y*7+i*5)%13,7*(i%2))
+				rect(a,2,5,"acd953")
+				rect(a+Vector2(1,3),3,4,"50ad55")
+				rect(a+Vector2(3,1),1,3,"77d577")
+		return
+	if kind == "=" and place in ["violet","pewter"]:
+		var violet := place == "violet"
+		rect(p,16,15,"655268" if violet else "99816c")
+		for i in 3:
+			var a := p+Vector2(0,5*i)
+			rect(a,16,4,"d9c7b7" if violet else "e0c293")
+			rect(a,16,1,"ffeed5")
+			rect(a+Vector2(4+((i+y)&1)*8,0),1,4,"9b8183")
 		return
 	if art.has("grass02"):
 		blit("grass02",p,Rect2(0,0,16,16),CELL,Color("faffdf") if coastal else Color.WHITE)
 		if kind == "=":
 			blit("road01",p,src,CELL)
 			for dir in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
-				if City.lab_tile(place,x+dir.x,y+dir.y) in ["=","|","#"]:
+				if City.lab_tile(place,x+dir.x,y+dir.y) in ["=","|","#"] or (x == 8 and dir.y != 0 and (y+dir.y < 0 or y+dir.y > 10)):
 					continue
 				draw_set_transform(p+Vector2(8,8),Vector2.LEFT.angle_to(Vector2(dir)))
 				blit("road01_r",Vector2(-8,-8),Rect2(2,0,11,16),Vector2(5,16))
@@ -407,7 +435,7 @@ func lab_row(origin: Vector2, row: int) -> void:
 		var p := origin+Vector2(x,row)*CELL
 		match City.lab_tile(place,x,row):
 			"T":
-				woodland(p)
+				woodland(p+Vector2(0,10) if row == 10 else p)
 			"s":
 				draw_ellipse_shadow(p+Vector2(8,12),7)
 				rect(p+Vector2(6,4),4,9,"694344")
@@ -415,6 +443,30 @@ func lab_row(origin: Vector2, row: int) -> void:
 				rect(p+Vector2(1,-2),14,9,"fff2c2")
 				for i in 2:
 					rect(p+Vector2(3,1+i*3),10-i*3,1,"8c5a3a")
+			"r":
+				if art.has("rock01"):
+					blit("rock01",p-Vector2(1,5),Rect2(0,0,32,32),Vector2(18,20))
+				else:
+					draw_circle(p+Vector2(8,5),8,Color("534a58"))
+					draw_circle(p+Vector2(8,4),7,Color("958682"))
+					rect(p+Vector2(4,0),6,3,"e2cdc3")
+			"u":
+				draw_ellipse_shadow(p+Vector2(8,11),9)
+				rect(p+Vector2(2,-9),12,21,"355958")
+				rect(p+Vector2(3,-7),8,17,"8fa48e")
+				rect(p+Vector2(4,-6),2,15,"d4d6a2")
+				rect(p+Vector2(0,-11),16,6,"587760")
+				rect(p+Vector2(1,-10),14,3,"afce78")
+				rect(p+Vector2(7,-3),4,5,"3e6263")
+				rect(p+Vector2(8,-2),2,2,"cce8b2")
+				rect(p+Vector2(1,9),14,3,"648570")
+			"b":
+				draw_ellipse_shadow(p+Vector2(8,12),6)
+				rect(p+Vector2(7,-12),2,25,"533746")
+				rect(p+Vector2(2,-12),12,2,"fff1af")
+				rect(p+Vector2(3,-10),10,15,"7650a4" if place == "violet" else "ce573b")
+				for i in 4:
+					rect(p+Vector2(7-i,-8+i),2+2*i,7-i*2,"ffd770")
 			"P":
 				professor(p)
 			"v":
@@ -422,8 +474,88 @@ func lab_row(origin: Vector2, row: int) -> void:
 					actor(p,"girl1",5,false)
 				else:
 					researcher(p,"b85945","ec7868")
-	if row == 3:
+	if row == 3 and City.LABS.has(place):
 		laboratory(origin+Vector2(10,1)*CELL)
+	if row == 4 and place in ["violet","pewter"]:
+		gym(origin+Vector2(5,1)*CELL)
+
+func gym(a: Vector2) -> void:
+	var violet := place == "violet"
+	var ink := "403552"
+	var trim := "5b448a" if violet else "964633"
+	var roof := "8266c6" if violet else "da7940"
+	var shine := "c9aafa" if violet else "ffc76a"
+	rect(a+Vector2(0,49),112,11,"497861")
+	rect(a+Vector2(1,19),110,40,ink)
+	rect(a+Vector2(2,20),108,37,"ffe9c0")
+	rect(a+Vector2(2,52),108,5,"d29575")
+	rect(a+Vector2(2,32),108,4,"b57160")
+	for x in [10,25,74,89]:
+		var b := a+Vector2(x,37)
+		rect(b,13,13,ink)
+		rect(b+Vector2(1,1),11,11,"497aac")
+		rect(b+Vector2(1,4),11,8,"77d5e2")
+		rect(b+Vector2(1,6),11,1,"fcf7da")
+		rect(b+Vector2(6,1),1,11,"fcf7da")
+		rect(b+Vector2(-1,13),15,2,trim)
+	for x in [3,40,67,103]:
+		rect(a+Vector2(x,30),6,28,trim)
+		rect(a+Vector2(x+1,31),3,25,roof)
+		rect(a+Vector2(x-1,54),8,3,shine)
+	if art.has("wk_door1"):
+		blit("wk_door1",a+Vector2(48,39),Rect2(0,0,16,31),Vector2(16,20))
+	else:
+		rect(a+Vector2(48,39),16,20,ink)
+		for x in [49,57]:
+			rect(a+Vector2(x,41),6,16,"46719c")
+			rect(a+Vector2(x,43),6,6,"8fe7e4")
+	rect(a+Vector2(45,58),22,2,"ffefca")
+	# Raised eaves on the violet roof, stone parapets above the rock gym.
+	for i in 7:
+		var inset := (28-5*i) if violet else (10-2*i)
+		var p := a+Vector2(inset,i*4+3)
+		var width := 112-2*inset
+		rect(p,width,6,ink)
+		rect(p+Vector2(1,0),width-2,4,trim)
+		rect(p+Vector2(1,0),width-2,3,roof)
+		rect(p+Vector2(2,0),width-4,1,shine)
+		for j in range(7,width-3,8):
+			rect(p+Vector2(j,1),1,2,trim)
+	if violet:
+		for i in 5:
+			var p := a+Vector2(40-i*6,i*3-10)
+			rect(p,32+i*12,5,ink)
+			rect(p+Vector2(1,0),30+i*12,3,roof)
+			rect(p+Vector2(2,0),28+i*12,1,shine)
+		for x in [-2,105]:
+			for i in 4:
+				rect(a+Vector2(x+i*2,22+mini(i,3-i)*2),3,6,"ffd367")
+	else:
+		for x in [3,19,80,96]:
+			var p := a+Vector2(x,-1)
+			rect(p,13,17,ink)
+			rect(p+Vector2(1,1),11,15,"938081")
+			rect(p+Vector2(1,1),8,13,"d4b591")
+			rect(p+Vector2(1,1),11,3,"ffdd9a")
+			rect(p+Vector2(5,7),3,6,ink)
+	var centre := a+Vector2(56,17)
+	draw_circle(centre,13,Color(ink))
+	draw_circle(centre,11,Color("ffda87"))
+	draw_circle(centre,9,Color(trim))
+	for i in 5:
+		if violet:
+			for side in [-1,1]:
+				rect(centre+Vector2(side*(6-i)-1,i*2-5),4,3,"fef4d9")
+		else:
+			rect(centre+Vector2(-2-i,2*i-5),5+2*i,2,"fff4d7")
+			rect(centre+Vector2(2,i*2-4),i+1,2,"dd965d")
+	rect(a+Vector2(43,28),26,11,ink)
+	rect(a+Vector2(44,29),24,9,"fff5cc")
+	var glyphs := ["01110 10001 10001","10000 01010 11011","10111 00100 10101","10001 00100 10001","01110 00100 10001"]
+	for y in glyphs.size():
+		for x in glyphs[y].length():
+			if glyphs[y][x] == "1":
+				rect(a+Vector2(48+x,31+y),1,1,ink)
 
 func researcher(p: Vector2, hair: String, coat: String) -> void:
 	var a := p-Vector2(0,11)

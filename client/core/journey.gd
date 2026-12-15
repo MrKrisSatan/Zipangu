@@ -5,6 +5,7 @@ const Roster = preload("res://core/roster.gd")
 const Trial = preload("res://core/practical.gd")
 const Market = preload("res://core/market.gd")
 const Training = preload("res://core/training.gd")
+const Expedition = preload("res://core/expedition.gd")
 const SERVICE := "professor_charizard"
 const LABS := {"kanto":"Professor Oak","johto":"Professor Elm"}
 const FACES := {"up":1,"down":5,"left":9,"right":13}
@@ -14,10 +15,12 @@ static func licensed(d: Dictionary) -> bool:
 	return d.has("party") and d.party.practical in ["won","lost"]
 
 static func point(region: String, tile: Vector2i, facing: String) -> Dictionary:
-	return {"map":region+"_professor_lab_exterior","x":tile.x,"y":tile.y,
+	return {"map":region+"_professor_lab_exterior" if region in LABS else region,"x":tile.x,"y":tile.y,
 		"facing":facing,"revision":REVISION,"access":"public"}
 
 static func normalise(j: Dictionary) -> void:
+	if j.has("expedition"):
+		Expedition.normalise(j.expedition)
 	Training.normalise(j.training)
 	Market.normalise(j.market)
 	for p in j.visits.values():
@@ -32,15 +35,19 @@ static func well_formed(p: Variant) -> bool:
 			return false
 	return Trial.bounded(p.get("x"),65535) and Trial.bounded(p.get("y"),65535)
 
+static func saved_place(region: String, p: Dictionary) -> String:
+	return region if p.map == region+"_professor_lab_exterior" else (p.map if p.map in City.OUTDOORS else "")
+
 static func safe(region: String, p: Dictionary) -> bool:
-	return region in LABS and p.map == region+"_professor_lab_exterior" and p.revision == REVISION and p.access == "public" and City.walkable(region,Vector2i(p.x,p.y))
+	var place := saved_place(region,p)
+	return region in LABS and City.region(place) == region and p.revision == REVISION and p.access == "public" and City.walkable(place,Vector2i(p.x,p.y))
 
 static func valid(d: Dictionary) -> bool:
 	var here: String = d.get("district","garden")
 	if not d.has("journey"):
-		return here not in LABS
+		return City.region(here) == ""
 	var j = d.journey
-	if not licensed(d) or not j is Dictionary or j.size() != 6 or j.get("service") != SERVICE or j.get("facing") not in FACES:
+	if not licensed(d) or not j is Dictionary or j.size() != 6+int(j.has("expedition")) or j.get("service") != SERVICE or j.get("facing") not in FACES:
 		return false
 	if not Roster.valid(j.get("roster")) or not j.get("visits") is Dictionary or j.visits.is_empty():
 		return false
@@ -52,9 +59,9 @@ static func valid(d: Dictionary) -> bool:
 			return false
 	if not Market.valid(j.get("market")) or not Training.valid(j.get("training"),d):
 		return false
-	if "kanto" not in j.visits and j.market != Market.fresh():
+	if "kanto" not in j.visits and (not j.market.trades.is_empty() or j.market.branch != "" or j.market.has("used")):
 		return false
-	return here not in LABS or j.visits.has(here)
+	return (City.region(here) == "" or j.visits.has(City.region(here))) and Expedition.valid(d)
 
 static func start(stage: String, d: Dictionary) -> Dictionary:
 	var s := {"service":SERVICE,"stage":stage,"cursor":0,"origin":d.district,"target":"","pick":""}
@@ -68,10 +75,12 @@ static func member(d: Dictionary, key: String) -> String:
 static func manifest(d: Dictionary) -> String:
 	var names := PackedStringArray()
 	for key in d.journey.roster.team:
-		names.append(member(d,key).capitalize())
+		names.append(Expedition.label(member(d,key)))
 	return ", ".join(names)
 
 static func view(s: Dictionary, d: Dictionary) -> Dictionary:
+	if s.stage == "expedition":
+		return Expedition.view(s,d)
 	if s.stage == "market":
 		return Market.view(s,d)
 	if s.stage == "training":
@@ -84,15 +93,15 @@ static func view(s: Dictionary, d: Dictionary) -> Dictionary:
 	v.hint = "Free transfer   ·   No badge required"
 	v.title = "PROFESSOR ASTER    /    FIELD STUDIES"
 	v.text = "My Charizard, Atlas, can take you to either lab. Call us from Contacts for a free flight home."
-	if d.district in LABS:
+	if City.region(d.district) != "":
 		v.text = "Atlas is ready. Return to Celestial Park or visit another laboratory. We’ll remember this spot."
 	v.actors = ["charizard"]
 	match s.stage:
 		"flights":
-			if d.district in LABS:
+			if City.region(d.district) != "":
 				actions.append(Trial.option("route/park","Aetheris","Celestial Park   ·   Return"))
 			for key in LABS:
-				if key != d.district:
+				if key != City.region(d.district):
 					actions.append(Trial.option("route/"+key,key.capitalize()+"   ·   "+City.NAMES[key],
 						"Lab or saved location" if visits.has(key) else LABS[key]+"   ·   First visit"))
 		"ticket":
@@ -135,57 +144,66 @@ static func view(s: Dictionary, d: Dictionary) -> Dictionary:
 			v.hint = "Team  %d / 6     ·     PC  %d" % [roster.team.size(),roster.pc.size()]
 			v.text = "The first team member walks with you. Keep one partner on your team at all times."
 			v.actors = []
-			for key in roster.team + roster.pc:
+			var keys: Array = roster.team + roster.pc
+			var offset: int = s.get("offset",0)
+			for key in keys.slice(offset,offset+(2 if keys.size()>3 else 3)):
 				var id := member(d,key)
 				var active: bool = key in roster.team
-				var enabled: bool = not active or roster.team.size() > 1
+				var enabled: bool = (roster.team.size()>1 and roster.pc.size()<Roster.PC_CAPACITY) if active else roster.team.size()<Roster.TEAM_CAPACITY
 				var action := "Deposit" if active else "Withdraw"
-				var hp: int = d.party.hp if key == "academy" else Roster.STATS[id][0]
+				var u := Expedition.partner(d,key)
 				v.actors.append(id)
 				actions.append(Trial.option(("deposit/" if active else "withdraw/")+key,
-					("Team   ·   " if active else "PC   ·   ")+id.capitalize(),
-					"Lv. 5    %d HP    ·    %s" % [hp,action if enabled else "Last partner"],enabled))
+					("Team   ·   " if active else "PC   ·   ")+u.name,
+					"Lv. %d    %d HP    ·    %s" % [u.level,u.hp,action if enabled else ("Last partner" if active and roster.team.size()==1 else "Full")],enabled))
+			if keys.size() > 3:
+				actions.append(Trial.option("page","Next page","%d–%d of %d" % [offset+1,mini(offset+2,keys.size()),keys.size()]))
 	actions.append(Trial.option("back","Close" if s.stage == "computer" else "Back"))
 	v.options = actions
 	return v
 
 static func fly(d: Dictionary, region: String, resume: bool) -> bool:
 	var here: String = d.district
-	if not licensed(d) or here == region or here == "hall" or (not d.has("journey") and here != "park"):
+	var home := City.region(here)
+	if not licensed(d) or home == region or here == "hall" or (not d.has("journey") and here != "park"):
 		return false
-	if region not in LABS and (region != "park" or here not in LABS):
+	if region not in LABS and (region != "park" or home == ""):
 		return false
 	if not d.has("journey"):
 		d.journey = {"service":SERVICE,"visits":{},"facing":"down","roster":Roster.fresh(),"market":Market.fresh()}
 	var j: Dictionary = d.journey
-	if here in LABS:
+	if home != "":
 		var origin := point(here,Vector2i(d.x,d.y),j.facing)
-		if not safe(here,origin):
+		if not safe(home,origin):
 			return false
-		j.visits[here] = origin
+		j.visits[home] = origin
+	var destination := region
 	var landing := City.PARK_LANDING if region == "park" else City.LAB_LANDING
 	j.facing = "down"
 	if resume:
 		if not j.visits.has(region):
 			return false
 		var prior: Dictionary = j.visits[region]
-		if safe(region,prior):
+		if safe(region,prior) and (j.has("expedition") or saved_place(region,prior) == region):
+			destination = saved_place(region,prior)
 			landing = Vector2i(prior.x,prior.y)
 			j.facing = prior.facing
-	if not City.walkable(region,landing):
+	if not City.walkable(destination,landing):
 		return false
 	if region in LABS:
-		j.visits[region] = point(region,landing,j.facing)
-	d.district = region
+		j.visits[region] = point(destination,landing,j.facing)
+	d.district = destination
 	d.x = landing.x
 	d.y = landing.y
-	return region == "park" or Training.record(d)
+	return destination not in LABS or Training.record(d)
 
 static func navigate(s: Dictionary, action: String, d: Dictionary) -> bool:
 	if s.origin != d.district or not licensed(d):
 		return false
 	if s.stage == "market":
 		return Market.navigate(s,action,d)
+	if s.stage == "expedition":
+		return Expedition.navigate(s,action,d)
 	if s.stage == "training":
 		return Training.navigate(s,action,d)
 	var items: Array = view(s,d).options
@@ -224,14 +242,21 @@ static func navigate(s: Dictionary, action: String, d: Dictionary) -> bool:
 		"enrol":
 			if not Roster.claim(d.journey.roster,d.district,key):
 				return false
+			if d.journey.has("expedition"):
+				Expedition.ensure(d)
 			s.stage = "computer"
 			s.cursor = 1
+		"page":
+			var r: Dictionary = d.journey.roster
+			s.offset = s.get("offset",0)+2
+			if s.offset >= r.team.size()+r.pc.size():
+				s.offset = 0
+			s.cursor = view(s,d).options.find_custom(func(item): return item.enabled)
 		"deposit","withdraw":
 			var r: Dictionary = d.journey.roster
 			if not (Roster.deposit(r,key) if action.begins_with("deposit/") else Roster.withdraw(r,key)):
 				return false
-			if r.team.size() == 1:
-				s.cursor = 1
+			s.cursor = view(s,d).options.find_custom(func(item): return item.enabled)
 		_:
 			return false
 	return true

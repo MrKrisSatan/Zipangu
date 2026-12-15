@@ -32,19 +32,21 @@ static func total(stock: int, quantity: int) -> int:
 	return cost
 
 static func normalise(m: Dictionary) -> void:
+	if m.has("used"):
+		m.used = int(m.used)
 	for key in ["cash","balls","stock"]:
 		m[key] = int(m[key])
 	for i in m.trades.size():
 		m.trades[i] = int(m.trades[i])
 
 static func valid(m: Variant) -> bool:
-	if not m is Dictionary or m.size() != 5 or not m.get("branch") is String:
+	if not m is Dictionary or m.size() != 5+int(m.has("used")) or not Trial.bounded(m.get("used",0),TARGET) or not m.get("branch") is String:
 		return false
 	if m.branch != "" and not DELTAS.has(m.branch):
 		return false
 	if not Trial.bounded(m.get("stock"),TARGET) or not Trial.bounded(m.get("balls"),TARGET):
 		return false
-	if not Trial.bounded(m.get("cash"),FLOAT_CASH+WALLET) or m.balls+m.stock != TARGET:
+	if not Trial.bounded(m.get("cash"),FLOAT_CASH+WALLET) or m.balls+m.stock+m.get("used",0) != TARGET:
 		return false
 	# Each completed pair costs at least ₽40 and each held unit at least ₽220.
 	# With no external ball supply or earned money this bounds the entire ledger.

@@ -9,6 +9,7 @@ const NAVY := Color("243b58")
 const MILK := Color("fff6db")
 const GOLD := Color("ffcb61")
 const MINT := Color("82e7c6")
+signal direction(action: String, source: String, pressed: bool)
 signal chosen(action: String, source: String, revision: int)
 var gear := false
 var imported := false
@@ -254,12 +255,19 @@ func draw_gear() -> void:
 		button("rebind","Controls",30,y+403,(w-66)/2)
 		button("picker" if native else "pause","Import HG" if native else "Close gear",w/2+3,y+403,(w-66)/2)
 	elif title == "Bag" and d.has("journey"):
-		label(Vector2(32,y+354),"Potions  ×%d     ·     Poké Balls  ×%d" % [d.party.potions,d.journey.market.balls],16,MINT)
+		label(Vector2(32,y+354),"Potions  ×%d     ·     Poké Balls  ×%d" % [d.party.potions,State.Expedition.balls(d)],16,MINT)
 		label(Vector2(32,y+382),"Sky pin  ×%d     ·     ₽%d" % [int(d.reward),d.profile.funds],16)
+		if d.journey.get("expedition",{}).get("lessons",[]).size() > 0:
+			label(Vector2(32,y+402),"Pruning Shears"+("    ·    Inflatable Raft" if d.journey.expedition.lessons.size()==2 else ""),14,GOLD)
 		if d.district == "kanto":
 			button("market","Visit Harbour Market",30,y+406,w-60,true)
 		else:
 			label(Vector2(32,y+436),"Visit the market in Pallet Town.",15)
+	elif title == "Dex" and d.get("journey",{}).has("expedition"):
+		var e: Dictionary = d.journey.expedition
+		label(Vector2(32,y+354),"Wild species seen   %d / 8     ·     Catches   %d" % [e.seen.size(),d.journey.roster.caught.size()],16,MINT)
+		label(Vector2(32,y+382),"Pewter   %s     ·     Violet   %s" % ["✓" if "kanto_gym_01" in e.badges else "–","✓" if "johto_gym_01" in e.badges else "–"],16)
+		button("records","Field records",30,y+406,w-60,true)
 	elif title == "Quests" and d.has("journey"):
 		label(Vector2(32,y+354),view.training,16,MINT)
 		label(Vector2(32,y+381),"Regional labs   ·   %d / 2" % d.journey.visits.size(),15)
@@ -272,10 +280,9 @@ func draw_gear() -> void:
 		var partner: Dictionary = d.party
 		label(Vector2(104,y+325),"Licensed   ·   Practical "+partner.practical,14,MINT)
 		label(Vector2(32,y+351),view.team,15,MILK,w-66)
-		var origin := "PC" if "academy" in d.journey.roster.pc else "Team"
-		var moves: Array = State.Trial.SETS[partner.starter]
-		label(Vector2(32,y+373),"%s    ·    %s    ·    %d HP" % [origin,partner.starter.capitalize(),partner.hp],14,GOLD)
-		label(Vector2(32,y+395),"%s %d PP    ·    %s %d PP" % [State.Trial.MOVES[moves[0]][0],partner.pp[0],State.Trial.MOVES[moves[1]][0],partner.pp[1]],14)
+		var lead := State.Expedition.partner(d,d.journey.roster.team[0])
+		label(Vector2(32,y+373),"Lead   ·   %s   Lv. %d   HP %d / %d" % [lead.name,lead.level,lead.hp,lead.max_hp],14,GOLD)
+		label(Vector2(32,y+395),"Practical   ·   %s   %d HP    ·    PP %d / %d" % [partner.starter.capitalize(),partner.hp,partner.pp[0],partner.pp[1]],14)
 		button("storage","Manage team and PC",30,y+408,w-60,true)
 	elif title == "Party" and d.has("party"):
 		var partner: Dictionary = d.party
@@ -365,11 +372,18 @@ func pointer(id: int, pos: Vector2, phase: String, source: String) -> void:
 	if phase == "down":
 		for action in targets:
 			if targets[action].has_point(local):
-				captured[id] = [action,view.revision,targets[action]]
+				var walking: bool = action in State.DIR and view.get("context") in ["field","study"]
+				captured[id] = [action,view.revision,targets[action],walking]
+				if walking:
+					direction.emit(action,source,true)
 				return
 	elif captured.has(id):
 		var hit: Array = captured[id]
-		if phase == "cancel" or not hit[2].has_point(local):
+		if hit[3]:
+			if phase in ["up","cancel"] or not hit[2].has_point(local):
+				captured.erase(id)
+				direction.emit(hit[0],source,false)
+		elif phase == "cancel" or not hit[2].has_point(local):
 			captured.erase(id)
 		elif phase == "up":
 			captured.erase(id)

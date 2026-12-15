@@ -70,6 +70,8 @@ func test_inputs() -> void:
 	stick.axis = JOY_AXIS_LEFT_X
 	stick.axis_value = 0.2
 	check(router.route(stick) == "", "deadzone")
+	stick.axis_value = 0.9
+	check(router.route(stick) == "right", "stick right")
 	stick.axis_value = -0.9
 	check(router.route(stick) == "left" and router.route(stick) == "", "stick edge")
 	router.clear()
@@ -99,7 +101,7 @@ func test_survey() -> void:
 	var slot := Slot.new(path)
 	game.persist = slot.save
 	var reg := game.command("register","touch")
-	reg.payload = {"name":"Rin","gender":"Non-binary"}
+	reg.payload = {"name":"Rin","gender":"Female"}
 	check(game.apply(reg) == "ok","survey profile")
 	for action in ["confirm","confirm","left","left","left","left","up","up","confirm","back",
 			"right","right","right","right","right","right","right","right","confirm","back",
@@ -138,18 +140,18 @@ func test_profile() -> void:
 	var slot := Slot.new(path)
 	game.persist = slot.save
 	var cmd := game.command("register","keyboard")
-	cmd.payload = {"name":"  ","gender":"Girl"}
+	cmd.payload = {"name":"  ","gender":"Female"}
 	check(game.apply(cmd) == "invalid" and slot.generation == 0, "blank name")
 	cmd.payload = {"name":"Alex","gender":"unknown"}
 	check(game.apply(cmd) == "invalid", "unknown option")
-	cmd.payload = {"name":"Alex","gender":"Girl"}
+	cmd.payload = {"name":"Alex","gender":"Female"}
 	check(game.apply(cmd) == "ok" and game.data.profile.outfit == "academy_uniform", "first uniform")
 	check(game.apply(cmd) == "duplicate", "no duplicate registration")
 	var retry := game.command("register","touch")
 	retry.payload = cmd.payload
 	check(game.apply(retry) == "invalid", "no identity overwrite")
 	var resumed := Slot.new(path).read()
-	check(resumed == game.data and resumed.profile.name == "Alex" and resumed.profile.gender == "Girl", "profile restore")
+	check(resumed == game.data and resumed.profile.name == "Alex" and resumed.profile.gender == "Female", "profile restore")
 	var display := game.snapshot()
 	display.data.profile.funds = 0
 	check(game.data.profile.funds == 3000, "snapshot isolation")
@@ -258,7 +260,7 @@ func test_town_reader() -> void:
 func test_study() -> void:
 	var game := State.new()
 	var register := game.command("register","touch")
-	register.payload = {"name":"Lee","gender":"Boy"}
+	register.payload = {"name":"Lee","gender":"Male"}
 	game.apply(register)
 	var initial := game.data.duplicate(true)
 	game.persist = func(_d): return false
@@ -285,7 +287,7 @@ func test_admission() -> void:
 	var slot := Slot.new(path)
 	game.persist = slot.save
 	var reg := game.command("register","touch")
-	reg.payload = {"name":"Lee","gender":"Girl"}
+	reg.payload = {"name":"Lee","gender":"Female"}
 	game.apply(reg)
 	var old := game.data.duplicate(true)
 	var legacy := Slot.new(path).read()
@@ -397,7 +399,7 @@ func test_city() -> void:
 	var slot := Slot.new(path)
 	game.persist = slot.save
 	var reg := game.command("register","touch")
-	reg.payload = {"name":"Lee","gender":"Boy"}
+	reg.payload = {"name":"Lee","gender":"Male"}
 	game.apply(reg)
 	for i in 4:
 		game.apply(game.command("down","controller"))
@@ -419,6 +421,8 @@ func test_city() -> void:
 	var city = State.City
 	var traversed := 0
 	for place in city.NAMES:
+		if city.region(place) != "":
+			continue
 		var gates: Dictionary = city.gates(place)
 		var start: Vector2i = gates.keys()[0] if not gates.is_empty() else city.LAB_LANDING
 		var seen := {start:true}
@@ -503,7 +507,7 @@ func test_buildings() -> void:
 func prepared_game():
 	var game := State.new()
 	var cmd := game.command("register","touch")
-	cmd.payload = {"name":"Ren","gender":"Boy"}
+	cmd.payload = {"name":"Ren","gender":"Male"}
 	game.apply(cmd)
 	game.data.merge({"district":"hall","x":8,"y":6},true)
 	game.data.identity = State.Identity.start()

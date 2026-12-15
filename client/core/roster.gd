@@ -23,15 +23,20 @@ static func fresh() -> Dictionary:
 	return {"claims":{},"team":["academy"],"pc":[]}
 
 static func valid(r: Variant) -> bool:
-	if not r is Dictionary or r.size() != 3 or not r.get("claims") is Dictionary:
+	if not r is Dictionary or r.size() != 3+int(r.has("caught")) or not r.get("caught",{}) is Dictionary or not r.get("claims") is Dictionary:
 		return false
 	if not r.get("team") is Array or not r.get("pc") is Array:
 		return false
 	if r.team.is_empty() or r.team.size() > TEAM_CAPACITY or r.pc.size() > PC_CAPACITY:
 		return false
-	if r.claims.size() > TRIOS.size() or r.team.size()+r.pc.size() != r.claims.size()+1:
+	if r.claims.size() > TRIOS.size() or r.team.size()+r.pc.size() != r.claims.size()+1+r.get("caught",{}).size():
 		return false
 	var required := {"academy":true}
+	for i in r.get("caught",{}).size():
+		var tag := "wild_"+str(i+1)
+		if not r.caught.get(tag) is String:
+			return false
+		required[tag] = true
 	for region in r.claims:
 		if not region is String or not TRIOS.has(region):
 			return false
@@ -47,7 +52,7 @@ static func valid(r: Variant) -> bool:
 static func species(r: Dictionary, region: String, academy: String) -> String:
 	if not valid(r):
 		return ""
-	return academy if region == "academy" else r.claims.get(region,"")
+	return academy if region == "academy" else r.claims.get(region,r.get("caught",{}).get(region,""))
 
 # Optional limits reserve room for other storage users. They cannot raise the caps.
 static func claim(r: Dictionary, region: String, choice: String, pc_limit := PC_CAPACITY) -> bool:

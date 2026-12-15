@@ -2,6 +2,7 @@ extends Node3D
 const State = preload("res://core/state.gd")
 var camera := Camera3D.new()
 var player := Node3D.new()
+var sora := Node3D.new()
 var lights: Array[MeshInstance3D] = []
 var jacket: MeshInstance3D
 var headwear := {}
@@ -60,9 +61,18 @@ func actor(root: Node3D, coat: String, cap: String) -> void:
 		headwear.survey_jacket.visible = false
 		headwear.raincoat.visible = false
 	else:
-		piece(Vector3(0,1.26,0),Vector3(0.83,0.28,0.78),cap,2).reparent(root,false)
-		piece(Vector3(0,1.18,0.24),Vector3(0.74,0.09,0.42),coat).reparent(root,false)
-		piece(Vector3(0,1.3,0.38),Vector3(0.16,0.14,0.04),"fff4c9").reparent(root,false)
+		# Sora's layered blue skirt, dark bob and ribbon.
+		piece(Vector3(0,0.35,0),Vector3(0.88,0.22,0.76),coat,2).reparent(root,false)
+		piece(Vector3(0,0.26,0),Vector3(0.9,0.06,0.78),"203c8c",2).reparent(root,false)
+		piece(Vector3(0,0.52,0),Vector3(0.66,0.09,0.50),cap,2).reparent(root,false)
+		piece(Vector3(0,1.19,0),Vector3(0.81,0.22,0.76),"40324c",2).reparent(root,false)
+		piece(Vector3(0,0.9,-0.24),Vector3(0.78,0.60,0.27),"40324c").reparent(root,false)
+		for side in [-1,1]:
+			piece(Vector3(side*0.32,0.92,0.20),Vector3(0.10,0.45,0.28),"40324c").reparent(root,false)
+			var bow := piece(Vector3(side*0.15,1.34,0.09),Vector3(0.23,0.20,0.16),cap)
+			bow.rotation.z = side*0.32
+			bow.reparent(root,false)
+		piece(Vector3(0,1.32,0.12),Vector3(0.12,0.13,0.16),"ffc451").reparent(root,false)
 
 func make_hat(root: Node3D, cloth: String, trim: String, band: String, wide := false, rain := false) -> Node3D:
 	var layer := Node3D.new()
@@ -149,8 +159,7 @@ func _ready() -> void:
 	# Campus outfitter awning and a hanging shop sign.
 	for i in 5:
 		piece(Vector3(7.60+i*0.2,1.43,2.7),Vector3(0.20,0.13,0.51),"f5e6ca" if i%2 else "be4154")
-	var sora := Node3D.new()
-	actor(sora,"3556a0","69d1ff")
+	actor(sora,"2765db","69d1ff")
 	sora.position = Vector3(State.SORA.x,0,State.SORA.y)
 	for i in 16:
 		var centre := Vector3(rng.randf_range(-9,25),-4,rng.randf_range(-8,14))
@@ -167,8 +176,14 @@ func show_state(d: Dictionary) -> void:
 	for i in lights.size():
 		lights[i].material_override = material("36e6bd" if d.found & (1<<i) else "ffae28")
 	var at := Vector2i(d.x,d.y)
+	var turn_to: String = d.get("turn_to","")
+	if turn_to in State.DIR:
+		var look: Vector2i = State.DIR[turn_to]
+		player.rotation.y = atan2(look.x,look.y)
 	if at == last:
 		return
+	var towards_player := at-State.SORA
+	sora.rotation.y = atan2(towards_player.x,towards_player.y)
 	var dest := Vector3(at.x,0,at.y)
 	if last.x < 0:
 		player.position = dest

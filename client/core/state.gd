@@ -1,10 +1,12 @@
 extends RefCounted
 ## One game-thread writer. All views receive copies and submit revisioned commands.
 const TABS := ["Party","Bag","Map","Weather","Dex","Academy","Contacts","Quests","Trainer","Settings"]
-const GENDERS := ["Boy", "Girl", "Non-binary", "Prefer not to say"]
+const GENDERS := ["Male","Female"]
+const LEGACY_GENDERS := ["Boy", "Girl", "Non-binary", "Prefer not to say"]
 const OUTFITS := {"academy_uniform":"School uniform", "survey_jacket":"Survey jacket", "raincoat":"Storm coat"}
 const HATS := {"academy_uniform":"Academy cap","survey_jacket":"Survey hat","raincoat":"Storm hood"}
 const Journey = preload("res://core/journey.gd")
+const Expedition = Journey.Expedition
 var prepare := Callable()
 const SHOP := Vector2i(8,3)
 const PRICE := 2400
@@ -97,7 +99,7 @@ static func valid(d: Dictionary) -> bool:
 		var profile = d.profile
 		if not profile is Dictionary or profile.size() != 5 or not valid_name(profile.get("name")):
 			return false
-		if profile.get("gender") not in GENDERS or typeof(profile.get("coat")) != TYPE_BOOL:
+		if profile.get("gender") not in GENDERS + LEGACY_GENDERS or typeof(profile.get("coat")) != TYPE_BOOL:
 			return false
 		if typeof(d.get("reward")) != TYPE_BOOL or profile.get("outfit") not in clothes(d):
 			return false
@@ -136,7 +138,7 @@ static func objective(d: Dictionary) -> String:
 	if d.found == 7:
 		return "Take the readings back to Sora."
 	if not d.met:
-		return "Talk to Sora in the blue coat."
+		return "Talk to Sora in the blue dress."
 	return "Check the three gold wind gauges."
 
 static func weather(steps: int) -> String:
@@ -170,13 +172,23 @@ func snapshot() -> Dictionary:
 		route = {"hall":"Check   ›   Orientation","battle":"Check   ›   Practical","medical":"Check   ›   Restore HP and PP"}[place]
 	if place == "park" and route == "" and Journey.licensed(data):
 		route = "Check   ›   Professor Aster"
-	if place in Journey.LABS:
+	if place in Journey.LABS and route == "":
 		route = "Check   ›   "+Journey.LABS[place]
 	var task := objective(data)
 	if place in Journey.LABS:
-		task = "Pokégear   ·   Flight to return"
+		task = "Walk north to the wild trail."
+	elif place in City.OUTDOORS:
+		task = "Head north to the gym."
+		if place in Expedition.GYMS:
+			task = "Check to challenge the gym."
+		if not gates.has(point):
+			route = "Check   ›   "+("Gym" if place in Expedition.GYMS else ("Search grass" if City.grass(place,point) else "Trail camp"))
 	elif place != "garden" and (not data.has("party") or data.has("journey")):
 		task = "Open Map for walking routes."
+	if Expedition.pending(data):
+		task = "Lesson due at Founders’ Hall."
+		if place == "hall" and not gates.has(point):
+			route = "Check   ›   Professor Aster"
 	return {"practice":menu_view(),"headwear":HATS[data.profile.outfit] if data.has("profile") else "",
 		"training":Journey.Training.summary(data.journey.training) if data.has("journey") else "",
 		"team":Journey.manifest(data) if data.has("journey") else "","session_id":session, "revision":revision, "context":context, "tab":tab,
@@ -247,6 +259,8 @@ func apply(c: Command) -> String:
 			line = "Atlas needs an open landing spot. Leave Founders’ Hall and call again."
 		else:
 			scene = Journey.start("flights",data)
+	elif context == "menu" and tab == 4 and a in ["confirm","records"] and data.get("journey",{}).has("expedition"):
+		scene = Expedition.menu(data,"dex")
 	elif context in ["field","menu"] and not pending_sale and tab == 0 and data.has("journey") and (a == "storage" or (a == "confirm" and context == "menu")):
 		scene = Journey.start("computer",data)
 	elif context in ["field","menu"] and not pending_sale and data.has("journey") and (a == "training" or (context == "menu" and tab == 7 and a == "confirm")):
@@ -324,6 +338,9 @@ func apply(c: Command) -> String:
 		next.x = gate.arrival.x
 		next.y = gate.arrival.y
 		next.steps += 1
+		if City.region(place) != "":
+			next.journey.facing = a if DIR.has(a) else City.OUT[gate.port]
+			Expedition.ensure(next)
 	elif context == "field" and DIR.has(a):
 		var p := here + Vector2i(DIR[a])
 		if not can_stand(place,p):
@@ -331,8 +348,18 @@ func apply(c: Command) -> String:
 		next.x = p.x
 		next.y = p.y
 		next.steps += 1
-		if place in Journey.LABS:
+		if City.region(place) != "":
 			next.journey.facing = a
+			if City.grass(place,p):
+				scene = Expedition.grass(next,false)
+	elif context == "field" and a == "confirm" and place in City.OUTDOORS:
+		if City.grass(place,here):
+			scene = Expedition.grass(next,true)
+		else:
+			scene = Expedition.menu(next,"gym" if place in Expedition.GYMS else "camp")
+			scene.cursor = Expedition.view(scene,next).options.find_custom(func(item): return item.enabled)
+	elif context == "field" and a == "confirm" and place == "hall" and Expedition.pending(data):
+		scene = Expedition.menu(data,"class")
 	elif context == "field" and a == "confirm" and data.has("profile") and at_counter(place,here):
 		if next.profile.coat:
 			line = "Campus shop   /   You own the Storm coat. Change outfits on your Trainer card."
@@ -345,7 +372,7 @@ func apply(c: Command) -> String:
 		scene = Journey.start("flights",data)
 	elif context == "field" and a == "confirm" and place in Journey.LABS:
 		if data.journey.roster.claims.has(place):
-			line = "%s   /   You chose %s. Open Party to visit the PC, or use Flight to return to Aetheris." % [Journey.LABS[place],data.journey.roster.claims[place].capitalize()]
+			line = "%s   /   You chose %s. Walk north for wild Pokémon and the gym. Use Flight to return." % [Journey.LABS[place],data.journey.roster.claims[place].capitalize()]
 		else:
 			scene = Journey.start("research",data)
 	elif context == "field" and a == "confirm" and place == "hall" and not data.has("party"):
@@ -365,6 +392,7 @@ func apply(c: Command) -> String:
 	elif context == "field" and a == "confirm" and place == "medical":
 		if data.has("party"):
 			Trial.heal(next.party)
+			Expedition.rest(next)
 			line = "Pokémon Centre   /   Your %s is rested. HP and move PP are full." % data.party.starter.capitalize()
 		else:
 			line = "Pokémon Centre   /   We’ll look after your partner for free after orientation."
@@ -391,7 +419,7 @@ func apply(c: Command) -> String:
 	if next != data:
 		if not valid(next):
 			return "invalid"
-		if departing and prepare.is_valid() and not prepare.call(data,c.id,next.district,a):
+		if departing and prepare.is_valid() and not prepare.call(data,c.id,a.get_slice("/",1),a):
 			return "storage"
 		if persist.is_valid() and not persist.call(next):
 			return "storage"

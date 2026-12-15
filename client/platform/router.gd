@@ -32,8 +32,8 @@ func route(e: InputEvent) -> String:
 		var axis := Vector2i(e.device,e.axis)
 		if absf(e.axis_value) < 0.34:
 			axes.erase(axis)
-		elif absf(e.axis_value) >= 0.6 and not axes.has(axis):
-			axes[axis] = true
+		elif absf(e.axis_value) >= 0.6 and axes.get(axis,0) != signf(e.axis_value):
+			axes[axis] = signf(e.axis_value)
 			if e.axis == JOY_AXIS_LEFT_X:
 				return "left" if e.axis_value < 0 else "right"
 			return "up" if e.axis_value < 0 else "down"

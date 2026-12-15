@@ -25,7 +25,7 @@ func navigate(action: String, source: String) -> void:
 		if step == 1:
 			cursor = posmod(cursor+direction.x+direction.y*8,32)
 		elif step == 2:
-			cursor = posmod(cursor+direction.x+direction.y,4)
+			cursor = posmod(cursor+direction.x+direction.y,State.GENDERS.size())
 		elif step == 3:
 			cursor = 1-cursor
 		queue_redraw()
@@ -86,7 +86,7 @@ func activate(action: String, source: String) -> void:
 				upper = false
 			else:
 				hint = "Up to 14 characters."
-	elif step == 2 and action.begins_with("gender"):
+	elif step == 2 and action in ["gender0","gender1"]:
 		gender = action.substr(6).to_int()
 		cursor = 0
 		step = 3
@@ -179,8 +179,8 @@ func _draw() -> void:
 				button(key,title,306+(i%8)*56,173+int(i/8.0)*55,51,i == cursor or (i == 31 and draft != ""))
 		2:
 			label(Vector2(306,120),"And your gender, %s?" % draft,21,MILK,445)
-			for i in 4:
-				button("gender"+str(i),State.GENDERS[i],306,152+i*62,448,i==cursor,54)
+			for i in State.GENDERS.size():
+				button("gender"+str(i),State.GENDERS[i],306,173+i*86,448,i==cursor,68)
 		3:
 			label(Vector2(306,121),draft,27,MINT,436)
 			label(Vector2(306,154),State.GENDERS[gender],18)

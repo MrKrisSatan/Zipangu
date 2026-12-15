@@ -8,8 +8,8 @@ class Probe extends "res://game/garden.gd":
 	func rect(p: Vector2, w: int, h: int, hex: String) -> void:
 		layers.append([Rect2(p,Vector2(w,h)),hex])
 
-	func blit(key: String, p: Vector2, src: Rect2, target: Vector2, _tint := Color.WHITE) -> void:
-		crops.append([key,Rect2(p,target),src])
+	func blit(key: String, p: Vector2, src: Rect2, target: Vector2, tint := Color.WHITE) -> void:
+		crops.append([key,Rect2(p,target),src,tint])
 
 	func stamp(key: String, _p: Vector2) -> void:
 		stamps.append(key)
@@ -38,9 +38,8 @@ func run() -> void:
 				field.turn = step
 				field.progress = 1.0 if step == 0 else 0.5
 				test_pose(field,heading)
-	field.actor(Vector2.ZERO,"mount",13,false)
-	check(field.stamps == ["mount.13"],"Sora keeps her own sprite")
 	test_follower(field)
+	test_turning(field)
 	field.free()
 	var island := preload("res://game/island.gd").new()
 	root.add_child(island)
@@ -48,6 +47,12 @@ func run() -> void:
 		island.show_state({"profile":{"outfit":coat},"found":0,"x":8,"y":6})
 		for key in island.headwear:
 			check(island.headwear[key].visible == (key == coat),"one matching 3D hat")
+	for direction in Probe.State.DIR:
+		var step: Vector2i = Probe.State.DIR[direction]
+		island.show_state({"found":0,"x":8,"y":6,"turn_to":direction})
+		var gaze := island.player.basis.z
+		check(Vector2(gaze.x,gaze.z).is_equal_approx(Vector2(step)),"3D player turns on the spot")
+		check(island.player.position == Vector3(8,0,6),"3D turn leaves position unchanged")
 	island.free()
 	print("Headwear checks: ",checks,", failures: ",failed)
 	quit(1 if failed else 0)
@@ -83,3 +88,43 @@ func test_follower(field: Probe) -> void:
 	field.stamps.clear()
 	field.partner_sprite(Vector2.ZERO)
 	check(field.stamps.is_empty(),"fainted academy partner stays hidden")
+
+	roster.team = ["wild_1"]
+	roster.pc = ["academy","johto"]
+	for species in ["rattata","pidgey","sentret","hoothoot","cleffa","bellsprout"]:
+		roster.caught = {"wild_1":species}
+		var key: String = "partner_"+species+".4"
+		field.art[key] = true
+		field.stamps.clear()
+		field.partner_sprite(Vector2.ZERO)
+		check(field.stamps == [key],"caught "+species+" can lead the party")
+	roster.caught = {"wild_1":Probe.State.Trial.RIVAL}
+	field.crops.clear()
+	field.partner_sprite(Vector2.ZERO)
+	check(field.crops.size() == 1 and field.crops[0][0] == "partner_cleffa.4" and field.crops[0][3] != Color.WHITE,"Eclipse Cleffa has a distinct tint")
+
+func test_turning(field: Probe) -> void:
+	field.model = {}
+	var at := Probe.State.SORA + Vector2i.DOWN
+	for gender in ["Male","Boy","Female","Girl"]:
+		field.show_state({"x":at.x,"y":at.y,"profile":{"gender":gender}})
+		check(field.bank == ("heroine" if gender in ["Female","Girl"] else "hero"),"correct trainer for "+gender)
+	for direction in Probe.State.DIR:
+		var step: Vector2i = Probe.State.DIR[direction]
+		var heading: int = {"up":1,"down":5,"left":9,"right":13}[direction]
+		field.progress = 1
+		var previous_follower := field.follower
+		var previous_stride := field.turn
+		field.show_state({"x":at.x,"y":at.y,"turn_to":direction})
+		check(field.face == heading and field.world == Vector2(at),"turn without taking a step")
+		check(field.follower == previous_follower and field.turn == previous_stride and field.progress == 1,"turn leaves stride and follower unchanged")
+		field.show_state({"x":at.x,"y":at.y,"turn_to":""})
+		check(field.face == heading,"heading persists when the view refreshes")
+		at -= step
+		field.show_state({"x":at.x,"y":at.y})
+		check(field.face == field.facing(-Vector2(step)) and field.progress == 0,"walking overrides a turn")
+		field.world = Vector2(Probe.State.SORA+step)
+		field.stamps.clear()
+		field.draw_sora(Vector2.ZERO)
+		check(field.stamps == ["sora."+str(heading)],"Sora faces the approaching player")
+		field.world = Vector2(at)

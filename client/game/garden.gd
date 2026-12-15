@@ -126,12 +126,15 @@ func show_state(d: Dictionary) -> void:
 		tail_face = facing(follower-trailing)
 		turn += 1
 		progress = 0.0
+	var turn_to: String = d.get("turn_to","")
+	if turn_to in State.DIR:
+		face = facing(Vector2(State.DIR[turn_to]))
 	model = d
 	if has_mesh:
 		terrain.visible = model.has("study")
 		follow_land()
 	profile = d.get("profile",{})
-	bank = "heroine" if profile.get("gender") == "Girl" else "hero"
+	bank = "heroine" if profile.get("gender") in ["Female","Girl"] else "hero"
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -259,6 +262,109 @@ func post(p: Vector2,index: int) -> void:
 		rect(a+Vector2(2,-5),1,4,"fff7aa")
 		rect(a+Vector2(1,-4),3,1,"fff7aa")
 
+## Sora's ribbon, hair and dress are drawn separately from the imported actors.
+## The side pose faces right and is mirrored for the opposite approach.
+const SORA_COLOURS := {
+	"#":"23203a","h":"40324c","H":"64516d","l":"8a7692",
+	"s":"ffcea0","r":"e88e79","w":"fff9e8","y":"ffc451",
+	"d":"203c8c","b":"2765db","B":"429aff","c":"8be5ff"}
+const SORA_FRONT := [
+	"    ##     ##    ",
+	"    #B#####B#    ",
+	"   ##cBByBBc##   ",
+	"  #h#Bbd#dbB#h#  ",
+	" #hHH##hhh##Hhh# ",
+	" #HHllHHHHHllHh# ",
+	"#hHllHHhHHhHHHhh#",
+	"#hHHHhhshhhshHhh#",
+	"#hhhhhssssssshhh#",
+	"#hhhs##sss##shhh#",
+	"#h#ss#wsss#wss#h#",
+	"###rs#hsss#hsr###",
+	"#h#srrsssssrrs#h#",
+	"#hh#rssrrrssr#hh#",
+	" #h##wrrrrrw##h# ",
+	" ###BcwwywwcB### ",
+	"  #cb#bByBb#bc#  ",
+	"  #ws#ddddd#sw#  ",
+	"  #rsbBcBcBbsr#  ",
+	"   #bBcBBbBBb#   ",
+	"  #dbbBbbBbbbd#  ",
+	"   #ddbbbbbdd#   ",
+	"    ##ww#ww##    ",
+	"    #hh###hh#    ",
+	"    #### ####    "]
+const SORA_SIDE := [
+	"         ##  ##  ",
+	"      ###cB##B#  ",
+	"    ##hh#BBByb#  ",
+	"   #hhHH#Bbd#b#  ",
+	"  #hHHHHH##hHhh# ",
+	" #hhHllHHHllHHh# ",
+	" #hHHHHHhhHHHHhh#",
+	"#hhhHHHhhhhhhhhh#",
+	"#hhhhhhhhshhssh# ",
+	"#hhhhh#hhss##ss# ",
+	"#hhhh#sssss#wss# ",
+	"#hhhhh#rsss#hss# ",
+	"#hhhhhh#ssrrsss# ",
+	"#hhhhh#rssssrr#  ",
+	" #hh#h##wrrrr#   ",
+	"  ##h#BcBwww#    ",
+	"   ##bBcb#by#    ",
+	"    #dbww#dd#    ",
+	"   #db#ss#bBb#   ",
+	"   #bB#rr#bBb#   ",
+	"  #dbbB##bBbbd#  ",
+	"   #ddbbbbbdd#   ",
+	"    ###www###    ",
+	"      #hhhh#     ",
+	"      ######     "]
+const SORA_BACK := [
+	"    ##     ##    ",
+	"    #B#####B#    ",
+	"   ##BBbybBB##   ",
+	"  #hh##hhh##hh#  ",
+	" #hhHHHHHHHHHhh# ",
+	" #HHHllHHHllHHh# ",
+	"#hHHllHHHHHllHHh#",
+	"#hhHHHHHHHHHHHhh#",
+	"#hHhhhhhhhhhhhHh#",
+	"#hHhhhhhhhhhhhHh#",
+	"#hhhhhHhhhHhhhhh#",
+	"#hhhhhHhhhHhhhhh#",
+	"#hhhhhHhhhHhhhhh#",
+	"#hhh#hhhhhhh#hhh#",
+	" #hh##hhhhh##hh# ",
+	" ###Bc#####cB### ",
+	"  #cb#bbbbb#bc#  ",
+	"  #ws#ddcdd#sw#  ",
+	"  #rsbBcccBbsr#  ",
+	"   #bBcBBbBBb#   ",
+	"  #dbbBbbBbbbd#  ",
+	"   #ddbbbbbdd#   ",
+	"    ##ww#ww##    ",
+	"    #hh###hh#    ",
+	"    #### ####    "]
+
+func draw_sora(p: Vector2) -> void:
+	var delta := world-Vector2(State.SORA)
+	var heading := facing(delta if absf(delta.x) > absf(delta.y) else Vector2(0,delta.y))
+	var key := "sora."+str(heading)
+	if not art.has(key):
+		var rows := SORA_FRONT if heading == 5 else (SORA_BACK if heading == 1 else SORA_SIDE)
+		var image := Image.create_empty(17,rows.size(),false,Image.FORMAT_RGBA8)
+		for y in rows.size():
+			for x in rows[y].length():
+				var ch: String = rows[y][x]
+				if ch != " ":
+					image.set_pixel(x,y,Color(SORA_COLOURS[ch]))
+		if heading == 9:
+			image.flip_x()
+		art[key] = ImageTexture.create_from_image(image)
+	draw_ellipse_shadow(p+Vector2(8,12),8)
+	stamp(key,p-Vector2(0,11))
+
 func partner_sprite(p: Vector2) -> void:
 	if not model.has("party"):
 		actor(p,"pikachu",tail_face,true)
@@ -272,10 +378,16 @@ func partner_sprite(p: Vector2) -> void:
 	if leader == "academy" and model.party.hp == 0:
 		return
 	var frame := ((tail_face-1)>>1)+int(progress > 0.06 and progress < 0.85)
+	var eclipse := id == State.Trial.RIVAL
+	if eclipse:
+		id = "cleffa"
 	var key: String = "partner_"+id+"."+str(frame)
 	if art.has(key):
 		draw_ellipse_shadow(p+Vector2(8,11),8)
-		stamp(key,p+Vector2(-8,-16))
+		if eclipse:
+			blit(key,p+Vector2(-8,-16),Rect2(0,0,32,32),Vector2(32,32),Color(0.80,0.65,1.0))
+		else:
+			stamp(key,p+Vector2(-8,-16))
 
 ## Pixel layers relative to the crown. The brim follows the trainer's facing.
 func draw_headwear(p: Vector2, heading: int, coat: String) -> void:
@@ -357,9 +469,6 @@ func actor(p: Vector2, key: String, heading: int, walking: bool) -> void:
 	var source := key+"."+str(frame)
 	if key != bank:
 		stamp(source,a)
-	if key == "mount":
-		rect(a+Vector2(13,21),6,4,"305b9f")
-		rect(a+Vector2(16,21),2,4,"659adc")
 	if key == bank:
 		# Replace only the original cap, preserving the lower face and hair.
 		# Both trainer banks bob up by one pixel on alternate walking frames.
@@ -463,7 +572,7 @@ func _draw() -> void:
 			elif spot in State.STATIONS:
 				pass
 			elif spot == State.SORA:
-				actor(p,"mount",13,false)
+				draw_sora(p)
 			elif spot == Vector2i(8,2):
 				shop(p)
 		for i in (0 if model.has("study") else State.STATIONS.size()):

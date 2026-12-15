@@ -26,6 +26,8 @@ var attached := false
 var info := ""
 var testing := false
 var arrival := preload("res://ui/arrival.gd").new()
+var look := "down"
+var pivot := ""
 var held_direction := ""
 var held_source := ""
 var countdown := 0.0
@@ -37,6 +39,8 @@ func _ready() -> void:
 		var prior := slot.read()
 		if not prior.is_empty():
 			state.data = prior
+			if State.City.region(prior.get("district","garden")) != "":
+				look = prior.journey.facing
 		info = slot.warning
 		state.persist = slot.save
 		state.prepare = slot.prepare
@@ -75,6 +79,7 @@ func _ready() -> void:
 		promenade.art = island.art
 	viewport.add_child(promenade)
 	field.chosen.connect(dispatch)
+	field.direction.connect(direction)
 	gear.chosen.connect(dispatch)
 	get_window().size_changed.connect(layout)
 	get_window().focus_exited.connect(clear_inputs)
@@ -121,6 +126,24 @@ func register(name_text: String, gender: String, source: String) -> void:
 	if bridge:
 		bridge.probe()
 	refresh()
+
+func direction(action: String, source: String, pressed: bool) -> void:
+	if not pressed:
+		if held_direction == action and held_source == source:
+			held_direction = ""
+		return
+	if arrival.visible or state.context not in ["field","study"]:
+		return
+	held_direction = action
+	held_source = source
+	if action != look:
+		look = action
+		pivot = action
+		countdown = 0.115
+		refresh()
+	else:
+		countdown = 0.24
+		dispatch(action,source,state.revision)
 
 func _process(delta: float) -> void:
 	if held_direction == "":
@@ -203,6 +226,7 @@ func refresh() -> void:
 		panel.mode = MODES[mode]
 		panel.render(snapshot)
 	var pose: Dictionary = snapshot.data.duplicate(true)
+	pose.turn_to = pivot
 	if state.context == "study":
 		pose.x = state.study.x
 		pose.y = state.study.y
@@ -268,7 +292,15 @@ func dispatch(action: String, source: String, revision: int) -> void:
 			if state.context == "pause":
 				get_tree().quit()
 		_:
+			var old_place: String = state.data.get("district","garden")
+			var moving: bool = action in State.DIR and state.context in ["study","field"]
 			var result := state.apply(state.command(action,source))
+			if moving:
+				look = action
+				pivot = action if result != "ok" else ""
+			if old_place != state.data.get("district","garden"):
+				look = state.data.get("journey",{}).get("facing","down") if not moving else action
+				pivot = look
 			if result == "storage":
 				info = "Cannot save. Step cancelled. Check storage."
 	refresh()
@@ -362,10 +394,9 @@ func _input(e: InputEvent) -> void:
 	if action != "":
 		field.show_controls = false
 		var source := "keyboard" if e is InputEventKey else "controller"
-		if action in State.DIR and state.context in ["field","study"]:
-			held_direction = action
-			held_source = source
-			countdown = 0.32
+		if not arrival.visible and action in State.DIR and state.context in ["field","study"]:
+			direction(action,source,true)
+			return
 		else:
 			held_direction = ""
 		dispatch(action,source,state.revision)
@@ -398,7 +429,7 @@ func smoke() -> void:
 	arrival.navigate("down","controller")
 	arrival.navigate("confirm","controller")
 	arrival.navigate("confirm","controller")
-	passed = verify_smoke(302, not arrival.visible and state.data.profile.name == "Alex" and state.data.profile.gender == "Girl") and passed
+	passed = verify_smoke(302, not arrival.visible and state.data.profile.name == "Alex" and state.data.profile.gender == "Female") and passed
 	await RenderingServer.frame_post_draw
 	passed = verify_smoke(320, gear.visible and state.context == "admission" and gear.targets.has("confirm")) and passed
 	if not local_art:
@@ -654,6 +685,74 @@ func smoke() -> void:
 	for action in ["back","picnic","share","back","back"]:
 		dispatch(action,"controller",state.revision)
 	passed = verify_smoke(359,state.context == "field" and state.data.journey.training.friendship_bp > 200000) and passed
+	var before: int = state.data.steps
+	var turn_pad := InputEventJoypadButton.new()
+	turn_pad.button_index = JOY_BUTTON_DPAD_LEFT
+	for press in [true,false]:
+		turn_pad.pressed = press
+		get_window().push_input(turn_pad,true)
+	passed = verify_smoke(360,state.data.steps == before and promenade.face == 9 and held_direction == "") and passed
+	field.show_controls = true
+	field.last_pointer = Time.get_ticks_msec()
+	refresh()
+	await RenderingServer.frame_post_draw
+	if field.targets.has("up"):
+		for phase in ["down","up"]:
+			field.pointer(14,field.offset+field.targets.up.get_center()*field.scale_ui,phase,"touch")
+	passed = verify_smoke(365,state.data.steps == before and promenade.face == 1 and held_direction == "") and passed
+	field.show_controls = false
+	for action in ["down","left","left","left","left"]:
+		dispatch(action,"controller",state.revision)
+	for i in 11:
+		dispatch("up","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(361,state.data.district == "kanto_route" and state.data.y == 6) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-trail.png")
+	dispatch("left","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(362,state.context == "expedition" and gear.targets.has("turn/1/ball")) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-wild.png")
+	for i in 3:
+		dispatch("turn/%d/weaken" % (i+1),"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	if gear.targets.has("turn/4/ball"):
+		for phase in ["down","up"]:
+			gear.pointer(11,gear.offset+gear.targets["turn/4/ball"].get_center()*gear.scale_ui,phase,"touch")
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(363,state.practice.get("duel",{}).get("result") == "caught" and state.data.journey.market.balls == 0) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		await get_tree().create_timer(1.35).timeout
+		await RenderingServer.frame_post_draw
+		get_window().get_texture().get_image().save_png("user://local-catch.png")
+	for action in ["back","right","up","up","up","up","up","up","up","up","confirm","rest","challenge"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(364,state.data.district=="pewter" and gear.targets.has("turn/1/swap")) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-gym.png")
+	for i in 20:
+		if state.practice.get("duel",{}).get("result") != "":
+			break
+		dispatch("confirm","controller",state.revision)
+	passed = verify_smoke(366,state.practice.get("award",false)) and passed
+	dispatch("back","controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(367,state.practice.get("page")=="call") and passed
+	for action in ["back","flight","route/park","land/park","left","left","up","up","up","up","right","right"]:
+		dispatch(action,"controller",state.revision)
+	for i in 7:
+		dispatch("up","controller",state.revision)
+	for action in ["right","right","right","right","up","up","confirm","up","confirm"]:
+		dispatch(action,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(368,state.practice.get("page")=="class" and gear.targets.has("answer/0")) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-lesson.png")
+	for action in ["answer/0","back","down","down","flight","route/kanto","resume/kanto"]:
+		dispatch(action,"controller",state.revision)
+	passed = verify_smoke(369,state.data.district=="pewter" and not State.Expedition.pending(state.data)) and passed
 	print("WINDOW SMOKE ", passed, " desktop=",desktop != null)
 	get_tree().quit(0 if passed else 1)
 
