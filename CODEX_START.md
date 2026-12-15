@@ -377,3 +377,6 @@ Build the game, test it, document it, commit it and continue progressing.
 
 ## V8 continuation (supersedes initial kickoff where already implemented)
 Use the current main checkout, not the archived v7 ZIP. Read AGENTS.md, STATUS.md, NEXT_SESSION.md, docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md, data/v8_expansion.json and the existing backlog with v8 acceptance fields. Preserve all current Field Lab implementation, imports, toolchain pins, evidence and saves. Do not restart M0/M0A or downgrade tools merely because this directive described initial setup. Resume the first unfinished independent task; physical Thor acceptance remains mandatory but blocked device tests do not stop unrelated work. Run the existing tests plus tests/test_v8_design.py, preserve prior design and implement v8 incrementally. Build, test, document, audit staged and outgoing files, commit and push normal reviewed project source to main. No private resources or builds. V8 design is planned, not implemented.
+
+## Latest v8 transport direction
+Apply doc 23 and `data/charizard_transport.json` to onboarding, travel and Pokégear. Professor Charizard, free academy return, per-region safe resume and traditional lab starts supersede airport-first onboarding. Keep the ten public airport routes, regional starter claims, gym order and all earlier evidence. Follow updated backlog, not a new kickoff.
