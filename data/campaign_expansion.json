@@ -1,0 +1,1316 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/25_CAMPAIGN_AND_FACTIONS.md",
+  "campaign": [
+    {
+      "region": "kanto",
+      "story_id": "rr_kanto",
+      "title": "The Price of Peace",
+      "brother": "christopher",
+      "seal": "kanto_seal",
+      "evidence": "payments to all four fronts",
+      "acts": [
+        {
+          "id": "rr_kanto_act_1",
+          "title": "A Generous Benefactor",
+          "objective": "Pallet Town and Viridian Forest: Oak introduces the Foundation; inspect aid shipments containing unexplained equipment."
+        },
+        {
+          "id": "rr_kanto_act_2",
+          "title": "The Cost of Progress",
+          "objective": "Cerulean and Vermilion: interview merchants, trace missing cargo and investigate exclusive contracts."
+        },
+        {
+          "id": "rr_kanto_act_3",
+          "title": "The Golden City",
+          "objective": "Celadon: meet Foundation representatives; Dyanari recognises her League sponsorship paperwork."
+        },
+        {
+          "id": "rr_kanto_act_4",
+          "title": "Behind Closed Doors",
+          "objective": "Saffron: help an independent reporter reconcile cargo and financial records."
+        },
+        {
+          "id": "rr_kanto_act_5",
+          "title": "The Records Vault",
+          "objective": "Infiltrate the records vault, defeat the Rainbow finance director, open the records and preserve legitimate shops."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "kanto_faction_1",
+          "faction": "police",
+          "title": "Operation Paper Trail",
+          "stages": [
+            "Interview merchants",
+            "trace disputed invoices",
+            "recover stolen Pokémon",
+            "hand evidence to investigators."
+          ],
+          "optional": true
+        },
+        {
+          "id": "kanto_faction_2",
+          "faction": "rocket",
+          "title": "The Family Business",
+          "stages": [
+            "Recover disputed Foundation assets",
+            "recruit willing informants",
+            "compete against a rival operative",
+            "choose whether to expose a corrupt superior."
+          ],
+          "optional": true
+        },
+        {
+          "id": "kanto_faction_3",
+          "faction": "rangers",
+          "title": "The Disappearing Forest",
+          "stages": [
+            "Survey Viridian habitats",
+            "locate illegal development",
+            "relocate threatened Pokémon",
+            "restore protected land."
+          ],
+          "optional": true
+        },
+        {
+          "id": "kanto_faction_4",
+          "faction": "ultra_recon",
+          "title": "Signal from Nowhere",
+          "stages": [
+            "Collect Saffron readings",
+            "compare anomalous samples",
+            "investigate a controlled anomaly",
+            "secure the research."
+          ],
+          "optional": true
+        },
+        {
+          "id": "kanto_faction_5",
+          "faction": "merchants",
+          "title": "A Free Market",
+          "stages": [
+            "Audit contracts",
+            "organise alternative supplies",
+            "negotiate independent trade",
+            "reopen affected stalls."
+          ],
+          "optional": true
+        },
+        {
+          "id": "kanto_faction_6",
+          "faction": "free_trainers",
+          "title": "The Fourth Estate",
+          "stages": [
+            "Locate witnesses",
+            "protect a reporter",
+            "verify documents",
+            "publish a truthful account."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Mewtwo",
+        "Articuno",
+        "Zapdos",
+        "Moltres",
+        "Mew (independent protected sanctuary; postgame investigation)"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "johto",
+      "story_id": "rr_johto",
+      "title": "Echoes of the R",
+      "brother": "brandon",
+      "seal": "johto_seal",
+      "evidence": "resonance readings and the old Rocket mark",
+      "acts": [
+        {
+          "id": "rr_johto_act_1",
+          "title": "Strange Transmissions",
+          "objective": "Elm reports unusual behaviour; investigate Ruins of Alph signals."
+        },
+        {
+          "id": "rr_johto_act_2",
+          "title": "Memories of Rocket",
+          "objective": "Goldenrod veterans restore communication infrastructure; distinguish reformists from loyalists."
+        },
+        {
+          "id": "rr_johto_act_3",
+          "title": "The Sacred Resonance",
+          "objective": "Ecruteak custodians report disturbances; investigate Bell Tower resonance measurements."
+        },
+        {
+          "id": "rr_johto_act_4",
+          "title": "Ghosts Beneath Goldenrod",
+          "objective": "Dyanari recognises Ariana's old equipment; follow signals to the underground relay."
+        },
+        {
+          "id": "rr_johto_act_5",
+          "title": "Echoes Silenced",
+          "objective": "Defeat the restoration commander, free captives and restore communications."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "johto_faction_1",
+          "faction": "police",
+          "title": "Operation Radio Silence",
+          "stages": [
+            "Decode fictional broadcasts",
+            "interview radio staff",
+            "identify remaining officers",
+            "recover evidence."
+          ],
+          "optional": true
+        },
+        {
+          "id": "johto_faction_2",
+          "faction": "rocket",
+          "title": "The Old Guard",
+          "stages": [
+            "Meet Rocket veterans",
+            "resolve competing loyalties",
+            "challenge a rival recruit",
+            "choose a leadership patron."
+          ],
+          "optional": true
+        },
+        {
+          "id": "johto_faction_3",
+          "faction": "rangers",
+          "title": "The Red Lake",
+          "stages": [
+            "Survey aggression",
+            "rescue affected Pokémon",
+            "trace anomaly",
+            "restore the habitat."
+          ],
+          "optional": true
+        },
+        {
+          "id": "johto_faction_4",
+          "faction": "ultra_recon",
+          "title": "Alphabet of the Void",
+          "stages": [
+            "Catalogue Unown patterns",
+            "compare readings",
+            "test a fictional dimensional hypothesis",
+            "secure the site."
+          ],
+          "optional": true
+        },
+        {
+          "id": "johto_faction_5",
+          "faction": "archaeologists",
+          "title": "The Forgotten Scriptures",
+          "stages": [
+            "Recover shrine fragments",
+            "translate records",
+            "consult custodians",
+            "unlock a historical expedition."
+          ],
+          "optional": true
+        },
+        {
+          "id": "johto_faction_6",
+          "faction": "league",
+          "title": "The Dragon's Legacy",
+          "stages": [
+            "Train at Blackthorn",
+            "complete clan trials",
+            "battle a mentor",
+            "earn a title."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Ho-Oh",
+        "Lugia",
+        "Raikou",
+        "Entei",
+        "Suicune",
+        "Celebi"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "hoenn",
+      "story_id": "rr_hoenn",
+      "title": "A Sea of Red and Blue",
+      "brother": "brandon",
+      "seal": "hoenn_seal",
+      "evidence": "climate relay plans",
+      "acts": [
+        {
+          "id": "rr_hoenn_act_1",
+          "title": "An Unnatural Season",
+          "objective": "Birch investigates migration and moving weather fronts."
+        },
+        {
+          "id": "rr_hoenn_act_2",
+          "title": "Old Enemies",
+          "objective": "Magma and Aqua remnants accuse one another; examine their shared funding."
+        },
+        {
+          "id": "rr_hoenn_act_3",
+          "title": "The Broken Forecast",
+          "objective": "Weather Institute identifies artificial fronts; escort researchers."
+        },
+        {
+          "id": "rr_hoenn_act_4",
+          "title": "The Ocean Laboratory",
+          "objective": "Reach offshore platform; investigate competing captains and their shared experiment; Dyanari may join in doubles."
+        },
+        {
+          "id": "rr_hoenn_act_5",
+          "title": "The End of the Storm",
+          "objective": "Defeat captains, disable artificial pulses only, retain natural weather."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "hoenn_faction_1",
+          "faction": "magma",
+          "title": "A World of Stone",
+          "stages": [
+            "Survey geothermal sites",
+            "assist legitimate research",
+            "challenge extremists",
+            "choose reform or hardline patron."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hoenn_faction_2",
+          "faction": "aqua",
+          "title": "The Living Ocean",
+          "stages": [
+            "Survey marine habitats",
+            "confront rogue industry",
+            "rescue Pokémon",
+            "choose reform or hardline patron."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hoenn_faction_3",
+          "faction": "police",
+          "title": "Operation Riptide",
+          "stages": [
+            "Investigate sponsors",
+            "interview former team members",
+            "recover financial evidence",
+            "close corrupt contracts."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hoenn_faction_4",
+          "faction": "rocket",
+          "title": "Divide and Conquer",
+          "stages": [
+            "Meet rival captains",
+            "resolve fictional disputes in Rocket's favour",
+            "secure a Prism alliance",
+            "choose whether to disclose its deception."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hoenn_faction_5",
+          "faction": "rangers",
+          "title": "The Great Migration",
+          "stages": [
+            "Track displaced Pokémon",
+            "organise shelters",
+            "restore habitat",
+            "guide safe migration."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hoenn_faction_6",
+          "faction": "ultra_recon",
+          "title": "The Emerald Signal",
+          "stages": [
+            "Study atmospheric readings",
+            "investigate meteorites",
+            "join a high-altitude expedition",
+            "secure findings."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Groudon",
+        "Kyogre",
+        "Rayquaza",
+        "Regirock",
+        "Regice",
+        "Registeel",
+        "Latias",
+        "Latios",
+        "Jirachi",
+        "Deoxys"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "sinnoh",
+      "story_id": "rr_sinnoh",
+      "title": "The Shape of Creation",
+      "brother": "brandon",
+      "seal": "sinnoh_seal",
+      "evidence": "Mega Catalyst experiment log",
+      "acts": [
+        {
+          "id": "rr_sinnoh_act_1",
+          "title": "A Question of Evolution",
+          "objective": "Rowan studies unexplained transformations and Eclipse sightings."
+        },
+        {
+          "id": "rr_sinnoh_act_2",
+          "title": "The Children of Galactic",
+          "objective": "Meet reformist and hardline former Galactic researchers."
+        },
+        {
+          "id": "rr_sinnoh_act_3",
+          "title": "The Observatory",
+          "objective": "Investigate Mt Coronet and legendary resonance."
+        },
+        {
+          "id": "rr_sinnoh_act_4",
+          "title": "The Black Rose Files",
+          "objective": "Explore mountain annex with Dyanari's context-sensitive response; no early global reveal."
+        },
+        {
+          "id": "rr_sinnoh_act_5",
+          "title": "Creation Without Consent",
+          "objective": "Defeat Galactic division scientist, release experimental Pokémon and preserve ruins."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "sinnoh_faction_1",
+          "faction": "ultra_recon",
+          "title": "Beyond the Mirror",
+          "stages": [
+            "Compare Distortion World and Ultra Wormhole readings without assuming equivalence",
+            "enter a controlled expedition",
+            "recover team",
+            "document findings."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sinnoh_faction_2",
+          "faction": "police",
+          "title": "Operation Event Horizon",
+          "stages": [
+            "Interview scientists",
+            "examine illegal experiments",
+            "protect a witness",
+            "deliver records."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sinnoh_faction_3",
+          "faction": "rocket",
+          "title": "Project Ascension",
+          "stages": [
+            "Recover fictional transformation data",
+            "compete with Prism researchers",
+            "earn promotion or report misconduct to a patron."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sinnoh_faction_4",
+          "faction": "galactic_reformists",
+          "title": "A Better Universe",
+          "stages": [
+            "Locate former scientists",
+            "audit research ethics",
+            "rescue subjects",
+            "establish independent laboratory."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sinnoh_faction_5",
+          "faction": "rangers",
+          "title": "The Mountain Guardians",
+          "stages": [
+            "Survey rare mountain species",
+            "rescue stranded Pokémon",
+            "stop habitat damage",
+            "restore access."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sinnoh_faction_6",
+          "faction": "archaeologists",
+          "title": "Before the First Dawn",
+          "stages": [
+            "Study creation myths",
+            "recover fragments",
+            "compare shrine accounts",
+            "unlock an ancient expedition."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Dialga",
+        "Palkia",
+        "Giratina",
+        "Arceus",
+        "Darkrai",
+        "Cresselia",
+        "Shaymin",
+        "Heatran",
+        "Uxie",
+        "Mesprit",
+        "Azelf"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "sevii",
+      "story_id": "rr_sevii",
+      "title": "The Ships That Never Return",
+      "brother": "christopher",
+      "seal": "sevii_seal",
+      "evidence": "shipping ledger and cross-region contacts",
+      "acts": [
+        {
+          "id": "rr_sevii_act_1",
+          "title": "The Missing Ferry",
+          "objective": "One Island passenger ferry disappears; recover suspicious cargo."
+        },
+        {
+          "id": "rr_sevii_act_2",
+          "title": "Island Rumours",
+          "objective": "Interview fishermen and inspect abandoned warehouses."
+        },
+        {
+          "id": "rr_sevii_act_3",
+          "title": "The Black Market",
+          "objective": "Discover clandestine shipments of experimental Pokémon and equipment."
+        },
+        {
+          "id": "rr_sevii_act_4",
+          "title": "Into the Depot",
+          "objective": "Dyanari assists the missing passengers; enter hidden maritime depot."
+        },
+        {
+          "id": "rr_sevii_act_5",
+          "title": "Safe Harbour",
+          "objective": "Defeat smuggling captain, rescue crew and restore ferries."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "sevii_faction_1",
+          "faction": "rocket",
+          "title": "The Smuggler's Crown",
+          "stages": [
+            "Join fictional cargo jobs",
+            "compete in trainer battles",
+            "earn captain's confidence",
+            "choose internal patron."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sevii_faction_2",
+          "faction": "police",
+          "title": "Operation Black Tide",
+          "stages": [
+            "Trace missing vessels",
+            "rescue witnesses",
+            "investigate warehouse records",
+            "dismantle criminal network."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sevii_faction_3",
+          "faction": "rangers",
+          "title": "Guardians of the Reef",
+          "stages": [
+            "Survey Corsola",
+            "rescue marine Pokémon",
+            "restore reef",
+            "monitor recovery."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sevii_faction_4",
+          "faction": "ultra_recon",
+          "title": "The Island That Wasn't There",
+          "stages": [
+            "Observe temporary landmass",
+            "map safe terrain",
+            "investigate anomaly",
+            "evacuate and document."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sevii_faction_5",
+          "faction": "aqua",
+          "title": "The Last Fleet",
+          "stages": [
+            "Locate lost research vessels",
+            "assist crew",
+            "recover samples",
+            "rebuild marine research."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sevii_faction_6",
+          "faction": "explorers",
+          "title": "The Captain's Treasure",
+          "stages": [
+            "Investigate legends",
+            "explore wrecks",
+            "solve map puzzles",
+            "recover historical treasure."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Marine legendary sightings",
+        "Deoxys meteorite expedition",
+        "Mythical expedition routes"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "almia",
+      "story_id": "rr_almia",
+      "title": "A Uniform of Good Intentions",
+      "brother": "matthew",
+      "seal": "almia_seal",
+      "evidence": "conditioning records",
+      "acts": [
+        {
+          "id": "rr_almia_act_1",
+          "title": "The New Ranger",
+          "objective": "Chicole Village introduces Ranger traditions and Verdant rehabilitation centres."
+        },
+        {
+          "id": "rr_almia_act_2",
+          "title": "A Better Life",
+          "objective": "Protected Pokémon disappear under welfare relocation claims."
+        },
+        {
+          "id": "rr_almia_act_3",
+          "title": "Divided Rangers",
+          "objective": "Investigate disagreements over permanent custody."
+        },
+        {
+          "id": "rr_almia_act_4",
+          "title": "The Rehabilitation Compound",
+          "objective": "Dyanari questions manufactured trust; investigate fictional conditioning records."
+        },
+        {
+          "id": "rr_almia_act_5",
+          "title": "The Right to Choose",
+          "objective": "Defeat Verdant director, release Pokémon and establish independent care."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "almia_faction_1",
+          "faction": "rangers",
+          "title": "From Cadet to Top Ranger",
+          "stages": [
+            "Complete training",
+            "rescue missions",
+            "disaster response",
+            "lead an NPC Ranger team."
+          ],
+          "optional": true
+        },
+        {
+          "id": "almia_faction_2",
+          "faction": "verdant",
+          "title": "A Perfect Partnership",
+          "stages": [
+            "Work on welfare assignments",
+            "identify coercive practices",
+            "decide whether to reform or remain loyal."
+          ],
+          "optional": true
+        },
+        {
+          "id": "almia_faction_3",
+          "faction": "rocket",
+          "title": "Project Obedience",
+          "stages": [
+            "Recover fictional conditioning research",
+            "battle rival operatives",
+            "report to a patron",
+            "face an internal ethical choice."
+          ],
+          "optional": true
+        },
+        {
+          "id": "almia_faction_4",
+          "faction": "police",
+          "title": "Operation Sanctuary",
+          "stages": [
+            "Investigate confiscation",
+            "interview Rangers",
+            "recover records",
+            "expose corrupt officials."
+          ],
+          "optional": true
+        },
+        {
+          "id": "almia_faction_5",
+          "faction": "aether_foundation",
+          "title": "Second Chances",
+          "stages": [
+            "Assess rehabilitation sites",
+            "care for rescued Pokémon",
+            "establish ethical programme",
+            "monitor releases."
+          ],
+          "optional": true
+        },
+        {
+          "id": "almia_faction_6",
+          "faction": "plasma_reformists",
+          "title": "Freedom of Choice",
+          "stages": [
+            "Hear trainer and Pokémon welfare concerns",
+            "mediate disputes",
+            "support voluntary release or continued care",
+            "establish safeguards."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Darkrai-related mysteries",
+        "Guardian Pokémon",
+        "Ancient artefacts"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "oshu",
+      "story_id": "rr_oshu",
+      "title": "The Winter Bread",
+      "brother": "matthew",
+      "seal": "oshu_seal",
+      "evidence": "rationing contracts",
+      "acts": [
+        {
+          "id": "rr_oshu_act_1",
+          "title": "The Long Winter",
+          "objective": "Frostgate communities rely on Verdant emergency supplies."
+        },
+        {
+          "id": "rr_oshu_act_2",
+          "title": "The Price of Bread",
+          "objective": "Investigate restrictive contracts and surrendered Pokémon."
+        },
+        {
+          "id": "rr_oshu_act_3",
+          "title": "The Mountain Passage",
+          "objective": "Help isolated settlements and locate missing independent caravans."
+        },
+        {
+          "id": "rr_oshu_act_4",
+          "title": "The Snowbound Warehouse",
+          "objective": "Dyanari assists relief convoy; recover rationing contracts."
+        },
+        {
+          "id": "rr_oshu_act_5",
+          "title": "Spring Without Chains",
+          "objective": "Defeat regional overseer, reopen distribution and preserve aid."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "oshu_faction_1",
+          "faction": "rangers",
+          "title": "The White Wilderness",
+          "stages": [
+            "Find missing hikers",
+            "rescue avalanche victims",
+            "survey mountain Pokémon",
+            "restore safe routes."
+          ],
+          "optional": true
+        },
+        {
+          "id": "oshu_faction_2",
+          "faction": "rocket",
+          "title": "The Winter Monopoly",
+          "stages": [
+            "Negotiate fictional supply contracts",
+            "compete with rival representatives",
+            "secure Verdant influence",
+            "choose internal reform or loyalty."
+          ],
+          "optional": true
+        },
+        {
+          "id": "oshu_faction_3",
+          "faction": "police",
+          "title": "Operation Snowblind",
+          "stages": [
+            "Investigate missing convoys",
+            "gather contracts",
+            "protect witnesses",
+            "expose fraud."
+          ],
+          "optional": true
+        },
+        {
+          "id": "oshu_faction_4",
+          "faction": "free_trainers",
+          "title": "The People's Caravan",
+          "stages": [
+            "Gather supplies",
+            "scout safe routes",
+            "escort traders",
+            "establish independent distribution."
+          ],
+          "optional": true
+        },
+        {
+          "id": "oshu_faction_5",
+          "faction": "ultra_recon",
+          "title": "Aurora Beyond the Sky",
+          "stages": [
+            "Measure aurora phenomena",
+            "survey remote anomaly",
+            "complete controlled expedition",
+            "share findings."
+          ],
+          "optional": true
+        },
+        {
+          "id": "oshu_faction_6",
+          "faction": "medical_corps",
+          "title": "The Mountain Doctor",
+          "stages": [
+            "Deliver medicine",
+            "establish treatment stations",
+            "rescue injured Pokémon",
+            "train volunteers."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Snow and mountain guardians",
+        "Aurora-linked legendary investigation"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "hokuriku",
+      "story_id": "rr_hokuriku",
+      "title": "The Iron Covenant",
+      "brother": "michael",
+      "seal": "hokuriku_seal",
+      "evidence": "private security orders",
+      "acts": [
+        {
+          "id": "rr_hokuriku_act_1",
+          "title": "The Industrial Miracle",
+          "objective": "Coppervale celebrates Aegis and Prism investment."
+        },
+        {
+          "id": "rr_hokuriku_act_2",
+          "title": "Workers of the Iron Road",
+          "objective": "Investigate confiscations, unsafe conditions and checkpoints."
+        },
+        {
+          "id": "rr_hokuriku_act_3",
+          "title": "The Freight Conspiracy",
+          "objective": "Inspect convoys carrying prototype transformation equipment."
+        },
+        {
+          "id": "rr_hokuriku_act_4",
+          "title": "The Armoured Quarry",
+          "objective": "Dyanari encounters records about her possible Catalyst role; context-gate revelations."
+        },
+        {
+          "id": "rr_hokuriku_act_5",
+          "title": "Breaking the Covenant",
+          "objective": "Defeat commander, free seized Pokémon and reopen safe transport."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "hokuriku_faction_1",
+          "faction": "aegis",
+          "title": "The Iron Guard",
+          "stages": [
+            "Complete protection assignments",
+            "train recruits",
+            "investigate a superior",
+            "choose reform or loyalty."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hokuriku_faction_2",
+          "faction": "police",
+          "title": "Operation Iron Curtain",
+          "stages": [
+            "Investigate abuses",
+            "interview workers",
+            "recover security orders",
+            "pursue corrupt leadership."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hokuriku_faction_3",
+          "faction": "rocket",
+          "title": "The Arsenal",
+          "stages": [
+            "Complete fictional technology deliveries and trainer trials",
+            "assist elite trainer division",
+            "choose internal patron."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hokuriku_faction_4",
+          "faction": "ultra_recon",
+          "title": "Machines from Another World",
+          "stages": [
+            "Catalogue anomalous technology",
+            "study fictional artefacts",
+            "test safe containment",
+            "preserve findings."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hokuriku_faction_5",
+          "faction": "engineers",
+          "title": "The Workshop of Tomorrow",
+          "stages": [
+            "Collect materials",
+            "build original equipment",
+            "test Pokégear improvements",
+            "assist transport upgrades."
+          ],
+          "optional": true
+        },
+        {
+          "id": "hokuriku_faction_6",
+          "faction": "free_trainers",
+          "title": "The Workers' Accord",
+          "stages": [
+            "Hear workers",
+            "help independent transport",
+            "negotiate cooperatives",
+            "restore services."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Registeel",
+        "Regieleki",
+        "Regidrago",
+        "Magearna"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "sanin",
+      "story_id": "rr_sanin",
+      "title": "The Gospel of the Rainbow",
+      "brother": "christopher",
+      "seal": "sanin_seal",
+      "evidence": "signed political agreements",
+      "acts": [
+        {
+          "id": "rr_sanin_act_1",
+          "title": "A Forgotten Legend",
+          "objective": "Reedport hears conflicting myths and missing custodian reports."
+        },
+        {
+          "id": "rr_sanin_act_2",
+          "title": "The Fox and the Serpent",
+          "objective": "Foundation sponsors shrines while suppressing conflicting histories."
+        },
+        {
+          "id": "rr_sanin_act_3",
+          "title": "The Stolen History",
+          "objective": "Compare manuscripts, witnesses and ruins; recover knowledge about the Catalyst."
+        },
+        {
+          "id": "rr_sanin_act_4",
+          "title": "The Voice of the Rainbow",
+          "objective": "Investigate broadcast archive; Dyanari recognises her fabricated biography."
+        },
+        {
+          "id": "rr_sanin_act_5",
+          "title": "The Truth Remembered",
+          "objective": "Defeat media chief, protect witnesses and restore records."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "sanin_faction_1",
+          "faction": "archaeologists",
+          "title": "The Forgotten Gods",
+          "stages": [
+            "Survey shrines",
+            "collect fragments",
+            "compare histories",
+            "explore ancient civilisation."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sanin_faction_2",
+          "faction": "rocket",
+          "title": "The Voice of Tomorrow",
+          "stages": [
+            "Complete fictional media assignments",
+            "recover artefacts",
+            "compete for Foundation patronage",
+            "decide how to handle contradictory records."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sanin_faction_3",
+          "faction": "police",
+          "title": "Operation Broken Mirror",
+          "stages": [
+            "Investigate fabricated evidence",
+            "locate missing custodians",
+            "secure testimony",
+            "expose the archive."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sanin_faction_4",
+          "faction": "ultra_recon",
+          "title": "The Gods Between Worlds",
+          "stages": [
+            "Compare myths with Ultra Beast sightings",
+            "investigate anomalies",
+            "protect witnesses and habitats",
+            "document evidence."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sanin_faction_5",
+          "faction": "mystics",
+          "title": "The Hundred Spirits",
+          "stages": [
+            "Investigate hauntings",
+            "assist custodians",
+            "battle themed guardians",
+            "resolve supernatural disturbances."
+          ],
+          "optional": true
+        },
+        {
+          "id": "sanin_faction_6",
+          "faction": "free_trainers",
+          "title": "The Forbidden Chronicle",
+          "stages": [
+            "Protect historians",
+            "recover suppressed accounts",
+            "distribute records",
+            "preserve independent archive."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Ogerpon",
+        "Okidogi",
+        "Munkidori",
+        "Fezandipiti",
+        "Pecharunt"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "shikoku",
+      "story_id": "rr_shikoku",
+      "title": "The Island of Promises",
+      "brother": "michael",
+      "seal": "shikoku_seal",
+      "evidence": "orders connecting the four brothers",
+      "acts": [
+        {
+          "id": "rr_shikoku_act_1",
+          "title": "The Pilgrim's Journey",
+          "objective": "Petalport introduces food, music, fashion and pilgrimage culture."
+        },
+        {
+          "id": "rr_shikoku_act_2",
+          "title": "The Emergency Decree",
+          "objective": "Aegis imposes restrictions after fabricated threats."
+        },
+        {
+          "id": "rr_shikoku_act_3",
+          "title": "The Festival of Defiance",
+          "objective": "Themed Gym Leaders, merchants and artists support community resistance."
+        },
+        {
+          "id": "rr_shikoku_act_4",
+          "title": "The Broken Pilgrimage",
+          "objective": "Dyanari assists coastal evacuation; investigate Aegis command post."
+        },
+        {
+          "id": "rr_shikoku_act_5",
+          "title": "Promises Restored",
+          "objective": "Defeat commander, end emergency restrictions and restore pilgrim routes."
+        }
+      ],
+      "faction_questlines": [
+        {
+          "id": "shikoku_faction_1",
+          "faction": "police",
+          "title": "Operation Liberty",
+          "stages": [
+            "Investigate fabricated threat",
+            "protect witnesses",
+            "recover decrees",
+            "expose unlawful restrictions."
+          ],
+          "optional": true
+        },
+        {
+          "id": "shikoku_faction_2",
+          "faction": "rocket",
+          "title": "The Perfect Society",
+          "stages": [
+            "Undertake fictional administration assignments",
+            "investigate internal dissent",
+            "compete for promotion",
+            "choose reform or loyalty."
+          ],
+          "optional": true
+        },
+        {
+          "id": "shikoku_faction_3",
+          "faction": "rangers",
+          "title": "The Sacred Path",
+          "stages": [
+            "Survey habitats",
+            "assist pilgrims",
+            "rescue endangered Pokémon",
+            "reopen safe paths."
+          ],
+          "optional": true
+        },
+        {
+          "id": "shikoku_faction_4",
+          "faction": "ultra_recon",
+          "title": "The Lights Beyond the Sea",
+          "stages": [
+            "Observe coastal lights",
+            "investigate controlled rift",
+            "rescue expedition team",
+            "secure findings."
+          ],
+          "optional": true
+        },
+        {
+          "id": "shikoku_faction_5",
+          "faction": "coordinators",
+          "title": "Stars of Shikoku",
+          "stages": [
+            "Enter fashion shows",
+            "perform concerts and contests",
+            "assist a celebrity",
+            "organise a final performance."
+          ],
+          "optional": true
+        },
+        {
+          "id": "shikoku_faction_6",
+          "faction": "merchants",
+          "title": "The Grand Culinary Tour",
+          "stages": [
+            "Meet Kitchen Stadium chefs",
+            "source regional ingredients",
+            "resolve shortages",
+            "organise culinary festival."
+          ],
+          "optional": true
+        },
+        {
+          "id": "shikoku_faction_7",
+          "faction": "free_trainers",
+          "title": "The People's Festival",
+          "stages": [
+            "Help artists",
+            "organise relief with themed leaders",
+            "restore celebrations",
+            "host independent competition."
+          ],
+          "optional": true
+        }
+      ],
+      "legendary_investigations": [
+        "Shaymin",
+        "Meloetta",
+        "Manaphy",
+        "Regional guardian mysteries"
+      ],
+      "status": "planned"
+    }
+  ],
+  "academy": {
+    "acts": [
+      {
+        "min_seals": 0,
+        "title": "Welcome to the Future",
+        "objective": "Orientation, house, starter, Dyanari, guild contacts and Charizard departure."
+      },
+      {
+        "min_seals": 1,
+        "title": "The Restricted Wing",
+        "objective": "Investigate advanced training transfers and coded assessments."
+      },
+      {
+        "min_seals": 4,
+        "title": "The Sponsor Records",
+        "objective": "Reveal brothers, academy profiling and Black Rose origin."
+      },
+      {
+        "min_seals": 8,
+        "title": "The Black Rose Annex",
+        "objective": "Dyanari refuses Ariana, independently rescues Mew; academy divides."
+      },
+      {
+        "min_seals": 10,
+        "title": "The Academy Reckoning",
+        "objective": "Expose restricted lower city and open existing Indigo Plateau finale without extra seal."
+      }
+    ],
+    "faction_questlines": [
+      {
+        "id": "aetheris_faction_1",
+        "faction": "rocket",
+        "title": "The Exceptional Student",
+        "stages": [
+          "Secret recruitment",
+          "aptitude assessments",
+          "elite student division",
+          "choose patron or defection."
+        ],
+        "optional": true
+      },
+      {
+        "id": "aetheris_faction_2",
+        "faction": "police",
+        "title": "The Student Informant",
+        "stages": [
+          "Gather evidence",
+          "identify compromised faculty",
+          "protect cover",
+          "expose the programme."
+        ],
+        "optional": true
+      },
+      {
+        "id": "aetheris_faction_3",
+        "faction": "ultra_recon",
+        "title": "The Island Between Worlds",
+        "stages": [
+          "Study levitation infrastructure",
+          "map anomaly",
+          "investigate safe access",
+          "document findings."
+        ],
+        "optional": true
+      },
+      {
+        "id": "aetheris_faction_4",
+        "faction": "rangers",
+        "title": "The Forgotten Students",
+        "stages": [
+          "Locate missing students",
+          "rescue confiscated Pokémon",
+          "investigate welfare programmes",
+          "reunite families."
+        ],
+        "optional": true
+      },
+      {
+        "id": "aetheris_faction_5",
+        "faction": "league",
+        "title": "Academic Integrity",
+        "stages": [
+          "Audit examinations",
+          "investigate sponsorship",
+          "protect students",
+          "restore fair assessment."
+        ],
+        "optional": true
+      },
+      {
+        "id": "aetheris_faction_6",
+        "faction": "free_trainers",
+        "title": "The Student Resistance",
+        "stages": [
+          "Recruit willing students",
+          "verify evidence",
+          "protect vulnerable classmates",
+          "organise lawful independent resistance."
+        ],
+        "optional": true
+      },
+      {
+        "id": "aetheris_faction_7",
+        "faction": "house_societies",
+        "title": "The House Cup",
+        "stages": [
+          "Initiation",
+          "rivalries and social events",
+          "competitions",
+          "leadership and alumni opportunities."
+        ],
+        "optional": true
+      }
+    ]
+  },
+  "targets": {
+    "regional_acts": 50,
+    "academy_acts": 5,
+    "regional_faction_questlines": 61,
+    "academy_faction_questlines": 7,
+    "handcrafted_side_quests_range": [
+      300,
+      500
+    ],
+    "repeatable_templates_min": 150,
+    "legendary_investigations_min": 40
+  }
+}
