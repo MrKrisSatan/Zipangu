@@ -60,3 +60,6 @@ See [doc 23](docs/23_CHARIZARD_TRANSPORT.md): lab-first departure to any region,
 
 ### Regional stories, faction careers and dynamic markets (planned)
 [Doc 25](docs/25_CAMPAIGN_AND_FACTIONS.md) expands the ten campaigns and academy, with opposed faction allegiance, reputation and optional quest branches. [Doc 26](docs/26_DYNAMIC_TOWN_ECONOMY.md) specifies dynamic town-by-town buy/sell prices, NPC demand, shipments and trading opportunities. Existing seals, endings, badges and lessons remain.
+
+### Trainer Constellation (planned)
+[Doc 27](docs/27_TRAINER_TALENT_TREE.md) defines a 689-node interconnected trainer talent tree spanning 16 specialisations. The compact manifest and reference graph generator support deterministic paths, cap-aware modifiers, affection perks, and classless hybrid builds. Runtime implementation follows the existing backlog.
