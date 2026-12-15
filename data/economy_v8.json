@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "authority": "docs/26_DYNAMIC_TOWN_ECONOMY.md",
+  "currency": "in_game_pokedollars",
+  "market_scope": "settlement_item_with_shop_stock_and_cash",
+  "clock": "shared_monotonic_game_clock",
+  "price_model": {
+    "integer_fixed_point": true,
+    "factor_scale": 10000,
+    "scarcity_min_bp": 5000,
+    "scarcity_max_bp": 30000,
+    "geography_min_bp": 5000,
+    "geography_max_bp": 40000,
+    "total_min_bp": 2500,
+    "total_max_bp": 60000,
+    "spread_buy_bp": 11000,
+    "spread_sell_bp": 9000,
+    "scarcity_formula": "clamp(10000 + floor(20000 * (target_stock - available_stock) / max(1,target_stock)),5000,30000)",
+    "quantity_quote": "marginal_per_unit_pre_transaction_stock",
+    "market_updates_on_player_and_npc_trades": true,
+    "revision_required": true,
+    "all_or_nothing_default": true
+  },
+  "example_items": [
+    {
+      "item": "Poké Ball",
+      "reference_price": 200,
+      "tag": "capture_supplies",
+      "target_stock": 100
+    },
+    {
+      "item": "Mystic Water",
+      "reference_price": 1000,
+      "tag": "water_affinity_goods"
+    },
+    {
+      "item": "Nugget",
+      "reference_price": 5000,
+      "tag": "precious_metals"
+    }
+  ],
+  "example_market_profiles": [
+    {
+      "settlement": "Sandbar",
+      "region": "sanin",
+      "profile": "arid_trade_outpost_provisional",
+      "geography_bp": {
+        "water_affinity_goods": 40000,
+        "precious_metals": 5000
+      }
+    },
+    {
+      "settlement": "Riverglass",
+      "region": "oshu",
+      "profile": "river_market",
+      "geography_bp": {
+        "water_affinity_goods": 6000
+      }
+    },
+    {
+      "settlement": "Coppervale",
+      "region": "hokuriku",
+      "profile": "mining_and_industry",
+      "geography_bp": {
+        "precious_metals": 6000,
+        "engineering_materials": 6000
+      }
+    },
+    {
+      "settlement": "Frostgate",
+      "region": "oshu",
+      "profile": "winter_relief",
+      "geography_bp": {
+        "healing_supplies": 13000,
+        "food": 15000
+      }
+    },
+    {
+      "settlement": "Sunorchard",
+      "region": "shikoku",
+      "profile": "culinary_centre",
+      "geography_bp": {
+        "food": 7500,
+        "berries": 7000
+      }
+    },
+    {
+      "settlement": "Goldenrod",
+      "region": "johto",
+      "profile": "commercial_hub",
+      "geography_bp": {
+        "capture_supplies": 9000
+      }
+    },
+    {
+      "settlement": "Aetheris",
+      "region": "aetheris",
+      "profile": "import_dependent_academy",
+      "geography_bp": {
+        "engineering_materials": 12000,
+        "food": 11000
+      }
+    }
+  ],
+  "drivers": [
+    "geography",
+    "local_production",
+    "consumption",
+    "stock",
+    "npc_purchases_and_sales",
+    "player_purchases_and_sales",
+    "transport_capacity",
+    "weather",
+    "seasons",
+    "outbreaks",
+    "festivals",
+    "gym_events",
+    "faction_influence",
+    "story_disruption",
+    "crafting",
+    "merchant_reputation"
+  ],
+  "simulation": {
+    "local_transactions_immediate": true,
+    "coarse_tick_hours": 6,
+    "shipment_dispatch_tick_hours": 24,
+    "market_history_days": 30,
+    "max_catchup_ticks_per_frame": 8,
+    "simulated_npc_budgets": true,
+    "finite_shop_cash": true,
+    "shipment_cargo_conservation": true,
+    "restock_not_on_reload": true
+  },
+  "protections": {
+    "free_centres": true,
+    "free_atlas": true,
+    "essential_capture_and_heal_supply_floor": true,
+    "emergency_basic_kit_if_broke": true,
+    "quest_items_nontradeable": true,
+    "no_real_money": true,
+    "mandatory_content_not_price_gated": true,
+    "price_preview": true,
+    "stale_quote_rejected": true,
+    "arbitrage_allowed": true,
+    "no_infinite_same_market_roundtrip": true
+  },
+  "targets": {
+    "all_towns": true,
+    "buy_and_sell": true,
+    "market_persistence": true,
+    "offline": true
+  }
+}
