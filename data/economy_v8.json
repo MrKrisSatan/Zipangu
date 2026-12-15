@@ -17,7 +17,7 @@
     "spread_buy_bp": 11000,
     "spread_sell_bp": 9000,
     "scarcity_formula": "clamp(10000 + floor(20000 * (target_stock - available_stock) / max(1,target_stock)),5000,30000)",
-    "quantity_quote": "marginal_per_unit_pre_transaction_stock",
+    "quantity_quote": "buy_pre_unit_stock_sell_post_unit_stock",
     "market_updates_on_player_and_npc_trades": true,
     "revision_required": true,
     "all_or_nothing_default": true
