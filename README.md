@@ -51,3 +51,6 @@ Normal development uses the synthetic lab. The intended campaign requires a veri
 
 ## V8 — Aetheris City and Trainer RPG expansion
 The approved design now includes a city-scale floating academy, four Mythical Pokémon houses with trade-offs, trainer backgrounds and specialisations, and expanded offline life, ecology, investigations and endgame systems. See [v8 design](docs/22_AETHERIS_CITY_AND_TRAINER_RPG.md) and [backlog](data/backlog.json). This is a scope update, not a new client build or claim of implementation. Existing Field Lab progress and platform gates remain.
+
+### Professor's Charizard travel (planned)
+See [doc 23](docs/23_CHARIZARD_TRANSPORT.md): lab-first departure to any region, free Pokégear transport back to Aetheris and safe regional resume. The public airport remains separate. No new client verification claimed.
