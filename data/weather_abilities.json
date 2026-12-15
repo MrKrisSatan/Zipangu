@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Storm Rush",
+    "weather": "thunderstorm",
+    "effect": "speed_x2"
+  },
+  {
+    "name": "Shadow Rush",
+    "weather": "eclipse",
+    "effect": "speed_x2"
+  },
+  {
+    "name": "Ash Absorption",
+    "weather": "volcanic_ash",
+    "effect": "heal_1_16_and_chip_immunity"
+  },
+  {
+    "name": "Pollen Absorption",
+    "weather": "pollen_storm",
+    "effect": "heal_1_16_and_chip_immunity"
+  },
+  {
+    "name": "Weatherproof",
+    "weather": "all",
+    "effect": "chip_immunity"
+  },
+  {
+    "name": "Storm Armour",
+    "weather": "thunderstorm",
+    "effect": "defence_x1_5"
+  },
+  {
+    "name": "Aurora Force",
+    "weather": "aurora",
+    "effect": "special_attack_x1_3"
+  }
+]

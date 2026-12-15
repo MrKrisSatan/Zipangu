@@ -1,0 +1,85 @@
+{
+  "grid": [
+    12,
+    12
+  ],
+  "region_cells": {
+    "kanto": [
+      7,
+      6
+    ],
+    "johto": [
+      5,
+      6
+    ],
+    "hoenn": [
+      1,
+      9
+    ],
+    "sinnoh": [
+      9,
+      1
+    ],
+    "sevii": [
+      8,
+      10
+    ],
+    "almia": [
+      8,
+      3
+    ],
+    "oshu": [
+      7,
+      4
+    ],
+    "hokuriku": [
+      5,
+      4
+    ],
+    "sanin": [
+      3,
+      6
+    ],
+    "shikoku": [
+      4,
+      8
+    ]
+  },
+  "step_hours": 1,
+  "max_fronts": 12,
+  "forecast_hours": [
+    6,
+    12,
+    24
+  ],
+  "position_units_per_cell": 16,
+  "max_catchup_hours": 168,
+  "front_types": [
+    "rain",
+    "thunderstorm",
+    "snow",
+    "hail",
+    "blizzard",
+    "sandstorm",
+    "typhoon",
+    "heatwave",
+    "fog",
+    "pollen_storm",
+    "volcanic_ash",
+    "acid_rain"
+  ],
+  "local_only": [
+    "volcanic_ash",
+    "acid_rain",
+    "spectral_mist",
+    "fae_storm",
+    "eclipse",
+    "aurora",
+    "meteor_shower"
+  ],
+  "tie_break": [
+    "intensity_desc",
+    "id_asc"
+  ],
+  "status": "planned"
+}

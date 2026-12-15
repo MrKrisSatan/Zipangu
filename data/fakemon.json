@@ -1,0 +1,90 @@
+[
+  {
+    "id": "zip:kitsurei",
+    "name": "Kitsurei",
+    "types": [
+      "Ghost",
+      "Fairy"
+    ],
+    "concept": "spectral fox, ribbon-like wisps and lantern tails",
+    "habitat": "sanin",
+    "stats": [
+      65,
+      55,
+      65,
+      110,
+      95,
+      100
+    ],
+    "ability": "Spirit Caller",
+    "dex_entry": "It guides lost travellers to shrine gates, vanishing before they can offer thanks.",
+    "status": "planned",
+    "assets": "missing"
+  },
+  {
+    "id": "zip:kabutitan",
+    "name": "Kabutitan",
+    "types": [
+      "Bug",
+      "Steel"
+    ],
+    "concept": "rhinoceros beetle with layered armour plates",
+    "habitat": "hokuriku",
+    "stats": [
+      85,
+      120,
+      125,
+      45,
+      75,
+      50
+    ],
+    "ability": "Weatherproof",
+    "dex_entry": "Its overlapping plates ring like temple bells when two rivals clash.",
+    "status": "planned",
+    "assets": "missing"
+  },
+  {
+    "id": "zip:yukirei",
+    "name": "Yukirei",
+    "types": [
+      "Ice",
+      "Ghost"
+    ],
+    "concept": "snow spirit with icicle veil and lantern eyes",
+    "habitat": "oshu",
+    "stats": [
+      70,
+      45,
+      75,
+      115,
+      95,
+      90
+    ],
+    "ability": "Permafrost",
+    "dex_entry": "It leaves tracks in fresh snow that disappear when the moon rises.",
+    "status": "planned",
+    "assets": "missing"
+  },
+  {
+    "id": "zip:orochigon",
+    "name": "Orochigon",
+    "types": [
+      "Dragon",
+      "Poison"
+    ],
+    "concept": "many-headed river serpent with distinct crest shapes",
+    "habitat": "shikoku",
+    "stats": [
+      100,
+      115,
+      90,
+      115,
+      90,
+      90
+    ],
+    "ability": "Toxic Skies",
+    "dex_entry": "Old stories claim each of its crests watches a different mountain spring.",
+    "status": "planned",
+    "assets": "missing"
+  }
+]

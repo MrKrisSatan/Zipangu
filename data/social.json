@@ -1,0 +1,77 @@
+{
+  "status": "planned",
+  "rank_min": 0,
+  "rank_max": 10,
+  "xp_thresholds": [
+    0,
+    2,
+    5,
+    9,
+    14,
+    20,
+    27,
+    35,
+    44,
+    54,
+    65
+  ],
+  "time_slots": [
+    "morning",
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "activities": [
+    "study",
+    "cafe",
+    "training",
+    "expedition",
+    "festival",
+    "personal_quest",
+    "gift"
+  ],
+  "one_reward_per_event": true,
+  "required_story_rank": null,
+  "optional_romance": "age-appropriate peer routes only, mutually chosen, non-explicit; friendship equally rewarded",
+  "dyanari_disposition": "existing -3..3 dialogue disposition remains separate from bond rank; never gates plot",
+  "npcs": [
+    {
+      "id": "dyanari",
+      "name": "Dyanari",
+      "theme": "Identity and freedom",
+      "reward": "optional doubles and rematches"
+    },
+    {
+      "id": "akari",
+      "name": "Akari",
+      "theme": "Research and curiosity",
+      "reward": "research hints"
+    },
+    {
+      "id": "ren",
+      "name": "Ren",
+      "theme": "Competition and sportsmanship",
+      "reward": "battle practice"
+    },
+    {
+      "id": "mei",
+      "name": "Mei",
+      "theme": "Breeding and care",
+      "reward": "breeding commissions"
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "theme": "Weather and exploration",
+      "reward": "forecast and expedition hints"
+    }
+  ],
+  "rules": [
+    "no permanent missed events",
+    "schedule follows shared monotonic clock",
+    "unique named NPC identity across regions",
+    "no exclusive species/items behind romance",
+    "repeatable activities have stable period IDs and capped rewards",
+    "rank scenes queue in order and persist"
+  ]
+}

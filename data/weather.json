@@ -1,0 +1,482 @@
+[
+  {
+    "id": "clear",
+    "name": "Clear",
+    "category": "clear",
+    "weather_ball_type": "Normal",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {},
+    "stat_percent": {},
+    "move": null,
+    "ability": null,
+    "extender": null,
+    "duration": null,
+    "extended_duration": null,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "sun",
+    "name": "Harsh sunlight",
+    "category": "standard",
+    "weather_ball_type": "Fire",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {
+      "Fire": 150,
+      "Water": 50
+    },
+    "stat_percent": {},
+    "move": "Sunny Day",
+    "ability": "Drought",
+    "extender": "Heat Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "rain",
+    "name": "Rain",
+    "category": "standard",
+    "weather_ball_type": "Water",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {
+      "Water": 150,
+      "Fire": 50
+    },
+    "stat_percent": {},
+    "move": "Rain Dance",
+    "ability": "Drizzle",
+    "extender": "Damp Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [
+      "Thunder",
+      "Hurricane"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "hail",
+    "name": "Hail",
+    "category": "standard",
+    "weather_ball_type": "Ice",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Ice"
+    ],
+    "damage_percent": {},
+    "stat_percent": {},
+    "move": "Hail",
+    "ability": "Snow Warning (legacy option)",
+    "extender": "Icy Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [
+      "Blizzard"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "snow",
+    "name": "Snow",
+    "category": "standard",
+    "weather_ball_type": "Ice",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {},
+    "stat_percent": {
+      "Ice_defence": 150
+    },
+    "move": "Snowscape",
+    "ability": "Snow Warning",
+    "extender": "Icy Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [
+      "Blizzard"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "sandstorm",
+    "name": "Sandstorm",
+    "category": "standard",
+    "weather_ball_type": "Rock",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Rock",
+      "Ground",
+      "Steel"
+    ],
+    "damage_percent": {},
+    "stat_percent": {
+      "Rock_sp_defence": 150
+    },
+    "move": "Sandstorm",
+    "ability": "Sand Stream",
+    "extender": "Smooth Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "fog",
+    "name": "Fog",
+    "category": "standard",
+    "weather_ball_type": "Normal",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {},
+    "stat_percent": {
+      "accuracy": 60
+    },
+    "move": null,
+    "ability": null,
+    "extender": null,
+    "duration": null,
+    "extended_duration": null,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "strong_winds",
+    "name": "Strong winds",
+    "category": "extreme",
+    "weather_ball_type": "Flying",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {},
+    "stat_percent": {},
+    "move": null,
+    "ability": "Delta Stream",
+    "extender": null,
+    "duration": null,
+    "extended_duration": null,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "extreme_sun",
+    "name": "Extremely harsh sunlight",
+    "category": "extreme",
+    "weather_ball_type": "Fire",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {
+      "Fire": 150,
+      "Water": 0
+    },
+    "stat_percent": {},
+    "move": null,
+    "ability": "Desolate Land",
+    "extender": null,
+    "duration": null,
+    "extended_duration": null,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "heavy_rain",
+    "name": "Heavy rain",
+    "category": "extreme",
+    "weather_ball_type": "Water",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {
+      "Water": 150,
+      "Fire": 0
+    },
+    "stat_percent": {},
+    "move": null,
+    "ability": "Primordial Sea",
+    "extender": null,
+    "duration": null,
+    "extended_duration": null,
+    "never_miss": [
+      "Thunder",
+      "Hurricane"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "thunderstorm",
+    "name": "Thunderstorm",
+    "category": "custom",
+    "weather_ball_type": "Electric",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Electric",
+      "Ground"
+    ],
+    "damage_percent": {
+      "Electric": 130
+    },
+    "stat_percent": {},
+    "move": "Thunder Call",
+    "ability": "Stormbringer",
+    "extender": "Storm Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [
+      "Thunder"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "volcanic_ash",
+    "name": "Volcanic ash",
+    "category": "custom",
+    "weather_ball_type": "Fire",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Fire",
+      "Rock",
+      "Steel"
+    ],
+    "damage_percent": {
+      "Fire": 125,
+      "Rock": 125
+    },
+    "stat_percent": {},
+    "move": "Eruption Cloud",
+    "ability": "Ashfall",
+    "extender": "Obsidian Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "blizzard",
+    "name": "Blizzard",
+    "category": "custom",
+    "weather_ball_type": "Ice",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Ice"
+    ],
+    "damage_percent": {
+      "Ice": 130
+    },
+    "stat_percent": {
+      "non_Ice_speed": 75
+    },
+    "move": "Arctic Front",
+    "ability": "Permafrost",
+    "extender": "Glacier Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [
+      "Blizzard"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "acid_rain",
+    "name": "Acid rain",
+    "category": "custom",
+    "weather_ball_type": "Poison",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Poison",
+      "Steel"
+    ],
+    "damage_percent": {
+      "Poison": 130
+    },
+    "stat_percent": {},
+    "move": "Corrosive Cloud",
+    "ability": "Toxic Skies",
+    "extender": "Corrosive Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "typhoon",
+    "name": "Typhoon",
+    "category": "custom",
+    "weather_ball_type": "Water",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Flying",
+      "Water"
+    ],
+    "damage_percent": {
+      "Flying": 125,
+      "Water": 125
+    },
+    "stat_percent": {},
+    "move": "Monsoon",
+    "ability": "Typhoon Caller",
+    "extender": "Cyclone Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "heatwave",
+    "name": "Heatwave",
+    "category": "custom",
+    "weather_ball_type": "Fire",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Fire",
+      "Rock"
+    ],
+    "damage_percent": {
+      "Fire": 130,
+      "Ice": 70
+    },
+    "stat_percent": {},
+    "move": "Scorching Sky",
+    "ability": "Heat Herald",
+    "extender": "Ember Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "pollen_storm",
+    "name": "Pollen storm",
+    "category": "custom",
+    "weather_ball_type": "Grass",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Grass",
+      "Bug"
+    ],
+    "damage_percent": {
+      "Grass": 130
+    },
+    "stat_percent": {
+      "direct_healing": 125
+    },
+    "move": "Pollen Cloud",
+    "ability": "Pollen Surge",
+    "extender": "Bloom Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "eclipse",
+    "name": "Eclipse",
+    "category": "custom",
+    "weather_ball_type": "Dark",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Dark",
+      "Ghost"
+    ],
+    "damage_percent": {
+      "Dark": 130,
+      "Ghost": 130
+    },
+    "stat_percent": {},
+    "move": "Black Sun",
+    "ability": "Moonveil",
+    "extender": "Lunar Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "category": "custom",
+    "weather_ball_type": "Fairy",
+    "chip_divisor": 0,
+    "immune_types": [],
+    "damage_percent": {
+      "Psychic": 130,
+      "Fairy": 130
+    },
+    "stat_percent": {},
+    "move": "Northern Lights",
+    "ability": "Aurora Caller",
+    "extender": "Aurora Rock",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "meteor_shower",
+    "name": "Meteor shower",
+    "category": "custom",
+    "weather_ball_type": "Rock",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Rock",
+      "Steel"
+    ],
+    "damage_percent": {
+      "Rock": 130,
+      "Dragon": 130
+    },
+    "stat_percent": {},
+    "move": "Celestial Rain",
+    "ability": "Cosmic Herald",
+    "extender": "Meteor Fragment",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "spectral_mist",
+    "name": "Spectral mist",
+    "category": "custom",
+    "weather_ball_type": "Ghost",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Ghost",
+      "Dark"
+    ],
+    "damage_percent": {
+      "Ghost": 130,
+      "Normal": 70
+    },
+    "stat_percent": {},
+    "move": "Spirit Veil",
+    "ability": "Spirit Caller",
+    "extender": "Spirit Stone",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  },
+  {
+    "id": "fae_storm",
+    "name": "Fae storm",
+    "category": "custom",
+    "weather_ball_type": "Fairy",
+    "chip_divisor": 16,
+    "immune_types": [
+      "Fairy"
+    ],
+    "damage_percent": {
+      "Fairy": 130,
+      "Dragon": 70
+    },
+    "stat_percent": {},
+    "move": "Fae Tempest",
+    "ability": "Fae Blessing",
+    "extender": "Fae Stone",
+    "duration": 5,
+    "extended_duration": 8,
+    "never_miss": [],
+    "status": "planned"
+  }
+]

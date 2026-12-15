@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "policy": "local_read_only_no_execution",
+  "sources": [
+    {
+      "id": "heartgold_us_v6_candidate",
+      "family": "nds",
+      "role": "base",
+      "sha1": "4fcded0e2713dc03929845de631d0932ea2b5a37",
+      "sha256": null,
+      "status": "candidate_unverified",
+      "content": [
+        "johto",
+        "kanto",
+        "field_assets"
+      ]
+    },
+    {
+      "id": "soulsilver",
+      "family": "nds",
+      "role": "optional",
+      "sha1": null,
+      "sha256": null,
+      "status": "planned",
+      "content": [
+        "johto",
+        "kanto"
+      ]
+    },
+    {
+      "id": "firered_leafgreen",
+      "family": "gba",
+      "role": "optional",
+      "sha1": null,
+      "sha256": null,
+      "status": "planned",
+      "content": [
+        "kanto",
+        "sevii"
+      ]
+    },
+    {
+      "id": "ruby_sapphire_emerald",
+      "family": "gba",
+      "role": "optional",
+      "sha1": null,
+      "sha256": null,
+      "status": "planned",
+      "content": [
+        "hoenn"
+      ]
+    },
+    {
+      "id": "diamond_pearl_platinum",
+      "family": "nds",
+      "role": "optional",
+      "sha1": null,
+      "sha256": null,
+      "status": "planned",
+      "content": [
+        "sinnoh"
+      ]
+    },
+    {
+      "id": "black_white",
+      "family": "nds",
+      "role": "optional",
+      "sha1": null,
+      "sha256": null,
+      "status": "planned",
+      "content": [
+        "battle_assets"
+      ]
+    },
+    {
+      "id": "black2_white2",
+      "family": "nds",
+      "role": "optional",
+      "sha1": null,
+      "sha256": null,
+      "status": "planned",
+      "content": [
+        "battle_assets"
+      ]
+    },
+    {
+      "id": "shadows_of_almia",
+      "family": "nds",
+      "role": "optional",
+      "sha1": null,
+      "sha256": null,
+      "status": "planned",
+      "content": [
+        "almia"
+      ]
+    }
+  ]
+}

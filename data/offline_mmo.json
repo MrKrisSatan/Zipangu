@@ -1,0 +1,110 @@
+[
+  {
+    "id": "rival_trainers",
+    "description": "NPC trainers progress, travel and offer rematches",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "guilds",
+    "description": "Rangers, Breeders, Researchers, Battlers, Explorers and Coordinators with ranks and repeatable quests",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "public_events",
+    "description": "local scripted/cooperative-style NPC events, outbreaks, rescue and migration",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "world_bosses",
+    "description": "rare alpha/totem-style encounters with NPC assistance; all soloable",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "battle_facilities",
+    "description": "offline ranked ladder and NPC tournaments; Battle Frontier",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "professions",
+    "description": "craft balls, berries, food, fossils, photography and field research",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "economy",
+    "description": "regional shop inventory and prices; NPC trading board, no real money",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "quest_log",
+    "description": "track story, side quests, events, achievements and reputation",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "trainer_card",
+    "description": "titles, medals, cosmetic outfits and regional milestones",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "companions",
+    "description": "optional NPC partner for doubles, escort and story quests",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "housing",
+    "description": "optional room decoration, secret bases; no forced building",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "npc_schedules",
+    "description": "time and weather-aware routines; coarse offscreen state",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "seasons",
+    "description": "recurring festivals, seasons and migration; no permanently missed content",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "exploration",
+    "description": "hidden landmarks, discovery journal and traversal challenges",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "contests",
+    "description": "Pokémon contests and region-specific minigames",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "endgame",
+    "description": "weekly rotating NPC challenges, Grand League and collection goals",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "academy_hub",
+    "description": "Persistent academy campus, mandatory badge-linked lessons and ten sky routes",
+    "status": "planned",
+    "offline": true
+  },
+  {
+    "id": "social_bonds",
+    "description": "Persona-inspired rank scenes, schedules, optional friendship/peer romance and practical activities",
+    "status": "planned",
+    "offline": true
+  }
+]

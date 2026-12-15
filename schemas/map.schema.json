@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zipangu map authoring record (starter)",
+  "type": "object",
+  "required": [
+    "id",
+    "region",
+    "kind",
+    "width",
+    "height",
+    "weather_profile",
+    "warps",
+    "encounters"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string",
+      "description": "One of ten region IDs or aetheris (non-gym hub)"
+    },
+    "kind": {
+      "enum": [
+        "town",
+        "route",
+        "dungeon",
+        "interior",
+        "port",
+        "league",
+        "academy",
+        "skyport",
+        "training"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "weather_profile": {
+      "enum": [
+        "exposed",
+        "sheltered",
+        "indoor",
+        "scripted",
+        "microclimate"
+      ]
+    },
+    "warps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "target_map",
+          "target_warp"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "target_map": {
+            "type": "string"
+          },
+          "target_warp": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "encounters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "method",
+          "species",
+          "min_level",
+          "max_level",
+          "weight"
+        ],
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "species": {
+            "type": "string"
+          },
+          "min_level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "max_level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

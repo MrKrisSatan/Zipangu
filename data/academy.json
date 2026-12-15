@@ -1,0 +1,1294 @@
+{
+  "id": "aetheris",
+  "name": "Aetheris Island",
+  "status": "planned",
+  "is_gym_region": false,
+  "starter_options": [
+    "Eevee",
+    "Pikachu",
+    "Riolu"
+  ],
+  "starter_level": 5,
+  "licence_after_intro": true,
+  "regional_starters_additional": true,
+  "facilities": [
+    "academy",
+    "dormitories",
+    "library",
+    "training_arena",
+    "botanical_gardens",
+    "research_labs",
+    "pokemon_centre",
+    "cafes",
+    "boutiques",
+    "salons",
+    "guild_offices",
+    "skyport",
+    "restricted_labs"
+  ],
+  "links": [
+    {
+      "region": "kanto",
+      "terminal": "Saffron",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "johto",
+      "terminal": "Goldenrod",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "hoenn",
+      "terminal": "Slateport",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "sinnoh",
+      "terminal": "Jubilife",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "sevii",
+      "terminal": "One Island",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "almia",
+      "terminal": "Pueltown",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "oshu",
+      "terminal": "Crane Harbour",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "hokuriku",
+      "terminal": "Cloudrest",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "sanin",
+      "terminal": "Reedport",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    },
+    {
+      "region": "shikoku",
+      "terminal": "Petalport",
+      "mode": "sky_shuttle",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "free_academy_return": true,
+      "storm_fallback": "sheltered shuttle or safe transfer"
+    }
+  ],
+  "badge_rule": {
+    "one_class_per_new_badge": true,
+    "mandatory_before_next_badge": true,
+    "rematches_excluded": true,
+    "notification": "queued Pokégear call after battle and safe field return",
+    "class_order": "global earned badge ordinal, independent of region",
+    "deadline": null,
+    "free_return": true,
+    "catchup": "repeat class any time; no failure penalty"
+  },
+  "lessons": [
+    {
+      "ordinal": 1,
+      "id": "academy_lesson_01",
+      "subject": "botany",
+      "title": "Field Botany",
+      "reward": {
+        "kind": "key_item",
+        "id": "cut_tool",
+        "name": "Pruning Shears",
+        "action": "cut"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 2,
+      "id": "academy_lesson_02",
+      "subject": "aquatics",
+      "title": "Aquatic Safety",
+      "reward": {
+        "kind": "key_item",
+        "id": "surf_tool",
+        "name": "Inflatable Raft",
+        "action": "surf"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 3,
+      "id": "academy_lesson_03",
+      "subject": "geology",
+      "title": "Field Geology",
+      "reward": {
+        "kind": "key_item",
+        "id": "rock_smash_tool",
+        "name": "Rock Hammer",
+        "action": "rock_smash"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 4,
+      "id": "academy_lesson_04",
+      "subject": "engineering",
+      "title": "Practical Engineering",
+      "reward": {
+        "kind": "key_item",
+        "id": "strength_tool",
+        "name": "Portable Winch",
+        "action": "strength"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 5,
+      "id": "academy_lesson_05",
+      "subject": "aviation",
+      "title": "Aerial Navigation",
+      "reward": {
+        "kind": "key_item",
+        "id": "fly_tool",
+        "name": "Sky Pass",
+        "action": "fly"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 6,
+      "id": "academy_lesson_06",
+      "subject": "currents",
+      "title": "Marine Navigation",
+      "reward": {
+        "kind": "key_item",
+        "id": "whirlpool_tool",
+        "name": "Current Stabiliser",
+        "action": "whirlpool"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 7,
+      "id": "academy_lesson_07",
+      "subject": "waterfalls",
+      "title": "Advanced Aquatics",
+      "reward": {
+        "kind": "key_item",
+        "id": "waterfall_tool",
+        "name": "Waterfall Ascender",
+        "action": "waterfall"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 8,
+      "id": "academy_lesson_08",
+      "subject": "mountaineering",
+      "title": "Mountain Rescue",
+      "reward": {
+        "kind": "key_item",
+        "id": "rock_climb_tool",
+        "name": "Climbing Kit",
+        "action": "rock_climb"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 9,
+      "id": "academy_lesson_09",
+      "subject": "spelunking",
+      "title": "Cave Exploration",
+      "reward": {
+        "kind": "key_item",
+        "id": "flash_tool",
+        "name": "Headlamp",
+        "action": "flash"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 10,
+      "id": "academy_lesson_10",
+      "subject": "diving",
+      "title": "Marine Research",
+      "reward": {
+        "kind": "key_item",
+        "id": "dive_tool",
+        "name": "Diving Gear",
+        "action": "dive"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 11,
+      "id": "academy_lesson_11",
+      "subject": "terrain",
+      "title": "Terrain Safety",
+      "reward": {
+        "kind": "key_item",
+        "id": "defog_tool",
+        "name": "Trail Clearing Kit",
+        "action": "defog"
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 12,
+      "id": "academy_lesson_12",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 13,
+      "id": "academy_lesson_13",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 14,
+      "id": "academy_lesson_14",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 15,
+      "id": "academy_lesson_15",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 16,
+      "id": "academy_lesson_16",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 17,
+      "id": "academy_lesson_17",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 18,
+      "id": "academy_lesson_18",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 19,
+      "id": "academy_lesson_19",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 20,
+      "id": "academy_lesson_20",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 21,
+      "id": "academy_lesson_21",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 22,
+      "id": "academy_lesson_22",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 23,
+      "id": "academy_lesson_23",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 24,
+      "id": "academy_lesson_24",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 25,
+      "id": "academy_lesson_25",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 26,
+      "id": "academy_lesson_26",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 27,
+      "id": "academy_lesson_27",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 28,
+      "id": "academy_lesson_28",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 29,
+      "id": "academy_lesson_29",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 30,
+      "id": "academy_lesson_30",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 31,
+      "id": "academy_lesson_31",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 32,
+      "id": "academy_lesson_32",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 33,
+      "id": "academy_lesson_33",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 34,
+      "id": "academy_lesson_34",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 35,
+      "id": "academy_lesson_35",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 36,
+      "id": "academy_lesson_36",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 37,
+      "id": "academy_lesson_37",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 38,
+      "id": "academy_lesson_38",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 39,
+      "id": "academy_lesson_39",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 40,
+      "id": "academy_lesson_40",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 41,
+      "id": "academy_lesson_41",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 42,
+      "id": "academy_lesson_42",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 43,
+      "id": "academy_lesson_43",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 44,
+      "id": "academy_lesson_44",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 45,
+      "id": "academy_lesson_45",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 46,
+      "id": "academy_lesson_46",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 47,
+      "id": "academy_lesson_47",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 48,
+      "id": "academy_lesson_48",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 49,
+      "id": "academy_lesson_49",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 50,
+      "id": "academy_lesson_50",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 51,
+      "id": "academy_lesson_51",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 52,
+      "id": "academy_lesson_52",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 53,
+      "id": "academy_lesson_53",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 54,
+      "id": "academy_lesson_54",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 55,
+      "id": "academy_lesson_55",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 56,
+      "id": "academy_lesson_56",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 57,
+      "id": "academy_lesson_57",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 58,
+      "id": "academy_lesson_58",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 59,
+      "id": "academy_lesson_59",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 60,
+      "id": "academy_lesson_60",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 61,
+      "id": "academy_lesson_61",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 62,
+      "id": "academy_lesson_62",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 63,
+      "id": "academy_lesson_63",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 64,
+      "id": "academy_lesson_64",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 65,
+      "id": "academy_lesson_65",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 66,
+      "id": "academy_lesson_66",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 67,
+      "id": "academy_lesson_67",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 68,
+      "id": "academy_lesson_68",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 69,
+      "id": "academy_lesson_69",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 70,
+      "id": "academy_lesson_70",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 71,
+      "id": "academy_lesson_71",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 72,
+      "id": "academy_lesson_72",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 73,
+      "id": "academy_lesson_73",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 74,
+      "id": "academy_lesson_74",
+      "subject": "medicine",
+      "title": "Pokémon Medicine",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 75,
+      "id": "academy_lesson_75",
+      "subject": "weather",
+      "title": "Meteorology",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 76,
+      "id": "academy_lesson_76",
+      "subject": "breeding",
+      "title": "Breeding and Care",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 77,
+      "id": "academy_lesson_77",
+      "subject": "history",
+      "title": "History and Ethics",
+      "reward": {
+        "kind": "item",
+        "id": "heart_scale",
+        "name": "Heart Scale",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 78,
+      "id": "academy_lesson_78",
+      "subject": "battle",
+      "title": "Battle Strategy",
+      "reward": {
+        "kind": "item",
+        "id": "rare_candy",
+        "name": "Rare Candy",
+        "quantity": 2
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 79,
+      "id": "academy_lesson_79",
+      "subject": "ecology",
+      "title": "Pokémon Ecology",
+      "reward": {
+        "kind": "item",
+        "id": "pp_up",
+        "name": "PP Up",
+        "quantity": 1
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    },
+    {
+      "ordinal": 80,
+      "id": "academy_lesson_80",
+      "subject": "mega_research",
+      "title": "Mega Evolution Research",
+      "reward": {
+        "kind": "choice",
+        "options": [
+          "eligible_unowned_mega_stone",
+          "rare_candy_bundle"
+        ],
+        "quantity_if_candies": 3
+      },
+      "activity": "authored practical or quiz with retry; no time limit",
+      "status": "planned"
+    }
+  ],
+  "story_stages": [
+    {
+      "id": "orientation",
+      "min_seals": 0
+    },
+    {
+      "id": "restricted_wing",
+      "min_seals": 1
+    },
+    {
+      "id": "sponsor_records",
+      "min_seals": 4
+    },
+    {
+      "id": "black_rose_annex",
+      "min_seals": 8
+    },
+    {
+      "id": "academy_reckoning",
+      "min_seals": 10
+    }
+  ],
+  "story_rule": "Academy reveals in order alongside existing regional seals; never requires social rank, never permanently closes campus."
+}

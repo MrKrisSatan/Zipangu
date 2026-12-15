@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "slot",
+    "price",
+    "unlock",
+    "palette_variants",
+    "assets",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slot": {
+      "enum": [
+        "hair",
+        "headwear",
+        "top",
+        "bottom",
+        "outfit",
+        "footwear",
+        "bag",
+        "accessory"
+      ]
+    },
+    "price": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unlock": {
+      "enum": [
+        "default",
+        "shop",
+        "story_disguise",
+        "quest",
+        "guild"
+      ]
+    },
+    "palette_variants": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "assets": {
+      "oneOf": [
+        {
+          "const": "missing"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "data_ready",
+        "compiled",
+        "client_verified", "device_verified",
+        "release_verified"
+      ]
+    }
+  }
+}

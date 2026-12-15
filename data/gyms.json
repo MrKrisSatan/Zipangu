@@ -1,0 +1,722 @@
+[
+  {
+    "id": "kanto_gym_01",
+    "region": "kanto",
+    "town": "Pewter",
+    "type": "Rock",
+    "local_badge": 1,
+    "global_bit": 0,
+    "status": "planned"
+  },
+  {
+    "id": "kanto_gym_02",
+    "region": "kanto",
+    "town": "Cerulean",
+    "type": "Water",
+    "local_badge": 2,
+    "global_bit": 1,
+    "status": "planned"
+  },
+  {
+    "id": "kanto_gym_03",
+    "region": "kanto",
+    "town": "Vermilion",
+    "type": "Electric",
+    "local_badge": 3,
+    "global_bit": 2,
+    "status": "planned"
+  },
+  {
+    "id": "kanto_gym_04",
+    "region": "kanto",
+    "town": "Celadon",
+    "type": "Grass",
+    "local_badge": 4,
+    "global_bit": 3,
+    "status": "planned"
+  },
+  {
+    "id": "kanto_gym_05",
+    "region": "kanto",
+    "town": "Fuchsia",
+    "type": "Poison",
+    "local_badge": 5,
+    "global_bit": 4,
+    "status": "planned"
+  },
+  {
+    "id": "kanto_gym_06",
+    "region": "kanto",
+    "town": "Saffron",
+    "type": "Psychic",
+    "local_badge": 6,
+    "global_bit": 5,
+    "status": "planned"
+  },
+  {
+    "id": "kanto_gym_07",
+    "region": "kanto",
+    "town": "Cinnabar",
+    "type": "Fire",
+    "local_badge": 7,
+    "global_bit": 6,
+    "status": "planned"
+  },
+  {
+    "id": "kanto_gym_08",
+    "region": "kanto",
+    "town": "Viridian",
+    "type": "Ground",
+    "local_badge": 8,
+    "global_bit": 7,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_01",
+    "region": "johto",
+    "town": "Violet",
+    "type": "Flying",
+    "local_badge": 1,
+    "global_bit": 8,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_02",
+    "region": "johto",
+    "town": "Azalea",
+    "type": "Bug",
+    "local_badge": 2,
+    "global_bit": 9,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_03",
+    "region": "johto",
+    "town": "Goldenrod",
+    "type": "Normal",
+    "local_badge": 3,
+    "global_bit": 10,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_04",
+    "region": "johto",
+    "town": "Ecruteak",
+    "type": "Ghost",
+    "local_badge": 4,
+    "global_bit": 11,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_05",
+    "region": "johto",
+    "town": "Cianwood",
+    "type": "Fighting",
+    "local_badge": 5,
+    "global_bit": 12,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_06",
+    "region": "johto",
+    "town": "Olivine",
+    "type": "Steel",
+    "local_badge": 6,
+    "global_bit": 13,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_07",
+    "region": "johto",
+    "town": "Mahogany",
+    "type": "Ice",
+    "local_badge": 7,
+    "global_bit": 14,
+    "status": "planned"
+  },
+  {
+    "id": "johto_gym_08",
+    "region": "johto",
+    "town": "Blackthorn",
+    "type": "Dragon",
+    "local_badge": 8,
+    "global_bit": 15,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_01",
+    "region": "hoenn",
+    "town": "Rustboro",
+    "type": "Rock",
+    "local_badge": 1,
+    "global_bit": 16,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_02",
+    "region": "hoenn",
+    "town": "Dewford",
+    "type": "Fighting",
+    "local_badge": 2,
+    "global_bit": 17,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_03",
+    "region": "hoenn",
+    "town": "Mauville",
+    "type": "Electric",
+    "local_badge": 3,
+    "global_bit": 18,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_04",
+    "region": "hoenn",
+    "town": "Lavaridge",
+    "type": "Fire",
+    "local_badge": 4,
+    "global_bit": 19,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_05",
+    "region": "hoenn",
+    "town": "Petalburg",
+    "type": "Normal",
+    "local_badge": 5,
+    "global_bit": 20,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_06",
+    "region": "hoenn",
+    "town": "Fortree",
+    "type": "Flying",
+    "local_badge": 6,
+    "global_bit": 21,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_07",
+    "region": "hoenn",
+    "town": "Mossdeep",
+    "type": "Psychic",
+    "local_badge": 7,
+    "global_bit": 22,
+    "status": "planned"
+  },
+  {
+    "id": "hoenn_gym_08",
+    "region": "hoenn",
+    "town": "Sootopolis",
+    "type": "Water",
+    "local_badge": 8,
+    "global_bit": 23,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_01",
+    "region": "sinnoh",
+    "town": "Oreburgh",
+    "type": "Rock",
+    "local_badge": 1,
+    "global_bit": 24,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_02",
+    "region": "sinnoh",
+    "town": "Eterna",
+    "type": "Grass",
+    "local_badge": 2,
+    "global_bit": 25,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_03",
+    "region": "sinnoh",
+    "town": "Veilstone",
+    "type": "Fighting",
+    "local_badge": 3,
+    "global_bit": 26,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_04",
+    "region": "sinnoh",
+    "town": "Pastoria",
+    "type": "Water",
+    "local_badge": 4,
+    "global_bit": 27,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_05",
+    "region": "sinnoh",
+    "town": "Hearthome",
+    "type": "Ghost",
+    "local_badge": 5,
+    "global_bit": 28,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_06",
+    "region": "sinnoh",
+    "town": "Canalave",
+    "type": "Steel",
+    "local_badge": 6,
+    "global_bit": 29,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_07",
+    "region": "sinnoh",
+    "town": "Snowpoint",
+    "type": "Ice",
+    "local_badge": 7,
+    "global_bit": 30,
+    "status": "planned"
+  },
+  {
+    "id": "sinnoh_gym_08",
+    "region": "sinnoh",
+    "town": "Sunyshore",
+    "type": "Electric",
+    "local_badge": 8,
+    "global_bit": 31,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_01",
+    "region": "sevii",
+    "town": "One Island",
+    "type": "Fire",
+    "local_badge": 1,
+    "global_bit": 32,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_02",
+    "region": "sevii",
+    "town": "Two Island",
+    "type": "Grass",
+    "local_badge": 2,
+    "global_bit": 33,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_03",
+    "region": "sevii",
+    "town": "Three Island",
+    "type": "Bug",
+    "local_badge": 3,
+    "global_bit": 34,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_04",
+    "region": "sevii",
+    "town": "Four Island",
+    "type": "Ice",
+    "local_badge": 4,
+    "global_bit": 35,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_05",
+    "region": "sevii",
+    "town": "Five Island",
+    "type": "Ghost",
+    "local_badge": 5,
+    "global_bit": 36,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_06",
+    "region": "sevii",
+    "town": "Six Island",
+    "type": "Rock",
+    "local_badge": 6,
+    "global_bit": 37,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_07",
+    "region": "sevii",
+    "town": "Seven Island",
+    "type": "Water",
+    "local_badge": 7,
+    "global_bit": 38,
+    "status": "planned"
+  },
+  {
+    "id": "sevii_gym_08",
+    "region": "sevii",
+    "town": "Harbour Trial",
+    "type": "Flying",
+    "local_badge": 8,
+    "global_bit": 39,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_01",
+    "region": "almia",
+    "town": "Vientown",
+    "type": "Grass",
+    "local_badge": 1,
+    "global_bit": 40,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_02",
+    "region": "almia",
+    "town": "Pueltown",
+    "type": "Electric",
+    "local_badge": 2,
+    "global_bit": 41,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_03",
+    "region": "almia",
+    "town": "Boyleland",
+    "type": "Fire",
+    "local_badge": 3,
+    "global_bit": 42,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_04",
+    "region": "almia",
+    "town": "Shiver Camp",
+    "type": "Ice",
+    "local_badge": 4,
+    "global_bit": 43,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_05",
+    "region": "almia",
+    "town": "Ranger School",
+    "type": "Fighting",
+    "local_badge": 5,
+    "global_bit": 44,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_06",
+    "region": "almia",
+    "town": "Ranger Union",
+    "type": "Normal",
+    "local_badge": 6,
+    "global_bit": 45,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_07",
+    "region": "almia",
+    "town": "Oil Field",
+    "type": "Poison",
+    "local_badge": 7,
+    "global_bit": 46,
+    "status": "planned"
+  },
+  {
+    "id": "almia_gym_08",
+    "region": "almia",
+    "town": "Altru Hub",
+    "type": "Steel",
+    "local_badge": 8,
+    "global_bit": 47,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_01",
+    "region": "oshu",
+    "town": "Frostgate",
+    "type": "Ice",
+    "local_badge": 1,
+    "global_bit": 48,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_02",
+    "region": "oshu",
+    "town": "Cedarwatch",
+    "type": "Grass",
+    "local_badge": 2,
+    "global_bit": 49,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_03",
+    "region": "oshu",
+    "town": "Onsen Hollow",
+    "type": "Fire",
+    "local_badge": 3,
+    "global_bit": 50,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_04",
+    "region": "oshu",
+    "town": "Snowbell",
+    "type": "Fairy",
+    "local_badge": 4,
+    "global_bit": 51,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_05",
+    "region": "oshu",
+    "town": "Riverglass",
+    "type": "Water",
+    "local_badge": 5,
+    "global_bit": 52,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_06",
+    "region": "oshu",
+    "town": "Crane Harbour",
+    "type": "Flying",
+    "local_badge": 6,
+    "global_bit": 53,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_07",
+    "region": "oshu",
+    "town": "Moonpeak",
+    "type": "Dark",
+    "local_badge": 7,
+    "global_bit": 54,
+    "status": "planned"
+  },
+  {
+    "id": "oshu_gym_08",
+    "region": "oshu",
+    "town": "Northwatch",
+    "type": "Dragon",
+    "local_badge": 8,
+    "global_bit": 55,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_01",
+    "region": "hokuriku",
+    "town": "Coppervale",
+    "type": "Steel",
+    "local_badge": 1,
+    "global_bit": 56,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_02",
+    "region": "hokuriku",
+    "town": "Pinecross",
+    "type": "Bug",
+    "local_badge": 2,
+    "global_bit": 57,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_03",
+    "region": "hokuriku",
+    "town": "Glasslake",
+    "type": "Water",
+    "local_badge": 3,
+    "global_bit": 58,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_04",
+    "region": "hokuriku",
+    "town": "Thunderpass",
+    "type": "Electric",
+    "local_badge": 4,
+    "global_bit": 59,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_05",
+    "region": "hokuriku",
+    "town": "Old Quarry",
+    "type": "Rock",
+    "local_badge": 5,
+    "global_bit": 60,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_06",
+    "region": "hokuriku",
+    "town": "Cloudrest",
+    "type": "Flying",
+    "local_badge": 6,
+    "global_bit": 61,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_07",
+    "region": "hokuriku",
+    "town": "Starfall",
+    "type": "Psychic",
+    "local_badge": 7,
+    "global_bit": 62,
+    "status": "planned"
+  },
+  {
+    "id": "hokuriku_gym_08",
+    "region": "hokuriku",
+    "town": "Ridgehaven",
+    "type": "Ground",
+    "local_badge": 8,
+    "global_bit": 63,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_01",
+    "region": "sanin",
+    "town": "Reedport",
+    "type": "Water",
+    "local_badge": 1,
+    "global_bit": 64,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_02",
+    "region": "sanin",
+    "town": "Foxglade",
+    "type": "Dark",
+    "local_badge": 2,
+    "global_bit": 65,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_03",
+    "region": "sanin",
+    "town": "Old Shrine",
+    "type": "Ghost",
+    "local_badge": 3,
+    "global_bit": 66,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_04",
+    "region": "sanin",
+    "town": "Mistwood",
+    "type": "Bug",
+    "local_badge": 4,
+    "global_bit": 67,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_05",
+    "region": "sanin",
+    "town": "Sandbar",
+    "type": "Ground",
+    "local_badge": 5,
+    "global_bit": 68,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_06",
+    "region": "sanin",
+    "town": "Silverbrook",
+    "type": "Steel",
+    "local_badge": 6,
+    "global_bit": 69,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_07",
+    "region": "sanin",
+    "town": "Lantern Town",
+    "type": "Fire",
+    "local_badge": 7,
+    "global_bit": 70,
+    "status": "planned"
+  },
+  {
+    "id": "sanin_gym_08",
+    "region": "sanin",
+    "town": "Westwatch",
+    "type": "Poison",
+    "local_badge": 8,
+    "global_bit": 71,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_01",
+    "region": "shikoku",
+    "town": "Petalport",
+    "type": "Fairy",
+    "local_badge": 1,
+    "global_bit": 72,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_02",
+    "region": "shikoku",
+    "town": "Pilgrim's Rest",
+    "type": "Fighting",
+    "local_badge": 2,
+    "global_bit": 73,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_03",
+    "region": "shikoku",
+    "town": "Mossbridge",
+    "type": "Grass",
+    "local_badge": 3,
+    "global_bit": 74,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_04",
+    "region": "shikoku",
+    "town": "Sunorchard",
+    "type": "Fire",
+    "local_badge": 4,
+    "global_bit": 75,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_05",
+    "region": "shikoku",
+    "town": "Windward",
+    "type": "Flying",
+    "local_badge": 5,
+    "global_bit": 76,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_06",
+    "region": "shikoku",
+    "town": "Amber Cape",
+    "type": "Rock",
+    "local_badge": 6,
+    "global_bit": 77,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_07",
+    "region": "shikoku",
+    "town": "Lotuswell",
+    "type": "Psychic",
+    "local_badge": 7,
+    "global_bit": 78,
+    "status": "planned"
+  },
+  {
+    "id": "shikoku_gym_08",
+    "region": "shikoku",
+    "town": "Tidewatch",
+    "type": "Water",
+    "local_badge": 8,
+    "global_bit": 79,
+    "status": "planned"
+  }
+]

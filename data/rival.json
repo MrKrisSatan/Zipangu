@@ -1,0 +1,141 @@
+{
+  "id": "dyanari",
+  "status": "planned",
+  "name": "Dyanari",
+  "age": 17,
+  "mother": "Ariana",
+  "father": "Daichi",
+  "hair": "fiery red",
+  "eyes": "emerald green",
+  "origin": "Ariana incorporated Mew DNA into her developing embryo under Black Rose Protocol; fictional premise",
+  "starter": {
+    "species": "Cleffa",
+    "form": "zip:eclipse_cleffa",
+    "types": [
+      "Dark",
+      "Fairy"
+    ],
+    "level": 5,
+    "status": "planned",
+    "fallback": "ordinary Cleffa in development builds only"
+  },
+  "stage_thresholds": [
+    {
+      "id": "first_meeting",
+      "min_seals": 0
+    },
+    {
+      "id": "cracks",
+      "min_seals": 1
+    },
+    {
+      "id": "black_rose",
+      "min_seals": 4
+    },
+    {
+      "id": "defiance",
+      "min_seals": 8
+    },
+    {
+      "id": "choice",
+      "min_seals": 10
+    }
+  ],
+  "relationship": {
+    "min": -3,
+    "max": 3,
+    "initial": 0,
+    "choices": {
+      "respect": 1,
+      "challenge": 0,
+      "dismiss": -1
+    },
+    "never_gates_main_story": true,
+    "bond_system": "data/social.json; independent disposition and rank; neither gates story"
+  },
+  "battle": {
+    "min_ace_by_local_badges": [
+      5,
+      14,
+      18,
+      22,
+      26,
+      30,
+      34,
+      39,
+      45
+    ],
+    "max_level": 100,
+    "team_size_by_ace": [
+      [
+        5,
+        2
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        30,
+        4
+      ],
+      [
+        50,
+        5
+      ],
+      [
+        80,
+        6
+      ]
+    ],
+    "only_legal_moves_and_items": true,
+    "loss_advances_story": true
+  },
+  "regional_encounters": {
+    "kanto": "Saffron League sponsorship and Ariana’s corporate links",
+    "johto": "Goldenrod relay and records of Ariana’s old Rocket unit",
+    "hoenn": "Weather platform double battle",
+    "sinnoh": "Research annex and Black Rose genetic records",
+    "sevii": "Missing ferry and rescued Pokémon",
+    "almia": "Ranger compound, trust versus conditioning",
+    "oshu": "Snowbound aid convoy",
+    "hokuriku": "Aegis checkpoint and proposed weaponisation",
+    "sanin": "Broadcast archive and fabricated heroic biography",
+    "shikoku": "Pilgrimage route evacuation"
+  },
+  "team_candidates": [
+    "Clefable (Eclipse form)",
+    "Mew",
+    "Houndoom",
+    "Lucario",
+    "Milotic",
+    "Garchomp"
+  ],
+  "postgame": [
+    "grand_league",
+    "repeatable_rematch",
+    "black_rose_records_quest"
+  ],
+  "assets": [
+    "overworld_walk_run",
+    "battle_portrait",
+    "battle_entry",
+    "cutscene_poses",
+    "trainer_card",
+    "optional_disguise",
+    "follower_eclipse_cleffa_line"
+  ],
+  "no_exclusive_capture_lock": true,
+  "mew": {
+    "species": "Mew",
+    "required_in_full_team": true,
+    "earliest_stage": "defiance",
+    "minimum_ace_level": 50,
+    "must_reveal_bond_scene": true,
+    "acquisition": "Mew voluntarily joins Dyanari after she frees it from a Rainbow Rocket research facility; proposed scene, independent of region order.",
+    "player_acquisition": "Separate repeatable-access mythical expedition in a protected sanctuary; no dependence on Dyanari or her Mew.",
+    "normal_battle_rules": true
+  },
+  "first_meeting_location": "aetheris training arena",
+  "academy_student": true
+}

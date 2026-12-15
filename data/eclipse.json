@@ -1,0 +1,161 @@
+{
+  "status": "planned",
+  "category": "custom_form",
+  "rules": {
+    "all_forms_directly_catchable": true,
+    "wild_and_base_network": true,
+    "no_rival_relationship_gate": true,
+    "no_ending_gate": true,
+    "weather_optional": true,
+    "all_sources_repeatable_or_permanent_alternative": true,
+    "standard_capture_rules": true,
+    "breeding_form_inheritance": "proposed: Eclipse mother or Eclipse parent with Ditto passes form; audit engine and document exceptions",
+    "future_forms_require_coverage": true
+  },
+  "forms": [
+    {
+      "id": "zip:eclipse_cleffa",
+      "species": "Cleffa",
+      "types": [
+        "Dark",
+        "Fairy"
+      ],
+      "assets_status": "missing",
+      "encounters": [
+        {
+          "id": "eclipse_cleffa_wild",
+          "region": "johto",
+          "location": "Ruins of Alph outskirts",
+          "kind": "wild",
+          "levels": [
+            5,
+            12
+          ],
+          "chance_percent": 2,
+          "weather_bonus_percent": 4,
+          "bonus_weather": [
+            "eclipse",
+            "spectral_mist"
+          ],
+          "available_after_finale": true,
+          "requires_relationship": false,
+          "repeatable": true,
+          "availability": "permanent once local map accessible"
+        },
+        {
+          "id": "eclipse_cleffa_base",
+          "region": "johto",
+          "location": "Abandoned Goldenrod relay containment wing",
+          "kind": "base",
+          "levels": [
+            5,
+            12
+          ],
+          "chance_percent": 10,
+          "weather_bonus_percent": 10,
+          "bonus_weather": [],
+          "available_after_finale": true,
+          "requires_relationship": false,
+          "repeatable": true,
+          "availability": "permanent once local map accessible"
+        }
+      ]
+    },
+    {
+      "id": "zip:eclipse_clefairy",
+      "species": "Clefairy",
+      "types": [
+        "Dark",
+        "Fairy"
+      ],
+      "assets_status": "missing",
+      "encounters": [
+        {
+          "id": "eclipse_clefairy_wild",
+          "region": "kanto",
+          "location": "Mt. Moon lower caverns",
+          "kind": "wild",
+          "levels": [
+            15,
+            28
+          ],
+          "chance_percent": 3,
+          "weather_bonus_percent": 6,
+          "bonus_weather": [
+            "eclipse",
+            "spectral_mist"
+          ],
+          "available_after_finale": true,
+          "requires_relationship": false,
+          "repeatable": true,
+          "availability": "permanent once local map accessible"
+        },
+        {
+          "id": "eclipse_clefairy_base",
+          "region": "sinnoh",
+          "location": "Black Rose research annex",
+          "kind": "base",
+          "levels": [
+            15,
+            28
+          ],
+          "chance_percent": 10,
+          "weather_bonus_percent": 10,
+          "bonus_weather": [],
+          "available_after_finale": true,
+          "requires_relationship": false,
+          "repeatable": true,
+          "availability": "permanent once local map accessible"
+        }
+      ]
+    },
+    {
+      "id": "zip:eclipse_clefable",
+      "species": "Clefable",
+      "types": [
+        "Dark",
+        "Fairy"
+      ],
+      "assets_status": "missing",
+      "encounters": [
+        {
+          "id": "eclipse_clefable_wild",
+          "region": "sinnoh",
+          "location": "Mt. Coronet secluded chamber",
+          "kind": "wild",
+          "levels": [
+            35,
+            50
+          ],
+          "chance_percent": 1,
+          "weather_bonus_percent": 2,
+          "bonus_weather": [
+            "eclipse",
+            "spectral_mist"
+          ],
+          "available_after_finale": true,
+          "requires_relationship": false,
+          "repeatable": true,
+          "availability": "permanent once local map accessible"
+        },
+        {
+          "id": "eclipse_clefable_base",
+          "region": "kanto",
+          "location": "Prism containment wing",
+          "kind": "base",
+          "levels": [
+            35,
+            50
+          ],
+          "chance_percent": 5,
+          "weather_bonus_percent": 5,
+          "bonus_weather": [],
+          "available_after_finale": true,
+          "requires_relationship": false,
+          "repeatable": true,
+          "availability": "permanent once local map accessible"
+        }
+      ]
+    }
+  ]
+}

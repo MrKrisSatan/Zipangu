@@ -1,0 +1,55 @@
+v7 host validation only — 14 December 2026
+PASS: 10 regions, 80 gym IDs, connected travel graph, 22 weather states, 18 types, 4 proposed Fakemon. Design data only.
+test_all_lessons_both_orders (test_academy.AcademyTests.test_all_lessons_both_orders) ... ok
+test_all_links (test_academy.AcademyTests.test_all_links) ... ok
+test_badge_gate_and_call (test_academy.AcademyTests.test_badge_gate_and_call) ... ok
+test_bond (test_academy.AcademyTests.test_bond) ... ok
+test_bond_cap (test_academy.AcademyTests.test_bond_cap) ... ok
+test_reward_atomic (test_academy.AcademyTests.test_reward_atomic) ... ok
+test_starter (test_academy.AcademyTests.test_starter) ... ok
+test_gate (test_client.ClientTests.test_gate) ... ok
+test_layout (test_client.ClientTests.test_layout) ... ok
+test_milestone_order (test_client.ClientTests.test_milestone_order) ... ok
+test_platform_contract (test_client.ClientTests.test_platform_contract) ... ok
+test_regions_preserved (test_client.ClientTests.test_regions_preserved) ... ok
+test_save (test_client.ClientTests.test_save) ... ok
+test_touch_letterbox (test_client.ClientTests.test_touch_letterbox) ... ok
+test_unknown_rom (test_client.ClientTests.test_unknown_rom) ... ok
+test_ball (test_design.DesignTests.test_ball) ... ok
+test_damage (test_design.DesignTests.test_damage) ... ok
+test_manifests (test_design.DesignTests.test_manifests) ... ok
+test_progression (test_design.DesignTests.test_progression) ... ok
+test_snow_and_hail (test_design.DesignTests.test_snow_and_hail) ... ok
+test_weather_chip (test_design.DesignTests.test_weather_chip) ... ok
+test_weather_protection (test_design.DesignTests.test_weather_protection) ... ok
+test_form_coverage (test_eclipse.EclipseTests.test_form_coverage) ... ok
+test_mew_gate (test_eclipse.EclipseTests.test_mew_gate) ... ok
+test_permanent_capture (test_eclipse.EclipseTests.test_permanent_capture) ... ok
+test_rival_roster (test_eclipse.EclipseTests.test_rival_roster) ... ok
+test_weather_bonus (test_eclipse.EclipseTests.test_weather_bonus) ... ok
+test_enrol (test_living_world.LivingWorldTests.test_enrol) ... ok
+test_front_crossing (test_living_world.LivingWorldTests.test_front_crossing) ... ok
+test_offline (test_living_world.LivingWorldTests.test_offline) ... ok
+test_overlap (test_living_world.LivingWorldTests.test_overlap) ... ok
+test_scaling (test_living_world.LivingWorldTests.test_scaling) ... ok
+test_services (test_living_world.LivingWorldTests.test_services) ... ok
+test_finale_independent (test_rival.RivalTests.test_finale_independent) ... ok
+test_intro_once (test_rival.RivalTests.test_intro_once) ... ok
+test_region_coverage (test_rival.RivalTests.test_region_coverage) ... ok
+test_relationship_idempotent (test_rival.RivalTests.test_relationship_idempotent) ... ok
+test_scaling (test_rival.RivalTests.test_scaling) ... ok
+test_stage_thresholds_every_subset (test_rival.RivalTests.test_stage_thresholds_every_subset) ... ok
+test_any_origin_order (test_story_cosmetics.StoryCosmeticsTests.test_any_origin_order) ... ok
+test_bad_seal (test_story_cosmetics.StoryCosmeticsTests.test_bad_seal) ... ok
+test_equip_and_disguise (test_story_cosmetics.StoryCosmeticsTests.test_equip_and_disguise) ... ok
+test_purchase (test_story_cosmetics.StoryCosmeticsTests.test_purchase) ... ok
+test_shop_manifest (test_story_cosmetics.StoryCosmeticsTests.test_shop_manifest) ... ok
+test_story_manifest (test_story_cosmetics.StoryCosmeticsTests.test_story_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.031s
+
+OK
+
+Preservation audit: 17 original campaign manifest/reference files byte-for-byte unchanged.
+No Godot, APK, ROM, actual device or runtime tests performed.

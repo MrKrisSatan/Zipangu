@@ -1,0 +1,137 @@
+[
+  {
+    "id": "M0",
+    "title": "Toolchain and synthetic baseline",
+    "status": "planned",
+    "depends_on": [],
+    "native_acceptance": "Pinned toolchain, existing design tests, synthetic Godot build; dependency/licence audit."
+  },
+  {
+    "id": "M0A",
+    "title": "Desktop and Android display/input spike",
+    "status": "planned",
+    "depends_on": [
+      "M0"
+    ],
+    "native_acceptance": "Desktop single/split/dual windows, Android arm64 APK, SAF, single touch/controller, physical Thor lower touchscreen and lifecycle; actual device evidence."
+  },
+  {
+    "id": "M0B",
+    "title": "Read-only ROM importer and first native town",
+    "status": "planned",
+    "depends_on": [
+      "M0A"
+    ],
+    "native_acceptance": "Verified HeartGold revision, safe local extraction and IR; render town, collisions, NPC, audio, warp, no source mutation."
+  },
+  {
+    "id": "M1",
+    "title": "Playable academy vertical slice",
+    "status": "planned",
+    "depends_on": [
+      "M0B"
+    ],
+    "v2_acceptance": "Two-region prototype, atomic enrolment, adaptive gym, moving thunderstorm and Weather button",
+    "v3_acceptance": "Two story slices, wardrobe/salon purchase/equip/render/save",
+    "v4_acceptance": "First meeting in either prototype origin; loss/win and save/reload; one rival battle",
+    "v5_acceptance": "Prototype one repeatable Eclipse wild encounter and one base encounter; verify capture/save/reload",
+    "v6_acceptance": "Academy intro, starter, Dyanari battle, two sky routes, first badge call, required lesson and field-tool use, one bond event and save/reload"
+  },
+  {
+    "id": "M2",
+    "title": "Native state, save, performance and coverage audit",
+    "status": "planned",
+    "depends_on": [
+      "M1"
+    ],
+    "v2_acceptance": "Audit persistent weather/NPC/event state and transaction safety",
+    "v3_acceptance": "Story evidence/ownership and graphics budget audit",
+    "v4_acceptance": "Audit rival identity, event ledger, team roster, form ID, relationship save data",
+    "v5_acceptance": "Audit stable form IDs, persistent encounter state, Mew bond flag and save data",
+    "v6_acceptance": "Audit academy starter, 80 lesson bits, call queue, tool unlocks, bond ledger, schedule and island map memory",
+    "native_acceptance": "Atomic save/migration/fault injection, PC 1800, command dedup, display recovery, performance and asset coverage."
+  },
+  {
+    "id": "M3",
+    "title": "Official species and asset pipeline",
+    "status": "planned",
+    "depends_on": [
+      "M2"
+    ],
+    "v4_acceptance": "Complete Eclipse Cleffa evolution line assets and acquisition; development fallback only",
+    "v5_acceptance": "Full assets and direct capture routes for all Eclipse forms; normal form remains obtainable"
+  },
+  {
+    "id": "M4",
+    "title": "Modern battle mechanics and weather",
+    "status": "planned",
+    "depends_on": [
+      "M3"
+    ],
+    "v2_acceptance": "Connect weather fronts to battle snapshots"
+  },
+  {
+    "id": "M5",
+    "title": "World connectivity and scaling",
+    "status": "planned",
+    "depends_on": [
+      "M4"
+    ],
+    "v2_acceptance": "Transport services, regional journeys, quest journal and NPC trainers",
+    "v3_acceptance": "Story journal and wardrobe menu",
+    "v4_acceptance": "Integrate travel, trainer simulation, battle scaling and no duplicate NPC instances",
+    "v5_acceptance": "Integrate weather bonus without making weather mandatory; permanent post-clear base access",
+    "v6_acceptance": "All ten reciprocal sky links, safe returns, class gate and field action checks, timetable and UI"
+  },
+  {
+    "id": "M6",
+    "title": "Six established regions",
+    "status": "planned",
+    "depends_on": [
+      "M5"
+    ],
+    "v2_acceptance": "Ten-years-later established maps, new tilesets, schedules and public events",
+    "v3_acceptance": "Six regional investigations and shops",
+    "v4_acceptance": "Six regional rival encounters",
+    "v5_acceptance": "Script Mew voluntarily joining Dyanari; any-order reveal, no relationship gate",
+    "v6_acceptance": "Academy tilesets, faculty, lessons and student schedules; first investigation stages"
+  },
+  {
+    "id": "M7",
+    "title": "Four original regions and story",
+    "status": "planned",
+    "depends_on": [
+      "M6"
+    ],
+    "v2_acceptance": "New campaigns, original tilesets, guilds and companions",
+    "v3_acceptance": "Four investigations and shops, brothers/Giovanni finale",
+    "v4_acceptance": "Four regional encounters, Black Rose revelations and Ariana confrontation",
+    "v6_acceptance": "All 80 lessons, campus conspiracy stages and Dyanari integration"
+  },
+  {
+    "id": "M8",
+    "title": "Completion and polish",
+    "status": "planned",
+    "depends_on": [
+      "M7"
+    ],
+    "v2_acceptance": "Economy, NPC ladders, recurring events and solo completion",
+    "v3_acceptance": "All endings, all cosmetic contexts, no capture softlocks",
+    "v4_acceptance": "Legal teams, postgame rematches and availability; all relationship routes",
+    "v5_acceptance": "Check all Eclipse captures and independent player Mew acquisition; full rival roster includes Mew",
+    "v6_acceptance": "All bond paths, reward alternatives, catch-up and traversal without HMs; no missed rewards"
+  },
+  {
+    "id": "M9",
+    "title": "Release validation",
+    "status": "planned",
+    "depends_on": [
+      "M8"
+    ],
+    "v3_acceptance": "All origins and ending/cosmetic verification",
+    "v4_acceptance": "All origins and seal orders; no rival softlocks, native desktop and Android verification",
+    "v5_acceptance": "Test all three endings, weather states and repeat captures in native client",
+    "v6_acceptance": "Native-client test all first destinations, 80 badge-class transactions and all endings with accessible campus",
+    "native_acceptance": "Windows and Bazzite exports, Android arm64 APK, physical Thor dual screen, single screen touch/controller, cross-save, full offline play and provenance audit."
+  }
+]

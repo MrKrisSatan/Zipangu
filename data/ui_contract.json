@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "tabs": [
+    "party",
+    "bag",
+    "map",
+    "weather",
+    "dex",
+    "academy",
+    "contacts",
+    "quests",
+    "trainer",
+    "settings"
+  ],
+  "battle_actions": [
+    "fight",
+    "bag",
+    "switch",
+    "run",
+    "target"
+  ],
+  "roles": [
+    "primary",
+    "secondary"
+  ],
+  "contexts": [
+    "field",
+    "battle",
+    "dialogue",
+    "menu",
+    "import",
+    "pause"
+  ],
+  "input_sources": [
+    "touch",
+    "controller",
+    "keyboard",
+    "mouse"
+  ],
+  "command_required": [
+    "id",
+    "session_id",
+    "view_revision",
+    "context",
+    "action",
+    "payload",
+    "source"
+  ],
+  "notification_policy": "safe_field_only",
+  "touch_target_dp_proposed": 48,
+  "screen_loss": "reflow_preserve_state",
+  "controller_focus": "one_dispatch"
+}

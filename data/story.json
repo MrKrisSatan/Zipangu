@@ -1,0 +1,343 @@
+{
+  "version": 6,
+  "status": "planned",
+  "years_after_hgss": 10,
+  "antagonist": "Team Rainbow Rocket",
+  "working_campaign_title": "Conspiracy of Brothers",
+  "canon_policy": "Original non-canon sequel; Giovanni as hidden patron, not asserted father of the brothers; no required multiverse.",
+  "brothers": [
+    {
+      "id": "christopher",
+      "name": "Christopher",
+      "domain": "Politics and commerce",
+      "front": "Rainbow Foundation",
+      "secret": "monopolies, League bribery and transport contracts"
+    },
+    {
+      "id": "matthew",
+      "name": "Matthew",
+      "domain": "Agriculture and Pokémon welfare",
+      "front": "Verdant Trust",
+      "secret": "rationing, coerced breeding and habitat control"
+    },
+    {
+      "id": "michael",
+      "name": "Michael",
+      "domain": "Military and security",
+      "front": "Aegis Security",
+      "secret": "private checkpoints, confiscation and enforcement"
+    },
+    {
+      "id": "brandon",
+      "name": "Brandon",
+      "domain": "Science and technology",
+      "front": "Prism Laboratories",
+      "secret": "transformation experiments and climate control"
+    }
+  ],
+  "origin_rules": {
+    "any_region": true,
+    "local_prologue": true,
+    "global_order_independent": true,
+    "local_badges_independent": true,
+    "initial_location": "aetheris",
+    "local_prologue_after_academy": true
+  },
+  "arcs": [
+    {
+      "region": "kanto",
+      "id": "rr_kanto",
+      "title": "The Price of Peace",
+      "brother": "christopher",
+      "location": "Saffron financial district / Celadon",
+      "hook": "Aid shipments conceal Rocket procurement",
+      "task": "Audit cargo with an independent reporter",
+      "dungeon": "Saffron records vault",
+      "boss": "Rainbow finance director",
+      "resolution": "Open the records; legitimate shops remain open",
+      "evidence": "payments to all four fronts",
+      "seal": "kanto_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "johto",
+      "id": "rr_johto",
+      "title": "Echoes of the R",
+      "brother": "brandon",
+      "location": "Goldenrod / Ecruteak / Ruins of Alph",
+      "hook": "Old Rocket equipment reappears near sacred sites",
+      "task": "Decode radio signals and recover shrine records",
+      "dungeon": "Abandoned relay beneath Goldenrod",
+      "boss": "Rocket restoration commander",
+      "resolution": "Free captives and restore communications",
+      "evidence": "resonance readings and the old Rocket mark",
+      "seal": "johto_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "hoenn",
+      "id": "rr_hoenn",
+      "title": "A Sea of Red and Blue",
+      "brother": "brandon",
+      "location": "Slateport / Weather Institute",
+      "hook": "Magma and Aqua remnants sabotage natural fronts",
+      "task": "Escort researchers and track a moving storm",
+      "dungeon": "Offshore weather platform",
+      "boss": "Rival Magma and Aqua captains",
+      "resolution": "Disable artificial storm pulses; natural weather continues",
+      "evidence": "climate relay plans",
+      "seal": "hoenn_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "sinnoh",
+      "id": "rr_sinnoh",
+      "title": "The Shape of Creation",
+      "brother": "brandon",
+      "location": "Veilstone / Mt Coronet",
+      "hook": "Galactic veterans seek a legendary resonance",
+      "task": "Investigate observatories with local researchers",
+      "dungeon": "Mountain research annex",
+      "boss": "Galactic division scientist",
+      "resolution": "Release experimental Pokémon and preserve ruins",
+      "evidence": "Mega Catalyst experiment log",
+      "seal": "sinnoh_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "sevii",
+      "id": "rr_sevii",
+      "title": "The Ships That Never Return",
+      "brother": "christopher",
+      "location": "Sevii harbours",
+      "hook": "Missing vessels and falsified manifests",
+      "task": "Board a ship and trace the missing crew",
+      "dungeon": "Hidden maritime depot",
+      "boss": "Rocket smuggling captain",
+      "resolution": "Rescue crew and restore ferries",
+      "evidence": "shipping ledger and cross-region contacts",
+      "seal": "sevii_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "almia",
+      "id": "rr_almia",
+      "title": "A Uniform of Good Intentions",
+      "brother": "matthew",
+      "location": "Ranger Union / Boyleland",
+      "hook": "Welfare foundation is taking custody of wild Pokémon",
+      "task": "Work alongside independent Rangers",
+      "dungeon": "Verdant rehabilitation compound",
+      "boss": "Verdant field director",
+      "resolution": "Return Pokémon and fund independent care",
+      "evidence": "conditioning records",
+      "seal": "almia_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "oshu",
+      "id": "rr_oshu",
+      "title": "The Winter Bread",
+      "brother": "matthew",
+      "location": "Frostgate / Northwatch",
+      "hook": "Remote communities depend on monopolised supplies",
+      "task": "Deliver aid and investigate a warehouse",
+      "dungeon": "Snowbound distribution centre",
+      "boss": "Verdant regional overseer",
+      "resolution": "Break supply monopoly while preserving emergency relief",
+      "evidence": "rationing contracts",
+      "seal": "oshu_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "hokuriku",
+      "id": "rr_hokuriku",
+      "title": "The Iron Covenant",
+      "brother": "michael",
+      "location": "Coppervale / Thunderpass",
+      "hook": "Aegis controls mines and border tunnels",
+      "task": "Help workers and inspect a freight convoy",
+      "dungeon": "Armoured quarry compound",
+      "boss": "Aegis regional commander",
+      "resolution": "Reopen safe transport and release seized Pokémon",
+      "evidence": "private security orders",
+      "seal": "hokuriku_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "sanin",
+      "id": "rr_sanin",
+      "title": "The Gospel of the Rainbow",
+      "brother": "christopher",
+      "location": "Old Shrine / Lantern Town",
+      "hook": "Foundation propaganda rewrites regional history",
+      "task": "Compare testimony and recovered historical records",
+      "dungeon": "Broadcast archive beneath a shrine estate",
+      "boss": "Foundation media chief",
+      "resolution": "Expose false accounts and protect witnesses",
+      "evidence": "signed political agreements",
+      "seal": "sanin_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    },
+    {
+      "region": "shikoku",
+      "id": "rr_shikoku",
+      "title": "The Island of Promises",
+      "brother": "michael",
+      "location": "Petalport / Pilgrim’s Rest",
+      "hook": "Security forces occupy pilgrimage routes under emergency powers",
+      "task": "Escort pilgrims and find peaceful access",
+      "dungeon": "Coastal Aegis command post",
+      "boss": "Aegis expedition commander",
+      "resolution": "End emergency rule and restore pilgrim routes",
+      "evidence": "orders connecting the four brothers",
+      "seal": "shikoku_seal",
+      "requires_regions": [],
+      "steps": [
+        "discover",
+        "investigate",
+        "infiltrate",
+        "battle",
+        "resolve"
+      ],
+      "status": "planned"
+    }
+  ],
+  "acts": [
+    {
+      "min_seals": 0,
+      "id": "prologue"
+    },
+    {
+      "min_seals": 1,
+      "id": "cracks"
+    },
+    {
+      "min_seals": 4,
+      "id": "rainbow_reveal"
+    },
+    {
+      "min_seals": 8,
+      "id": "brothers_divided"
+    },
+    {
+      "min_seals": 10,
+      "id": "finale"
+    }
+  ],
+  "finale": {
+    "location": "New underground complex below Indigo Plateau, separate from League access",
+    "requires_seals": [
+      "almia",
+      "hoenn",
+      "hokuriku",
+      "johto",
+      "kanto",
+      "oshu",
+      "sanin",
+      "sevii",
+      "shikoku",
+      "sinnoh"
+    ],
+    "encounters": [
+      "christopher",
+      "matthew",
+      "michael",
+      "brandon",
+      "giovanni"
+    ],
+    "choices": [
+      "liberator",
+      "new_order",
+      "watcher"
+    ],
+    "mandatory_capture_access_preserved": true,
+    "rival_role": "Dyanari independently rejects Ariana’s control; relationship changes cooperation and epilogue, not eligibility or player ending choice."
+  },
+  "postgame": [
+    "rocket_remnants",
+    "independent_guild_reconstruction",
+    "brother_rematches_where_narratively_valid",
+    "grand_league",
+    "legendary_research",
+    "dyanari_grand_league_and_repeatable_rematches"
+  ],
+  "rival": "dyanari",
+  "black_rose_v5": {
+    "mew_bond": "At eight seals, after defiance, Dyanari independently frees Mew from a mobile Prism research wing. Mew chooses to accompany her. Use accessible hub/annex in any region; no dependence on friendship or battle outcome.",
+    "eclipse_experiments": "Persistent escaped and contained Eclipse Pokémon populations; no finale/ending removes access."
+  },
+  "academy_plot": "Aetheris is a covert Rainbow Rocket recruitment and conditioning centre, funded by the four brothers. Reveal alongside regional seals; preserve existing finale and endings."
+}

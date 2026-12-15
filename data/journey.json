@@ -1,0 +1,31 @@
+{
+  "story_years_after_hgss": 10,
+  "starter_level": 5,
+  "starter_claim": "once_per_region_on_enrolment",
+  "deposit": "atomic_all_party_preserve_held_items",
+  "withdraw_immediately": true,
+  "global_badges_scale_gyms": false,
+  "local_ace_floors": [
+    14,
+    18,
+    22,
+    26,
+    30,
+    34,
+    39,
+    45
+  ],
+  "party_highest_includes_fainted": true,
+  "exclude_eggs": true,
+  "max_level": 100,
+  "high_level_team_thresholds": {
+    "30": 4,
+    "50": 5,
+    "80": 6
+  },
+  "status": "planned",
+  "initial_location": "aetheris",
+  "academy_starter_claim": "once_per_save",
+  "first_region_choice_after_academy": true,
+  "class_required_before_next_badge": true
+}

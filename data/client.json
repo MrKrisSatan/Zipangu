@@ -1,0 +1,40 @@
+{
+  "status": "planned",
+  "engine": "Godot 4 stable; pin at M0",
+  "language": "GDScript",
+  "android_bridge": "Kotlin plugin v2",
+  "platforms": [
+    "windows_x64",
+    "linux_x64_bazzite",
+    "android_arm64"
+  ],
+  "min_android_api_proposed": 30,
+  "offline": true,
+  "authority": "one_state_store",
+  "modes": [
+    "single",
+    "split_stacked",
+    "split_side_by_side",
+    "desktop_dual_window",
+    "android_physical_dual"
+  ],
+  "fallback": "single",
+  "touch": true,
+  "controller": true,
+  "keyboard_mouse": true,
+  "primary_role": "gameplay",
+  "secondary_role": "pokegear",
+  "save_schema": 1,
+  "fps_targets": [
+    30,
+    60
+  ],
+  "device_gates": [
+    "thor_stock_physical_touch",
+    "android_single_touch",
+    "android_controller",
+    "windows_dual_window",
+    "bazzite",
+    "cross_save"
+  ]
+}

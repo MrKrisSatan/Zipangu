@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "command",
+  "type": "object",
+  "required": [
+    "id",
+    "session_id",
+    "view_revision",
+    "context",
+    "action",
+    "payload",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "view_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "context": {
+      "enum": [
+        "field",
+        "battle",
+        "dialogue",
+        "menu",
+        "import",
+        "pause"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object"
+    },
+    "source": {
+      "enum": [
+        "touch",
+        "controller",
+        "keyboard",
+        "mouse"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

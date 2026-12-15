@@ -1,0 +1,798 @@
+{
+  "version": 3,
+  "status": "planned",
+  "slots": [
+    "hair",
+    "headwear",
+    "top",
+    "bottom",
+    "outfit",
+    "footwear",
+    "bag",
+    "accessory"
+  ],
+  "base_options": {
+    "body_styles": [
+      "classic_a",
+      "classic_b"
+    ],
+    "skin_tones": [
+      "light",
+      "medium",
+      "deep"
+    ],
+    "hair_colours": [
+      "black",
+      "brown",
+      "blonde",
+      "red",
+      "grey"
+    ],
+    "eye_colours": [
+      "brown",
+      "blue",
+      "green",
+      "grey"
+    ]
+  },
+  "appearance_defaults": {
+    "hair": "hair_default",
+    "headwear": "headwear_none",
+    "top": "top_default",
+    "bottom": "bottom_default",
+    "outfit": "outfit_none",
+    "footwear": "footwear_default",
+    "bag": "bag_default",
+    "accessory": "accessory_none"
+  },
+  "items": [
+    {
+      "id": "hair_default",
+      "name": "Classic cut",
+      "slot": "hair",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "black",
+        "brown",
+        "blonde",
+        "red",
+        "grey"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "hair_short",
+      "name": "Short crop",
+      "slot": "hair",
+      "price": 600,
+      "unlock": "shop",
+      "palette_variants": [
+        "black",
+        "brown",
+        "blonde",
+        "red",
+        "grey"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "hair_long",
+      "name": "Long hair",
+      "slot": "hair",
+      "price": 900,
+      "unlock": "shop",
+      "palette_variants": [
+        "black",
+        "brown",
+        "blonde",
+        "red",
+        "grey"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "hair_ponytail",
+      "name": "Ponytail",
+      "slot": "hair",
+      "price": 900,
+      "unlock": "shop",
+      "palette_variants": [
+        "black",
+        "brown",
+        "blonde",
+        "red",
+        "grey"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "hair_braided",
+      "name": "Braids",
+      "slot": "hair",
+      "price": 1200,
+      "unlock": "shop",
+      "palette_variants": [
+        "black",
+        "brown",
+        "blonde",
+        "red",
+        "grey"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "headwear_none",
+      "name": "No hat",
+      "slot": "headwear",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "trainer_cap",
+      "name": "Trainer cap",
+      "slot": "headwear",
+      "price": 800,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "winter_hat",
+      "name": "Knitted winter hat",
+      "slot": "headwear",
+      "price": 1200,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "top_default",
+      "name": "Trainer jacket",
+      "slot": "top",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "top_hoodie",
+      "name": "Travel hoodie",
+      "slot": "top",
+      "price": 1800,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "top_ranger",
+      "name": "Ranger jacket",
+      "slot": "top",
+      "price": 2400,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "bottom_default",
+      "name": "Travel trousers",
+      "slot": "bottom",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "bottom_shorts",
+      "name": "Explorer shorts",
+      "slot": "bottom",
+      "price": 900,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "bottom_skirt",
+      "name": "Pleated skirt",
+      "slot": "bottom",
+      "price": 1300,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "outfit_none",
+      "name": "Separates",
+      "slot": "outfit",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "kimono",
+      "name": "Festival kimono",
+      "slot": "outfit",
+      "price": 4800,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "raincoat",
+      "name": "Storm coat",
+      "slot": "outfit",
+      "price": 2400,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "snow_gear",
+      "name": "Alpine outfit",
+      "slot": "outfit",
+      "price": 3600,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "sailor",
+      "name": "Sailor outfit",
+      "slot": "outfit",
+      "price": 2600,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "rocket_uniform",
+      "name": "Rainbow Rocket uniform",
+      "slot": "outfit",
+      "price": 0,
+      "unlock": "story_disguise",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "footwear_default",
+      "name": "Trainer shoes",
+      "slot": "footwear",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "boots",
+      "name": "Hiking boots",
+      "slot": "footwear",
+      "price": 1800,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "bag_default",
+      "name": "Trainer bag",
+      "slot": "bag",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "bag_satchel",
+      "name": "Travel satchel",
+      "slot": "bag",
+      "price": 1400,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "accessory_none",
+      "name": "No accessory",
+      "slot": "accessory",
+      "price": 0,
+      "unlock": "default",
+      "palette_variants": [
+        "original"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "scarf",
+      "name": "Travel scarf",
+      "slot": "accessory",
+      "price": 600,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    },
+    {
+      "id": "glasses",
+      "name": "Round glasses",
+      "slot": "accessory",
+      "price": 900,
+      "unlock": "shop",
+      "palette_variants": [
+        "original",
+        "navy",
+        "charcoal",
+        "crimson",
+        "cream"
+      ],
+      "assets": "missing",
+      "status": "planned"
+    }
+  ],
+  "shops": [
+    {
+      "id": "kanto_boutique",
+      "region": "kanto",
+      "location": "Saffron",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "top_hoodie",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "johto_boutique",
+      "region": "johto",
+      "location": "Goldenrod",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "kimono",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "hoenn_boutique",
+      "region": "hoenn",
+      "location": "Slateport",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "sailor",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "sinnoh_boutique",
+      "region": "sinnoh",
+      "location": "Jubilife",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "snow_gear",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "sevii_boutique",
+      "region": "sevii",
+      "location": "One Island",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "sailor",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "almia_boutique",
+      "region": "almia",
+      "location": "Pueltown",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "top_ranger",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "oshu_boutique",
+      "region": "oshu",
+      "location": "Frostgate",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "winter_hat",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "hokuriku_boutique",
+      "region": "hokuriku",
+      "location": "Coppervale",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "boots",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "sanin_boutique",
+      "region": "sanin",
+      "location": "Reedport",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "kimono",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "shikoku_boutique",
+      "region": "shikoku",
+      "location": "Petalport",
+      "stock": [
+        "hair_short",
+        "hair_long",
+        "hair_ponytail",
+        "hair_braided",
+        "trainer_cap",
+        "winter_hat",
+        "top_hoodie",
+        "top_ranger",
+        "bottom_shorts",
+        "bottom_skirt",
+        "kimono",
+        "raincoat",
+        "snow_gear",
+        "sailor",
+        "boots",
+        "bag_satchel",
+        "scarf",
+        "glasses"
+      ],
+      "regional_feature": "raincoat",
+      "services": [
+        "wardrobe",
+        "salon"
+      ],
+      "status": "planned"
+    }
+  ],
+  "currency": "Pokedollars",
+  "cosmetic_only": true,
+  "required_render_contexts": [
+    "walk",
+    "run",
+    "idle",
+    "turn",
+    "bike",
+    "surf",
+    "fish",
+    "field_action",
+    "battle_back",
+    "battle_intro",
+    "trainer_card",
+    "portrait",
+    "cutscene"
+  ],
+  "save_owned_ids": true,
+  "all_styles_available_to_all_body_presets": true,
+  "outfit_masks_slots": [
+    "top",
+    "bottom"
+  ],
+  "story_disguise_temporary": true,
+  "salon_colour_service": {
+    "hair_dye_price": 500,
+    "initial_colour_free": true,
+    "owned_dye_reuse_free": true,
+    "colours": [
+      "black",
+      "brown",
+      "blonde",
+      "red",
+      "grey"
+    ]
+  }
+}

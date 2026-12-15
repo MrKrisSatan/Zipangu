@@ -1,0 +1,680 @@
+{
+  "regions": [
+    {
+      "id": "kanto",
+      "name": "Kanto",
+      "origin": "canon",
+      "start_town": "Pallet Town",
+      "starter_options": [
+        "Bulbasaur",
+        "Charmander",
+        "Squirtle"
+      ],
+      "weather_weights": {
+        "clear": 35,
+        "sun": 25,
+        "rain": 20,
+        "fog": 10,
+        "thunderstorm": 8,
+        "acid_rain": 2
+      },
+      "local_badges": 8,
+      "story_seal": "kanto_seal",
+      "status": "planned",
+      "climate_cell": [
+        7,
+        6
+      ],
+      "transport_hub": "Saffron",
+      "starter_claim_once": true
+    },
+    {
+      "id": "johto",
+      "name": "Johto",
+      "origin": "canon",
+      "start_town": "New Bark Town",
+      "starter_options": [
+        "Chikorita",
+        "Cyndaquil",
+        "Totodile"
+      ],
+      "weather_weights": {
+        "clear": 35,
+        "sun": 20,
+        "rain": 20,
+        "fog": 10,
+        "pollen_storm": 10,
+        "spectral_mist": 4,
+        "eclipse": 1
+      },
+      "local_badges": 8,
+      "story_seal": "johto_seal",
+      "status": "planned",
+      "climate_cell": [
+        5,
+        6
+      ],
+      "transport_hub": "Goldenrod",
+      "starter_claim_once": true
+    },
+    {
+      "id": "hoenn",
+      "name": "Hoenn",
+      "origin": "canon",
+      "start_town": "Littleroot Town",
+      "starter_options": [
+        "Treecko",
+        "Torchic",
+        "Mudkip"
+      ],
+      "weather_weights": {
+        "clear": 25,
+        "sun": 25,
+        "rain": 25,
+        "heatwave": 10,
+        "thunderstorm": 8,
+        "typhoon": 5,
+        "volcanic_ash": 2
+      },
+      "local_badges": 8,
+      "story_seal": "hoenn_seal",
+      "status": "planned",
+      "climate_cell": [
+        1,
+        9
+      ],
+      "transport_hub": "Slateport",
+      "starter_claim_once": true
+    },
+    {
+      "id": "sinnoh",
+      "name": "Sinnoh",
+      "origin": "canon",
+      "start_town": "Twinleaf Town",
+      "starter_options": [
+        "Turtwig",
+        "Chimchar",
+        "Piplup"
+      ],
+      "weather_weights": {
+        "clear": 25,
+        "snow": 25,
+        "hail": 15,
+        "fog": 15,
+        "rain": 10,
+        "blizzard": 8,
+        "aurora": 2
+      },
+      "local_badges": 8,
+      "story_seal": "sinnoh_seal",
+      "status": "planned",
+      "climate_cell": [
+        9,
+        1
+      ],
+      "transport_hub": "Jubilife",
+      "starter_claim_once": true
+    },
+    {
+      "id": "sevii",
+      "name": "Sevii Islands",
+      "origin": "canon",
+      "start_town": "One Island",
+      "starter_options": [
+        "Snivy",
+        "Tepig",
+        "Oshawott"
+      ],
+      "weather_weights": {
+        "clear": 30,
+        "sun": 30,
+        "rain": 25,
+        "thunderstorm": 8,
+        "typhoon": 5,
+        "volcanic_ash": 2
+      },
+      "local_badges": 8,
+      "story_seal": "sevii_seal",
+      "status": "planned",
+      "climate_cell": [
+        8,
+        10
+      ],
+      "transport_hub": "One Island",
+      "starter_claim_once": true
+    },
+    {
+      "id": "almia",
+      "name": "Almia",
+      "origin": "canon",
+      "start_town": "Chicole Village",
+      "starter_options": [
+        "Chespin",
+        "Fennekin",
+        "Froakie"
+      ],
+      "weather_weights": {
+        "clear": 30,
+        "rain": 25,
+        "snow": 20,
+        "thunderstorm": 15,
+        "fog": 8,
+        "aurora": 2
+      },
+      "local_badges": 8,
+      "story_seal": "almia_seal",
+      "status": "planned",
+      "climate_cell": [
+        8,
+        3
+      ],
+      "transport_hub": "Pueltown",
+      "starter_claim_once": true
+    },
+    {
+      "id": "oshu",
+      "name": "Ōshū",
+      "origin": "original",
+      "start_town": "Frostgate",
+      "starter_options": [
+        "Rowlet",
+        "Litten",
+        "Popplio"
+      ],
+      "weather_weights": {
+        "clear": 25,
+        "snow": 30,
+        "hail": 20,
+        "fog": 15,
+        "blizzard": 10
+      },
+      "local_badges": 8,
+      "story_seal": "oshu_seal",
+      "status": "planned",
+      "climate_cell": [
+        7,
+        4
+      ],
+      "transport_hub": "Crane Harbour",
+      "starter_claim_once": true
+    },
+    {
+      "id": "hokuriku",
+      "name": "Hokuriku",
+      "origin": "original",
+      "start_town": "Coppervale",
+      "starter_options": [
+        "Grookey",
+        "Scorbunny",
+        "Sobble"
+      ],
+      "weather_weights": {
+        "clear": 30,
+        "fog": 25,
+        "rain": 20,
+        "snow": 15,
+        "thunderstorm": 8,
+        "meteor_shower": 2
+      },
+      "local_badges": 8,
+      "story_seal": "hokuriku_seal",
+      "status": "planned",
+      "climate_cell": [
+        5,
+        4
+      ],
+      "transport_hub": "Cloudrest",
+      "starter_claim_once": true
+    },
+    {
+      "id": "sanin",
+      "name": "San'in",
+      "origin": "original",
+      "start_town": "Reedport",
+      "starter_options": [
+        "Sprigatito",
+        "Fuecoco",
+        "Quaxly"
+      ],
+      "weather_weights": {
+        "clear": 30,
+        "rain": 25,
+        "fog": 25,
+        "spectral_mist": 12,
+        "pollen_storm": 6,
+        "eclipse": 2
+      },
+      "local_badges": 8,
+      "story_seal": "sanin_seal",
+      "status": "planned",
+      "climate_cell": [
+        3,
+        6
+      ],
+      "transport_hub": "Reedport",
+      "starter_claim_once": true
+    },
+    {
+      "id": "shikoku",
+      "name": "Shikoku",
+      "origin": "original",
+      "start_town": "Petalport",
+      "starter_options": [
+        "Treecko",
+        "Fennekin",
+        "Popplio"
+      ],
+      "weather_weights": {
+        "clear": 30,
+        "sun": 30,
+        "rain": 20,
+        "pollen_storm": 15,
+        "fae_storm": 5
+      },
+      "local_badges": 8,
+      "story_seal": "shikoku_seal",
+      "status": "planned",
+      "climate_cell": [
+        4,
+        8
+      ],
+      "transport_hub": "Petalport",
+      "starter_claim_once": true
+    }
+  ],
+  "links": [
+    {
+      "a": "kanto",
+      "b": "johto",
+      "method": "road_rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "kanto",
+      "b": "sevii",
+      "method": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "kanto",
+      "b": "oshu",
+      "method": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "kanto",
+      "b": "hokuriku",
+      "method": "road_rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "johto",
+      "b": "hokuriku",
+      "method": "road_rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "johto",
+      "b": "sanin",
+      "method": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "johto",
+      "b": "shikoku",
+      "method": "bridge_ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "sanin",
+      "b": "shikoku",
+      "method": "bridge_ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "sanin",
+      "b": "hoenn",
+      "method": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "shikoku",
+      "b": "hoenn",
+      "method": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "hoenn",
+      "b": "sevii",
+      "method": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "oshu",
+      "b": "hokuriku",
+      "method": "road_rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "oshu",
+      "b": "almia",
+      "method": "ferry_rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "a": "almia",
+      "b": "sinnoh",
+      "method": "road_ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    }
+  ],
+  "services": [
+    {
+      "id": "link_0_road",
+      "a": "kanto",
+      "b": "johto",
+      "mode": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_0_rail",
+      "a": "kanto",
+      "b": "johto",
+      "mode": "rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_1_ferry",
+      "a": "kanto",
+      "b": "sevii",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_2_road",
+      "a": "kanto",
+      "b": "oshu",
+      "mode": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_3_road",
+      "a": "kanto",
+      "b": "hokuriku",
+      "mode": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_3_rail",
+      "a": "kanto",
+      "b": "hokuriku",
+      "mode": "rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_4_road",
+      "a": "johto",
+      "b": "hokuriku",
+      "mode": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_4_rail",
+      "a": "johto",
+      "b": "hokuriku",
+      "mode": "rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_5_road",
+      "a": "johto",
+      "b": "sanin",
+      "mode": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_6_bridge",
+      "a": "johto",
+      "b": "shikoku",
+      "mode": "bridge",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_6_ferry",
+      "a": "johto",
+      "b": "shikoku",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_7_bridge",
+      "a": "sanin",
+      "b": "shikoku",
+      "mode": "bridge",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_7_ferry",
+      "a": "sanin",
+      "b": "shikoku",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_8_ferry",
+      "a": "sanin",
+      "b": "hoenn",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_9_ferry",
+      "a": "shikoku",
+      "b": "hoenn",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_10_ferry",
+      "a": "hoenn",
+      "b": "sevii",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_11_road",
+      "a": "oshu",
+      "b": "hokuriku",
+      "mode": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_11_rail",
+      "a": "oshu",
+      "b": "hokuriku",
+      "mode": "rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_12_ferry",
+      "a": "oshu",
+      "b": "almia",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_12_rail",
+      "a": "oshu",
+      "b": "almia",
+      "mode": "rail",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_13_road",
+      "a": "almia",
+      "b": "sinnoh",
+      "mode": "road",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "link_13_ferry",
+      "a": "almia",
+      "b": "sinnoh",
+      "mode": "ferry",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_0",
+      "a": "kanto",
+      "b": "hoenn",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_1",
+      "a": "kanto",
+      "b": "sinnoh",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_2",
+      "a": "johto",
+      "b": "hoenn",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_3",
+      "a": "hoenn",
+      "b": "sinnoh",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_4",
+      "a": "sinnoh",
+      "b": "almia",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_5",
+      "a": "kanto",
+      "b": "sevii",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_6",
+      "a": "oshu",
+      "b": "sinnoh",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_7",
+      "a": "hokuriku",
+      "b": "johto",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    },
+    {
+      "id": "air_8",
+      "a": "sanin",
+      "b": "shikoku",
+      "mode": "air",
+      "bidirectional": true,
+      "zero_badge_access": true,
+      "status": "planned"
+    }
+  ]
+}
