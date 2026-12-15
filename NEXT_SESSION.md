@@ -19,3 +19,6 @@ Read docs 25–26 and the three new data manifests before quest, shop and world 
 
 ## Trainer Constellation amendment
 Read doc 27 and the talent manifest/graph generator. Follow additive talent acceptance fields; implement a small point/XP/effect slice without displacing existing capture/storage and transport work. Run existing host tests including `test_trainer_talent_design.py`. Do not count graph generation as playable progression. Keep old saves, evidence and all physical-device gates.
+
+## Trainer progression amendment
+Read doc 28 and the trainer progression manifest before implementing trainer XP or career mastery. Add small level-up/milestone preview to the existing talent slice; do not displace capture, storage, lab departure or importer work. Run existing host tests including `test_trainer_progression_design.py`. Full reward content, mastery and legacy remain planned until runtime acceptance.
