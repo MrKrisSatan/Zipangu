@@ -54,3 +54,6 @@ The approved design now includes a city-scale floating academy, four Mythical Po
 
 ### Professor's Charizard travel (planned)
 See [doc 23](docs/23_CHARIZARD_TRANSPORT.md): lab-first departure to any region, free Pokégear transport back to Aetheris and safe regional resume. The public airport remains separate. No new client verification claimed.
+
+### Themed original-region gyms (planned)
+[Doc 24](docs/24_THEMED_GYMS.md) defines 32 cross-type themed gym challenges including Kitchen Stadium, with a shared rental/rules system and optional rematches. All 80 badges and mandatory classes remain; the other 48 gyms retain their established identities.
