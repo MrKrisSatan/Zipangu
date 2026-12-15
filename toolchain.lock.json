@@ -1,0 +1,25 @@
+{
+  "godot": "4.8.stable.official.6b1d9928d",
+  "release": "4.8-stable",
+  "win64_sha256": "a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001",
+  "templates_sha256": "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78",
+  "git": "2.56.0.windows.4",
+  "python": "3.12.14",
+  "android": {
+    "jdk": "Temurin 17.0.21.1+2",
+    "command_line_tools": "12.0",
+    "min_sdk": 30,
+    "target_sdk": 36,
+    "build_tools": "36.1.0",
+    "ndk": "29.0.14206865",
+    "cmake": "3.22.1",
+    "gradle": "8.14.5",
+    "agp": "8.13.2",
+    "kotlin": "2.1.21",
+    "platform_tools_observed": "37.0.3",
+    "jdk_sha256": "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87",
+    "cli_sha256": "4d6931209eebb1bfb7c7e8b240a6a3cb3ab24479ea294f3539429574b1eec862"
+  },
+  "python_embed": "3.12.10",
+  "python_embed_sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
+}

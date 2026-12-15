@@ -1,0 +1,52 @@
+"""Read-only inventory. Output stays beside the private library, never in content."""
+import json
+import os
+from pathlib import Path
+from tools.preflight import inspect
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def identify(path):
+    result = inspect(path)
+    ext = path.suffix.lower()
+    result.update(label=path.stem, platform={".nds":"DS", ".gba":"GBA", ".3ds":"3DS",
+                  ".nsp":"Switch"}.get(ext, "unknown"), revision=None, language=None,
+                  resources="unsupported", evidence="filename only")
+    if ext in (".nds", ".gba"):
+        with path.open("rb") as f:
+            header = f.read(0x200)
+        ds = ext == ".nds"
+        start, code, rev = (0, 12, 30) if ds else (160, 172, 188)
+        if len(header) < 512:
+            result["evidence"] = "short header"
+            return result
+        product = header[code:code+4]
+        if not product.isalnum() or not product.isupper():
+            result["evidence"] = "invalid code"
+            return result
+        result.update(game_code=product.decode(), revision=header[rev],
+                      language="likely English (regional code E)" if product.endswith(b"E") else None,
+                      evidence="header hints only", resources="DS filesystem untested" if ds else "GBA layout untested")
+    return result
+
+def main():
+    base = ROOT / "private"
+    library = base / "roms"
+    if base.resolve() != base or library.resolve() != library or not library.is_dir():
+        raise SystemExit("Expected a local private/roms directory")
+    entries = []
+    for path in sorted(library.iterdir()):
+        if not path.is_file() or path.is_symlink() or path.resolve().parent != library:
+            continue
+        entries.append(identify(path))
+    target = base / "inventory.json"
+    temp = base / "inventory.json.tmp"
+    with temp.open("x", encoding="utf-8") as f:
+        json.dump(entries, f, indent=2, ensure_ascii=False)
+        f.flush()
+        os.fsync(f.fileno())
+    temp.replace(target)
+    print(len(entries), "local files fingerprinted,", sum(bool(x["candidate"]) for x in entries), "candidate matches, no imports")
+
+if __name__ == "__main__":
+    main()
