@@ -7,6 +7,7 @@ const OUTFITS := {"academy_uniform":"School uniform", "survey_jacket":"Survey ja
 const HATS := {"academy_uniform":"Academy cap","survey_jacket":"Survey hat","raincoat":"Storm hood"}
 const Journey = preload("res://core/journey.gd")
 const Expedition = Journey.Expedition
+const Life = preload("res://core/campus_life.gd")
 var prepare := Callable()
 const SHOP := Vector2i(8,3)
 const PRICE := 2400
@@ -76,7 +77,7 @@ static func can_stand(place: String, p: Vector2i) -> bool:
 	return walkable(p) if place == "garden" else City.walkable(place,p)
 
 static func at_counter(place: String, p: Vector2i) -> bool:
-	return (place == "garden" and p.distance_squared_to(SHOP) <= 1) or (place == "shopping" and p == City.DESK)
+	return (place == "garden" and p.distance_squared_to(SHOP) <= 1) or (place == "shopping" and p == City.DESK) or Life.activity(place,p) == "coat"
 
 static func valid_name(value: Variant) -> bool:
 	if not value is String or value.length() < 1 or value.length() > 14 or value != value.strip_edges():
@@ -113,15 +114,16 @@ static func valid(d: Dictionary) -> bool:
 		return false
 	if d.has("party") and (not d.has("identity") or not d.has("district") or not Trial.valid(d.party)):
 		return false
-	if not Journey.valid(d):
+	if not Journey.valid(d) or not Life.valid(d):
 		return false
 	if d.has("profile"):
 		var funds := 3000 - PRICE if d.profile.coat else 3000
+		funds -= Life.cost(d)
 		if d.has("journey"):
 			funds += Journey.Market.balance(d.journey.market)
 		if d.profile.funds != funds:
 			return false
-	if d.size() != 6+int(d.has("journey"))+int(d.has("profile"))+int(d.has("identity"))+int(d.has("district"))+int(d.has("party")):
+	if d.size() != 6+int(d.has("campus"))+int(d.has("journey"))+int(d.has("profile"))+int(d.has("identity"))+int(d.has("district"))+int(d.has("party")):
 		return false
 	for k in ["x","y","found","steps"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or d[k] < 0 or d[k] > 2147483647 or d[k] != int(d[k]):
@@ -155,6 +157,8 @@ func academy_summary() -> String:
 		Identity.BACKGROUNDS[id.background][0],Identity.AIMS[id.aim][0],note]
 
 func menu_view() -> Dictionary:
+	if practice.get("service") == "campus":
+		return Life.view(practice,data)
 	return Journey.view(practice,data) if practice.has("service") else Trial.view(practice)
 
 func snapshot() -> Dictionary:
@@ -185,6 +189,17 @@ func snapshot() -> Dictionary:
 			route = "Check   ›   "+("Gym" if place in Expedition.GYMS else ("Search grass" if City.grass(place,point) else "Trail camp"))
 	elif place != "garden" and (not data.has("party") or data.has("journey")):
 		task = "Open Map for walking routes."
+	if place in Life.STOPS and place!="garden":
+		task = "Map   ·   Free campus tram"
+	var venue := City.Campus.info(place)
+	if not venue.is_empty():
+		if venue.kind=="street" and not gates.has(point):
+			route = "Check   ›   Street directory"
+		if not gates.has(point) and venue.kind!="street":
+			route = "Check   ›   "+Life.prompt(place,point)
+		task = "Map   ·   Free campus tram"
+		if venue.kind=="bedroom":
+			task = "Check to enrol   ·   Exit south" if not data.has("identity") else "Map   ·   North Academy"
 	if Expedition.pending(data):
 		task = "Lesson due at Founders’ Hall."
 		if place == "hall" and not gates.has(point):
@@ -212,8 +227,15 @@ func apply(c: Command) -> String:
 	var place: String = data.get("district","garden")
 	var here := Vector2i(data.x,data.y)
 	var scene := practice.duplicate(true)
+	var service := Life.activity(place,here) if a=="confirm" and context=="field" else ""
 	var departing := false
-	if scene.has("service"):
+	var admission := false
+	if scene.get("service") == "campus":
+		var result := Life.navigate(scene,a,next,clothes(next))
+		if result=="invalid":
+			return "invalid"
+		admission = result=="admission"
+	elif scene.has("service"):
 		if not Journey.navigate(scene,a,next):
 			return "invalid"
 		departing = next.district != place
@@ -255,8 +277,8 @@ func apply(c: Command) -> String:
 	elif context in ["field","menu"] and not pending_sale and (a == "flight" or (context == "menu" and tab == 6 and a == "confirm")):
 		if not data.has("journey"):
 			line = "Finish Dyanari’s practical and speak to Professor Aster at Celestial Park to register Atlas."
-		elif place == "hall":
-			line = "Atlas needs an open landing spot. Leave Founders’ Hall and call again."
+		elif Life.indoor(place):
+			line = "Atlas needs an open landing spot. Step outside and call again."
 		else:
 			scene = Journey.start("flights",data)
 	elif context == "menu" and tab == 4 and a in ["confirm","records"] and data.get("journey",{}).has("expedition"):
@@ -287,6 +309,8 @@ func apply(c: Command) -> String:
 			study = destination
 		else:
 			return "invalid"
+	elif context in ["field","menu"] and tab == 2 and data.has("profile") and City.region(place)=="" and (a=="tram" or (context=="menu" and a=="confirm" and place!="garden")):
+		scene = Life.start(data,"map")
 	elif context == "menu" and tab == 2 and place == "garden" and a == "confirm" and grid.size() == 2048:
 		var spawn := Vector2i(16,16)
 		if not data.has("profile") or not Town.permits(grid,spawn):
@@ -298,6 +322,10 @@ func apply(c: Command) -> String:
 			return "invalid"
 		if not valid_name(c.payload.get("name")) or c.payload.get("gender") not in GENDERS:
 			return "invalid"
+		next.district = Life.home(c.payload.gender)
+		next.x = 8
+		next.y = 6
+		Life.ensure(next)
 		next.profile = {"name":c.payload.name,"gender":c.payload.gender,"outfit":"academy_uniform","funds":3000,"coat":false}
 	elif pending_sale:
 		if a not in ["confirm","back"]:
@@ -334,10 +362,15 @@ func apply(c: Command) -> String:
 		context = "field"
 	elif context == "field" and data.has("profile") and City.crossing(place,here,a):
 		var gate: Dictionary = City.gates(place)[here]
-		next.district = gate.name
-		next.x = gate.arrival.x
-		next.y = gate.arrival.y
-		next.steps += 1
+		if gate.name in ["male_room","female_room"] and gate.name != Life.home(data.profile.gender):
+			line = "Private room. You’re welcome in the shared halls. Use Map to find your residence."
+		else:
+			if gate.get("campus",false) or not City.Campus.info(gate.name).is_empty():
+				Life.ensure(next)
+			next.district = gate.name
+			next.x = gate.arrival.x
+			next.y = gate.arrival.y
+			next.steps += 1
 		if City.region(place) != "":
 			next.journey.facing = a if DIR.has(a) else City.OUT[gate.port]
 			Expedition.ensure(next)
@@ -358,7 +391,7 @@ func apply(c: Command) -> String:
 		else:
 			scene = Expedition.menu(next,"gym" if place in Expedition.GYMS else "camp")
 			scene.cursor = Expedition.view(scene,next).options.find_custom(func(item): return item.enabled)
-	elif context == "field" and a == "confirm" and place == "hall" and Expedition.pending(data):
+	elif context == "field" and a == "confirm" and (place == "hall" or service=="class") and Expedition.pending(data):
 		scene = Expedition.menu(data,"class")
 	elif context == "field" and a == "confirm" and data.has("profile") and at_counter(place,here):
 		if next.profile.coat:
@@ -380,7 +413,7 @@ func apply(c: Command) -> String:
 			scene = Trial.start("starter")
 		else:
 			line = "Professor Aster   /   Use Pokégear → Academy to enrol, then come back to choose a partner."
-	elif context == "field" and a == "confirm" and place == "battle":
+	elif context == "field" and a == "confirm" and (place == "battle" or service=="battle"):
 		if not data.has("party"):
 			line = "Dyanari   /   Your partner is waiting at Founders’ Hall. Look inside the North Academy."
 		elif data.has("journey") and "academy" not in data.journey.roster.team:
@@ -389,13 +422,33 @@ func apply(c: Command) -> String:
 			line = "Dyanari   /   Let your partner rest. The Pokémon Centre is just south of here."
 		else:
 			scene = Trial.start("challenge",data.party)
-	elif context == "field" and a == "confirm" and place == "medical":
+	elif context == "field" and a == "confirm" and (place == "medical" or service=="heal"):
 		if data.has("party"):
 			Trial.heal(next.party)
 			Expedition.rest(next)
 			line = "Pokémon Centre   /   Your %s is rested. HP and move PP are full." % data.party.starter.capitalize()
 		else:
 			line = "Pokémon Centre   /   We’ll look after your partner for free after orientation."
+	elif context=="field" and a=="confirm" and City.Campus.info(place).get("kind")=="street":
+		scene = Life.start(data,"directory")
+	elif service in ["room","desk","wardrobe","spar","shop","study","tram","balls"]:
+		scene = Life.start(data,"map" if service=="tram" else service)
+	elif service in ["cafe","rest"]:
+		Life.rest(next)
+		line = City.NAMES[place]+"   /   "+("Your partners are fully rested." if data.has("party") else "You take a quiet break. Visit North Academy to meet your first partner.")
+	elif service=="pc":
+		if data.has("journey"):
+			scene = Journey.start("computer",data)
+		else:
+			line = "Storage opens with your first Atlas flight. Meet Aster in Celestial Park after the stadium practical."
+	elif service=="identity" and not data.has("identity"):
+		admission = true
+	elif service=="class":
+		line = "Professor Aster   /   No lessons due. I’ll call you when you earn a new gym badge."
+	elif service=="welcome" and place in ["male_room","female_room"]:
+		line = "Room guide   /   Use Check at your desk to enrol. Map links every district. Sora’s in the Survey Garden."
+	elif context == "field" and a == "confirm" and not City.Campus.info(place).is_empty():
+		line = City.Campus.info(place).text
 	elif context == "field" and a == "confirm" and place != "garden":
 		line = City.inspect(place,here,data)
 	elif context == "field" and a == "confirm":
@@ -431,6 +484,10 @@ func apply(c: Command) -> String:
 	if not practice.is_empty() or not scene.is_empty():
 		practice = scene
 		context = scene.get("stage","field")
+	if admission:
+		draft = Identity.start()
+		page = 0
+		context = "admission"
 	if pending_sale and context == "dialogue":
 		pending_sale = false
 		context = "field"

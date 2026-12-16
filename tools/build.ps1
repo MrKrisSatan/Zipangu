@@ -24,17 +24,17 @@ Get-Content work/roster.log
 Invoke-LabGodot 'headwear' @('--headless','--path','client','--script','res://tests/test_headwear.gd')
 if(!(Select-String -Path work/headwear.log -Pattern 'Headwear checks: \d+, failures: 0')){throw 'Missing headwear result'}
 Get-Content work/headwear.log
-foreach($suite in @('training','market','routes','expedition')){
+foreach($suite in @('training','market','routes','expedition','campus','residence')){
     Invoke-LabGodot $suite @('--headless','--path','client','--script',"res://tests/test_$suite.gd")
     if(!(Select-String -Path "work/$suite.log" -Pattern "$suite checks: \d+, failures: 0")){throw "Missing $suite result"}
     Get-Content "work/$suite.log"
 }
 if($TestsOnly){return}
-Invoke-LabGodot 'smoke' @('--path','client','--quit-after','180','--','--smoke')
+Invoke-LabGodot 'smoke' @('--path','client','--quit-after','260','--','--smoke')
 if(!(Select-String -Path work/smoke.log -SimpleMatch 'WINDOW SMOKE true desktop=true')){throw 'Desktop smoke failed'}
 Invoke-LabGodot 'windows' @('--headless','--path','client','--export-debug','"Windows Desktop"','../build/Zipangu.exe')
 Invoke-LabGodot 'linux' @('--headless','--path','client','--export-debug','"Linux Desktop"','../build/Zipangu.x86_64')
-$export=Start-Process -FilePath "$root\build\Zipangu.console.exe" -RedirectStandardOutput "$root\work\export.log" -RedirectStandardError "$root\work\export.err" -ArgumentList @('--quit-after','180','--','--smoke') -WindowStyle Hidden -Wait -PassThru
+$export=Start-Process -FilePath "$root\build\Zipangu.console.exe" -RedirectStandardOutput "$root\work\export.log" -RedirectStandardError "$root\work\export.err" -ArgumentList @('--quit-after','260','--','--smoke') -WindowStyle Hidden -Wait -PassThru
 if($export.ExitCode -or !(Select-String -Path work/export.log -SimpleMatch 'WINDOW SMOKE true desktop=true')){throw 'Windows export smoke failed'}
 Get-FileHash build/Zipangu.exe,build/Zipangu.x86_64
 if($Android){

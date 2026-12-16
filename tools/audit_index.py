@@ -14,7 +14,7 @@ FORBIDDEN = {"private", "work", "history", "reference", "build", "local_assets",
 SECRET = re.compile(r"(?i)(?:-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-z0-9]{30}|github_pat_\w{30}|[A-Z]:[\\/]Users[\\/]|(?:password|secret|token)\s*=\s*['\"][^'\"]{5})")
 for name in ("private/roms/input.nds", "private/scan.json", "local_assets/test.png",
              "build/game.apk", "key.jks", "client/.godot/export_credentials.cfg",
-             "slot.zipangusave", "slot.zipangusave.0", "cache.rgba", "local-field.png", "local-study.png", "local-park.png", "local-airport.png", "local-partners.png", "local-duel.png", "local-starter.png", "town.grid", "new.landpack", "reference/concept.png", "client/android/build/temp.kt"):
+             "slot.zipangusave", "slot.zipangusave.0", "cache.rgba", "local-dorm.png", "local-print.png", "local-wild.png", "local-catch.png", "local-field.png", "local-study.png", "local-park.png", "local-airport.png", "local-partners.png", "local-duel.png", "local-starter.png", "town.grid", "new.landpack", "reference/concept.png", "client/android/build/temp.kt"):
     git("check-ignore", "-q", name)
 trees = [git("write-tree").decode().strip()]
 if "--push" in sys.argv:

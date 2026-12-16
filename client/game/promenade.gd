@@ -1,11 +1,15 @@
 extends "res://game/garden.gd"
 ## Public Aetheris courtyards. Rounded native pixels, shared field actor frames.
 const City = State.City
+const Interiors = preload("res://game/interiors.gd")
+const Streets = preload("res://game/streets.gd")
 const ROOFS := {"park":"419c83","academy":"565399","medical":"dc4960","battle":"e07e3c",
 	"airport":"477eb6","male_dorms":"6474bf","female_dorms":"bd597f","research":"536699",
 	"entertainment":"a04fb0","shopping":"df515a","administration":"42847f","hall":"8c515f"}
 var place := ""
 var exits := {}
+var streets := Streets.new()
+var street := false
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -15,6 +19,9 @@ func show_state(d: Dictionary) -> void:
 	if place != d.district:
 		place = d.district
 		exits = City.gates(place)
+		var venue := City.Campus.info(place)
+		street = venue.get("kind","") == "street"
+		streets.prepare(self,venue)
 		model = {}
 		face = State.Journey.FACES[d.journey.facing] if City.region(place) != "" and d.has("journey") else 5
 	super.show_state(d)
@@ -242,27 +249,18 @@ func _draw() -> void:
 	if size.x >= 280:
 		origin.x = (size.x-272)/2
 	origin = origin.round()
+	if Interiors.Plan.is_interior(place):
+		Interiors.draw(self,origin)
+		return
 	var regional := City.region(place) != ""
 	if regional:
 		lab_ground(origin,size)
 	else:
-		sky(size)
-		rect(origin,272,176,"695772")
-		rect(origin,272,171,"aa876e")
-		for y in 11:
-			for x in 17:
-				var spot := Vector2i(x,y)
-				var p := origin+Vector2(spot)*CELL
-				paving(p,x,y)
-				if x in [0,16] or y in [0,10]:
-					if exits.has(spot):
-						for i in 3:
-							rect(p+Vector2(0,i*5),16,4,"f6e6ba")
-					else:
-						rect(p,16,15,"397365" if place != "hall" else "603c51")
-						rect(p,16,10,"579568" if place != "hall" else "9f6957")
-						rect(p,16,2,"afd774" if place != "hall" else "e8b671")
-						rect(p+Vector2(2,3),4,2,"86be70" if place != "hall" else "bd8267")
+		streets.skyline(origin,size)
+		if street:
+			streets.street_ground(origin)
+		else:
+			courtyard(origin)
 	if place == "park":
 		for x in [76,188]:
 			for y in [9,151]:
@@ -288,6 +286,8 @@ func _draw() -> void:
 	for row in 11:
 		if regional:
 			lab_row(origin,row)
+		elif street:
+			streets.street_row(origin,row)
 		elif row == 3:
 			landmark(origin+Vector2(12,3)*CELL)
 		if row == 4 and place == "airport":
@@ -297,7 +297,7 @@ func _draw() -> void:
 			professor(origin+Vector2(7,4)*CELL)
 			atlas(origin+Vector2(9,4)*CELL)
 		for spot in [Vector2i(2,3),Vector2i(3,8),Vector2i(14,8)]:
-			if not regional and row == spot.y:
+			if not regional and not street and row == spot.y:
 				var p := origin+Vector2(spot)*CELL
 				if place == "airport":
 					if row == 8:
@@ -309,6 +309,8 @@ func _draw() -> void:
 					rect(p+Vector2(3,2),11,11,"95585a")
 					draw_circle(p+Vector2(8,-3),9,Color("347969"))
 					draw_circle(p+Vector2(7,-6),7,Color("7dbf68"))
+		if not regional and place != "hall" and row == 4:
+			streets.signs(origin)
 		if not art.is_empty() and row == roundi(partner.y/CELL.y):
 			partner_sprite(origin+partner)
 		if row == roundi(player.y/CELL.y):
@@ -316,6 +318,23 @@ func _draw() -> void:
 				actor(origin+player,bank,face,true)
 			else:
 				fallback_player(origin+player)
+
+func courtyard(origin: Vector2) -> void:
+	for y in 11:
+		for x in 17:
+			var spot := Vector2i(x,y)
+			var p := origin+Vector2(spot)*CELL
+			paving(p,x,y)
+			if x in [0,16] or y in [0,10]:
+				if place != "hall" or exits.has(spot):
+					streets.border(p,exits.has(spot),x in [0,16])
+				else:
+					rect(p,16,15,"603c51")
+					rect(p,16,10,"9f6957")
+					rect(p,16,2,"e8b671")
+					rect(p+Vector2(2,3),4,2,"bd8267")
+	if place != "hall":
+		streets.district_detail(origin)
 
 # Extend the shore or woodland past the navigable perimeter.
 func lab_ground(origin: Vector2, size: Vector2) -> void:

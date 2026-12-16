@@ -184,9 +184,9 @@ func _draw() -> void:
 		3:
 			label(Vector2(306,121),draft,27,MINT,436)
 			label(Vector2(306,154),State.GENDERS[gender],18)
-			draw_multiline_string(ThemeDB.fallback_font,Vector2(306,198),"Your uniform is ready. Sora’s waiting by the garden path. If you fancy a change later, visit the shop under the striped awning.",HORIZONTAL_ALIGNMENT_LEFT,440,20,-1,MILK)
+			draw_multiline_string(ThemeDB.fallback_font,Vector2(306,198),"Your uniform is ready in your dorm room. Press Check to enrol. Walk south to leave or open Map to ride the campus tram.",HORIZONTAL_ALIGNMENT_LEFT,440,20,-1,MILK)
 			button("edit","Edit",306,346,100,cursor==1,54)
-			button("next","Enter the grounds   ›",418,346,336,cursor==0,54)
+			button("next","Enter my room   ›",418,346,336,cursor==0,54)
 	if step in [1,2]:
 		button("back","‹",710,38,48,false,40)
 	if hint != "" or notice != "":

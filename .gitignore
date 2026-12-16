@@ -60,6 +60,7 @@ client/android/.build_version
 *.zipangusave.*
 *.nds.tmp
 *.sav.*
+local-*.png
 local-field.png
 local-study.png
 local-door*.png

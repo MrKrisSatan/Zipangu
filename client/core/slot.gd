@@ -23,12 +23,22 @@ func decode(file: String) -> Dictionary:
 	var party: bool = e.get("schema_version") == 4 and e.get("content_revision") == "field-4"
 	var journey: bool = e.get("schema_version") == 5 and e.get("content_revision") == "field-5"
 	var expedition: bool = e.get("schema_version") == 6 and e.get("content_revision") == "field-6"
+	var campus: bool = e.get("schema_version") == 7 and e.get("content_revision") == "field-7"
 	journey = journey or expedition
-	if not (legacy or enrolled or city or party or journey) or e.get("slot_id") != "lab" or e.get("source_fingerprints") != []:
+	if not (legacy or enrolled or city or party or journey or campus) or e.get("slot_id") != "lab" or e.get("source_fingerprints") != []:
 		locked = true
 		return {}
 	if not e.get("payload") is Dictionary or not State.valid(e.payload):
 		return {}
+	if campus != e.payload.has("campus"):
+		return {}
+	if campus:
+		journey = e.payload.has("journey")
+		party = e.payload.has("party")
+		city = true
+		expedition = e.payload.get("journey",{}).has("expedition")
+		e.payload.campus.purchases = int(e.payload.campus.purchases)
+		e.payload.campus.balls = int(e.payload.campus.balls)
 	if journey != e.payload.has("journey") or expedition != e.payload.get("journey",{}).has("expedition"):
 		return {}
 	if e.has("flight") and (not (party or journey) or not intent_valid(e.payload,e.flight)):
@@ -82,7 +92,7 @@ func intent_valid(d: Dictionary, flight: Variant) -> bool:
 	var dest = flight.get("destination")
 	if not dest is String or not flight.get("id") is String or flight.id.is_empty() or flight.id.length() > 128:
 		return false
-	if flight.get("origin") != d.district or d.district == "hall" or dest == d.district:
+	if flight.get("origin") != d.district or State.Life.indoor(d.district) or dest == d.district:
 		return false
 	if not d.has("journey") and d.district != "park":
 		return false
@@ -107,6 +117,8 @@ func write_generation(d: Dictionary, intent: Dictionary) -> bool:
 		version = 5 if d.has("journey") else 4
 		if d.get("journey",{}).has("expedition"):
 			version = 6
+	if d.has("campus"):
+		version = 7
 	var e := {"schema_version":version,"content_revision":"field-"+str(version),"slot_id":"lab",
 		"source_fingerprints":[],"generation":generation+1,"payload":d}
 	if not intent.is_empty():

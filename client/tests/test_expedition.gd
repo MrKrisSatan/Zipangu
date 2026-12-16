@@ -29,6 +29,9 @@ func setup() -> void:
 	c.payload.gender = "Male"
 	check(game.apply(c)=="ok","profile")
 	var d := game.data
+	# Exercise legacy field-5 and field-6 on both paths.
+	d.erase("campus")
+	d.district = "park"
 	d.profile.gender = "Girl"
 	check(State.valid(d),"legacy profile")
 	d.profile.gender = "Male"

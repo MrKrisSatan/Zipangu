@@ -113,7 +113,7 @@ static func pending(d: Dictionary) -> bool:
 	return not e.is_empty() and e.badges.size() > e.lessons.size()
 
 static func balls(d: Dictionary) -> int:
-	return d.journey.market.balls+d.journey.get("expedition",{}).get("supply",0)
+	return d.get("campus",{}).get("balls",0)+d.journey.market.balls+d.journey.get("expedition",{}).get("supply",0)
 
 static func rest(d: Dictionary) -> void:
 	if not d.get("journey",{}).has("expedition"):
@@ -257,6 +257,8 @@ static func throw_ball(s: Dictionary, d: Dictionary) -> void:
 	if j.market.balls > 0:
 		j.market.balls -= 1
 		j.market.used = j.market.get("used",0)+1
+	elif d.get("campus",{}).get("balls",0)>0:
+		d.campus.balls -= 1
 	else:
 		e.supply -= 1
 	# Ordinary ball, no status. Four independent shake checks.

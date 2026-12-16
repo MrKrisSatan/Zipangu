@@ -1,5 +1,6 @@
 extends RefCounted
 ## Responsive single surface, or a field paired with a separate move panel.
+const CampusView = preload("res://ui/campus_view.gd")
 const Rules = preload("res://core/practical.gd")
 const BLUE := Color("203553")
 const CREAM := Color("fff5d9")
@@ -412,7 +413,9 @@ static func expedition(p, s: Dictionary) -> void:
 	p.label(Vector2(370,29),"Turn %d" % d.turn,14,CREAM,100,HORIZONTAL_ALIGNMENT_CENTER)
 
 static func service(p, s: Dictionary) -> void:
-	if s.stage == "expedition":
+	if s.stage == "campus" and not s.has("duel"):
+		CampusView.draw(p,s)
+	elif s.stage in ["campus","expedition"]:
 		expedition(p,s)
 	elif s.stage == "market":
 		harbour(p,s)
@@ -491,8 +494,8 @@ static func choices(p, s: Dictionary, x: float, y: float) -> void:
 			p.targets[item.id] = box
 		p.box(box,p.GOLD if active else (p.NAVY if item.enabled else Color("2b3545")),9)
 		var ink: Color = p.INK if active else (CREAM if item.enabled else Color("a2adc0"))
-		p.label(box.position+Vector2(14,23 if item.detail else 33),item.name,17,ink)
+		p.label(box.position+Vector2(14,23 if item.detail else 33),item.name,14 if item.name.length()>24 else 17,ink,251)
 		if item.detail:
-			p.label(box.position+Vector2(14,43),item.detail,13,ink)
+			p.label(box.position+Vector2(14,43),item.detail,13,ink,251)
 		if active:
 			p.label(box.position+Vector2(265,34),"›",23,ink)

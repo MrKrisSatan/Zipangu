@@ -361,7 +361,7 @@ class ZipanguDisplay(godot: Godot) : GodotPlugin(godot), DisplayManager.DisplayL
                 }
                 "Bag" -> (if (d.getBoolean("reward")) "Sky pin   ·   " else "") +
                     "Potions   " + (party?.optInt("potions") ?: 0) +
-                    "   ·   Poké Balls   " + ((d.optJSONObject("journey")?.optJSONObject("market")?.optInt("balls") ?: 0) + (expedition?.optInt("supply") ?: 0)) +
+                    "   ·   Poké Balls   " + ((d.optJSONObject("journey")?.optJSONObject("market")?.optInt("balls") ?: 0) + (expedition?.optInt("supply") ?: 0) + (d.optJSONObject("campus")?.optInt("balls") ?: 0)) +
                     (if (d.optString("district") == "kanto") "\nConfirm for Harbour Market" else "")
                 else -> s.getString("task")
             }

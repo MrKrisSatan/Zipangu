@@ -103,6 +103,7 @@ func test_survey() -> void:
 	var reg := game.command("register","touch")
 	reg.payload = {"name":"Rin","gender":"Female"}
 	check(game.apply(reg) == "ok","survey profile")
+	play(game,["Map","confirm","group/0","visit/garden"])
 	for action in ["confirm","confirm","left","left","left","left","up","up","confirm","back",
 			"right","right","right","right","right","right","right","right","confirm","back",
 			"down","down","down","down","left","left","confirm","back","up","up","left","left","confirm","back"]:
@@ -155,6 +156,7 @@ func test_profile() -> void:
 	var display := game.snapshot()
 	display.data.profile.funds = 0
 	check(game.data.profile.funds == 3000, "snapshot isolation")
+	play(game,["Map","confirm","group/0","visit/garden"])
 	for action in ["up","up","up","confirm","back"]:
 		check(game.apply(game.command(action,"keyboard")) == "ok", "shop " + action)
 	check(not game.data.profile.coat and game.data.profile.funds == 3000 and not game.pending_sale,"cancel purchase")
@@ -262,6 +264,7 @@ func test_study() -> void:
 	var register := game.command("register","touch")
 	register.payload = {"name":"Lee","gender":"Male"}
 	game.apply(register)
+	play(game,["Map","confirm","group/0","visit/garden"])
 	var initial := game.data.duplicate(true)
 	game.persist = func(_d): return false
 	game.apply(game.command("Map","keyboard"))
@@ -401,6 +404,9 @@ func test_city() -> void:
 	var reg := game.command("register","touch")
 	reg.payload = {"name":"Lee","gender":"Male"}
 	game.apply(reg)
+	# Build a genuine pre-campus garden checkpoint for the migration cases.
+	game.data.erase("district")
+	game.data.erase("campus")
 	for i in 4:
 		game.apply(game.command("down","controller"))
 	var garden := game.data.duplicate(true)
@@ -421,7 +427,7 @@ func test_city() -> void:
 	var city = State.City
 	var traversed := 0
 	for place in city.NAMES:
-		if city.region(place) != "":
+		if city.region(place) != "" or not city.Campus.info(place).is_empty():
 			continue
 		var gates: Dictionary = city.gates(place)
 		var start: Vector2i = gates.keys()[0] if not gates.is_empty() else city.LAB_LANDING
@@ -437,6 +443,8 @@ func test_city() -> void:
 		for gate in gates:
 			check(seen.has(gate),place+" connected gate")
 			var target: Dictionary = gates[gate]
+			if target.get("campus",false):
+				continue
 			var actor := State.new()
 			actor.data = garden.duplicate(true)
 			actor.data.merge({"district":place,"x":gate.x,"y":gate.y},true)
@@ -509,6 +517,7 @@ func prepared_game():
 	var cmd := game.command("register","touch")
 	cmd.payload = {"name":"Ren","gender":"Male"}
 	game.apply(cmd)
+	game.data.erase("campus")
 	game.data.merge({"district":"hall","x":8,"y":6},true)
 	game.data.identity = State.Identity.start()
 	return game

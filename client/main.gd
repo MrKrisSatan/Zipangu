@@ -121,8 +121,8 @@ func register(name_text: String, gender: String, source: String) -> void:
 		return
 	arrival.visible = false
 	clear_inputs()
-	state.apply(state.command("Academy",source))
-	state.apply(state.command("confirm",source))
+	look = "down"
+	pivot = look
 	if bridge:
 		bridge.probe()
 	refresh()
@@ -431,11 +431,68 @@ func smoke() -> void:
 	arrival.navigate("confirm","controller")
 	passed = verify_smoke(302, not arrival.visible and state.data.profile.name == "Alex" and state.data.profile.gender == "Female") and passed
 	await RenderingServer.frame_post_draw
+	passed = verify_smoke(370,state.data.district=="female_room" and state.context=="field" and promenade.visible) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-dorm.png")
+	dispatch("confirm","controller",state.revision)
+	dispatch("confirm","controller",state.revision)
+	await RenderingServer.frame_post_draw
 	passed = verify_smoke(320, gear.visible and state.context == "admission" and gear.targets.has("confirm")) and passed
 	if not local_art:
 		get_window().get_texture().get_image().save_png("user://desk.png")
 	dispatch("back","controller",state.revision)
 	passed = verify_smoke(321, state.context == "field" and not state.data.has("identity")) and passed
+	for i in 7:
+		dispatch("down","controller",state.revision)
+	passed = verify_smoke(371,state.data.district=="female_dorms" and state.data.y==6) and passed
+	# Approach three service streets through their public district entrances.
+	for stop in ["shopping","medical","battle"]:
+		for action in ["Map","confirm","locate/"+stop,"confirm","left","left","left"]:
+			dispatch(action,"controller",state.revision)
+		for i in 11:
+			dispatch("up","controller",state.revision)
+		await RenderingServer.frame_post_draw
+		passed = verify_smoke(373,State.City.Campus.info(state.data.district).get("kind")=="street") and passed
+		if "--private-preview" in OS.get_cmdline_user_args():
+			get_window().get_texture().get_image().save_png("user://local-"+stop+"-street.png")
+		dispatch("confirm","controller",state.revision)
+		if stop=="medical":
+			dispatch("other","controller",state.revision)
+		var index := ["shopping","battle","medical"].find(stop)
+		for action in ["door/"+str(index),"confirm","up","up","up","up","up","up"]:
+			dispatch(action,"controller",state.revision)
+		await RenderingServer.frame_post_draw
+		passed = verify_smoke(374,state.data.district==["department","battle_club","centre"][index]) and passed
+		if "--private-preview" in OS.get_cmdline_user_args():
+			get_window().get_texture().get_image().save_png("user://local-"+stop+"-room.png")
+		dispatch("confirm","controller",state.revision)
+		await RenderingServer.frame_post_draw
+		if stop=="shopping":
+			dispatch("collect","controller",state.revision)
+			passed = verify_smoke(377,state.data.campus.poster=="department") and passed
+			dispatch("back","controller",state.revision)
+			for a in ["Map","confirm","group/1","visit/female_dorms","right","right","right","right","up","up","confirm","up","up","up","up"]:
+				dispatch(a,"controller",state.revision)
+			await RenderingServer.frame_post_draw
+			passed = verify_smoke(378,state.data.district=="female_room") and passed
+			if "--private-preview" in OS.get_cmdline_user_args():
+				get_window().get_texture().get_image().save_png("user://local-print.png")
+		elif stop=="battle":
+			dispatch("rent/totodile","controller",state.revision)
+			await RenderingServer.frame_post_draw
+			passed = verify_smoke(375,gear.targets.has("rally/1/strike")) and passed
+			for action in ["confirm","confirm","back"]:
+				dispatch(action,"controller",state.revision)
+			passed = verify_smoke(376,not state.data.has("party") and "battle_club" in state.data.campus.wins) and passed
+		else:
+			dispatch("back","controller",state.revision)
+	for a in ["Map","confirm","group/0"]:
+		dispatch(a,"controller",state.revision)
+	await RenderingServer.frame_post_draw
+	passed = verify_smoke(372,gear.targets.has("visit/garden")) and passed
+	if "--private-preview" in OS.get_cmdline_user_args():
+		get_window().get_texture().get_image().save_png("user://local-tram.png")
+	dispatch("visit/garden","controller",state.revision)
 	var first_revision := state.revision
 	for i in (4 if desktop else 3):
 		mode = i

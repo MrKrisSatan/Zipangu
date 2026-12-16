@@ -254,6 +254,10 @@ func draw_gear() -> void:
 		button("physical" if native and mode == "Single" else "swap","Dual display" if native and mode == "Single" else "Swap",w/2+3,y+342,(w-66)/2)
 		button("rebind","Controls",30,y+403,(w-66)/2)
 		button("picker" if native else "pause","Import HG" if native else "Close gear",w/2+3,y+403,(w-66)/2)
+	elif title == "Bag" and d.has("campus") and not d.has("journey"):
+		label(Vector2(32,y+354),"Poké Balls  ×%d     ·     ₽%d" % [d.campus.balls,d.profile.funds],16,MINT)
+		label(Vector2(32,y+382),"Potions  ×%d     ·     Sky pin  ×%d" % [d.get("party",{}).get("potions",0),int(d.reward)],16)
+		label(Vector2(32,y+414),"Room themes   ·   %d / 4" % d.campus.themes.size(),16)
 	elif title == "Bag" and d.has("journey"):
 		label(Vector2(32,y+354),"Potions  ×%d     ·     Poké Balls  ×%d" % [d.party.potions,State.Expedition.balls(d)],16,MINT)
 		label(Vector2(32,y+382),"Sky pin  ×%d     ·     ₽%d" % [int(d.reward),d.profile.funds],16)
@@ -320,13 +324,18 @@ func draw_gear() -> void:
 				label(Vector2(32,y+434),"Finish Sora’s survey for the journal.",15)
 	elif title == "Map" and d.get("district","garden") != "garden":
 		label(Vector2(94,y+327),view.location,17,MINT)
-		draw_multiline_string(ThemeDB.fallback_font,Vector2(32,y+354),view.directions,HORIZONTAL_ALIGNMENT_LEFT,w-68,16,5,MILK)
+		draw_multiline_string(ThemeDB.fallback_font,Vector2(32,y+354),view.directions,HORIZONTAL_ALIGNMENT_LEFT,w-68,15,4 if State.City.region(d.district)=="" else 5,MILK)
+		if State.City.region(d.district)=="":
+			button("tram","Free campus tram",30,y+427,w-60,true,43)
 	elif title == "Map":
 		label(Vector2(94,y+326),"South   ›   Celestial Park",15,MINT)
 		var step := 8 if view.grid_ready else 12
 		var origin := Vector2(w/2-8.5*step,y+333)
+		if not view.grid_ready and d.has("profile"):
+			button("tram","Free campus tram",30,y+425,w-60,true)
 		if view.grid_ready:
-			button("confirm","New Bark   ·   Collision study",30,y+425,w-60)
+			button("confirm","New Bark study",30,y+425,(w-66)/2)
+			button("tram","Campus tram",w/2+3,y+425,(w-66)/2)
 		for z in State.MAP.size():
 			for x in State.MAP[z].length():
 				var tile: String = State.MAP[z][x]

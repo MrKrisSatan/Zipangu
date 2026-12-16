@@ -52,7 +52,7 @@ func check_link(south: String, north: String) -> void:
 				"%s gate action %s" % [pair[0],action])
 
 func _initialize() -> void:
-	check(City.region("park") == "" and City.gates("park").size() == 5,"city links preserved")
+	check(City.region("park") == "" and City.gates("park").size() == 6,"city links preserved")
 	var gyms := {"kanto":"pewter","johto":"violet"}
 	for lab in gyms:
 		var route: String = lab+"_route"
