@@ -82,6 +82,10 @@
       "field_5_save": "client_verified",
       "pallet_market_and_invoice": "client_verified",
       "lab_landmark_xp_and_friendship": "client_verified",
+      "trail_capture_and_field_6": "client_verified",
+      "pewter_violet_first_badges_and_lessons": "client_verified",
+      "dorm_start_and_field_7": "client_verified",
+      "campus_streets_tram_and_services": "client_verified",
       "district_gameplay": "planned",
       "evidence": "worklog/M1.md"
     },

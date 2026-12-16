@@ -95,3 +95,7 @@ Fetched all advertised refs and fast-forwarded to 578d974, preserving work in pr
 | Zipangu.exe | 36A9FCF6213744DFA1A16E4BF8F60B41399C6011F16F8912C153F377C23DEB2C |
 | Zipangu.x86_64 | 8A51D194EF92FE922333EE65DD85CA434089A250973DDF4C44AEC333C0C8D8B7 |
 | zipangu-debug.apk | 662BB611CC0EAED1D421ADCCE34E63185385D9F39F1D6FF8995C8A2B4C5C4F39 |
+
+## 16 December 2026 · Aetheris residences and first gyms
+
+New registrations begin in the appropriate private dorm bedroom. Expanded the connected city with 28 streets and 142 additional interiors. Added a free tram, decorations, shopping, PC services, rental practice, two capture routes, Pewter and Violet challenges, Aster’s call and two return lessons. Fixed Sora’s appearance, player turning and the character choices. See [M1](worklog/M1.md) for save versions, verification results, checksums and outstanding scope. The latest Thor installation remains unverified because the device was absent.
